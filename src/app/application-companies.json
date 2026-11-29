@@ -26,5 +26,9 @@
   "muwolsoft": {
     "path": "/MuwolSoft",
     "name": "무월소프트"
+  },
+  "cocoaplus": {
+    "path": "/CocoaPlus",
+    "name": "코코아플러스"
   }
 }

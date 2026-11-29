@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "headers": [
+    {"source":"/CocoaPlus","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/MuwolSoft","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/Newzest","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/Inogisoft","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
@@ -13,6 +14,7 @@
     {"source":"/documents/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex"}]}
   ],
   "rewrites": [
+    {"source":"/CocoaPlus","destination":"/index.html"},
     {"source":"/MuwolSoft","destination":"/index.html"},
     {"source":"/Newzest","destination":"/index.html"},
     {"source":"/Inogisoft","destination":"/index.html"},
