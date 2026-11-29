@@ -30,5 +30,9 @@
   "cocoaplus": {
     "path": "/CocoaPlus",
     "name": "코코아플러스"
+  },
+  "wiseautomotive": {
+    "path": "/WiseAutomotive",
+    "name": "(주)와이즈오토모티브"
   }
 }
