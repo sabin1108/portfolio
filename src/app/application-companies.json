@@ -38,5 +38,9 @@
   "dlog": {
     "path": "/DLog",
     "name": "(주)디로그"
+  },
+  "likey": {
+    "path": "/TPC",
+    "name": "(주)티피씨"
   }
 }

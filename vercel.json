@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "headers": [
+    {"source":"/TPC","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/DLog","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/WiseAutomotive","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/CocoaPlus","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
@@ -16,6 +17,7 @@
     {"source":"/documents/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex"}]}
   ],
   "rewrites": [
+    {"source":"/TPC","destination":"/index.html"},
     {"source":"/DLog","destination":"/index.html"},
     {"source":"/WiseAutomotive","destination":"/index.html"},
     {"source":"/CocoaPlus","destination":"/index.html"},
