@@ -34,5 +34,9 @@
   "wiseautomotive": {
     "path": "/WiseAutomotive",
     "name": "(주)와이즈오토모티브"
+  },
+  "dlog": {
+    "path": "/DLog",
+    "name": "(주)디로그"
   }
 }
