@@ -1,4 +1,4 @@
-.document-sheet .ax-sheet {--paper:#f8f6ef;--ink:#203331;--muted:#475a55;--line:#bdc8bf;--green:#2a5650;--panel:#e9ede5;--white:#fcfbf6;--blue:#244e67}
+.document-sheet .ax-sheet {--paper:#faf8f2;--ink:#202c29;--muted:#3c4a44;--line:#bfcac1;--green:#234d45;--panel:#ecf0e8;--white:#fcfbf6;--blue:#244e67}
 .document-sheet .ax-sheet {margin:0;background:#dbdfdb;color:var(--ink);font:15.5px/1.55 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .document-sheet .ax-sheet {position:relative;width:297mm;height:210mm;padding:26px 40px 45px;background:var(--paper);break-after:page}
 .document-sheet .ax-sheet:last-child {break-after:auto}
@@ -16,7 +16,7 @@
 .document-sheet .ax-sheet .panel p {margin-top:7px}
 .document-sheet .ax-sheet .panel p+p {margin-top:8px}
 .document-sheet .ax-sheet .stack {display:grid;gap:16px;align-content:start}
-.document-sheet .ax-sheet .stack .panel {padding-top:12px;border-top:1px solid #a6b9ad}
+.document-sheet .ax-sheet .stack .panel {padding-top:11px;border-top:1px solid var(--line)}
 .document-sheet .ax-sheet .stack .panel h2 {color:var(--green)}
 .document-sheet .ax-sheet .capture {min-width:0;display:flex;flex-direction:column;justify-content:flex-start}
 .document-sheet .ax-sheet .capture-frame {position:relative;overflow:hidden;border:1px solid var(--line);background:var(--white)}
@@ -39,30 +39,38 @@
 .document-sheet .ax-sheet .links {display:flex;gap:17px;margin-top:16px;font-size:14px;font-weight:700}
 .document-sheet .ax-sheet .links a {color:var(--blue);text-decoration:none}
 .document-sheet .ax-sheet .sequence {display:flex;align-items:center;gap:9px;margin-bottom:18px}
-.document-sheet .ax-sheet .sequence .step {flex:1;text-align:center;padding:9px 7px;border-block:1px solid var(--line);color:var(--green);font-weight:700}
+.document-sheet .ax-sheet .sequence .step {flex:1;text-align:center;padding:9px 7px;border-bottom:1px solid var(--line);color:var(--green);font-weight:700}
 .document-sheet .ax-sheet .arrow {display:block;color:#6a8a7d;font-size:20px;line-height:1;text-align:center}
-.document-sheet .ax-sheet.workflow .capture img {max-height:355px}
 .document-sheet .ax-sheet .architecture-grid {grid-template-columns:1.62fr 1fr;align-items:start}
-.document-sheet .ax-sheet .architecture-grid .capture img {max-height:424px;object-fit:contain;background:#f8faf5}
-.document-sheet .ax-sheet .codex-map {display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr) 76px minmax(0,1fr);grid-template-rows:auto 45px;align-items:stretch;row-gap:0}
-.document-sheet .ax-sheet .map-zone {padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-start;gap:11px}
-.document-sheet .ax-sheet .map-zone>h2 {font-size:17px;color:var(--green);margin-bottom:2px}
-.document-sheet .ax-sheet .map-zone .map-node {border-top:1px solid var(--line);padding:10px 2px 4px}
-.document-sheet .ax-sheet .map-node h2 {font-size:16px}
-.document-sheet .ax-sheet .map-node p {margin-top:0;font-size:14.25px;line-height:1.5}
-.document-sheet .ax-sheet .map-node h2+p {margin-top:6px}
-.document-sheet .ax-sheet .input-zone {grid-area:1/1}
-.document-sheet .ax-sheet .sessions {grid-area:1/3;background:var(--panel)}
-.document-sheet .ax-sheet .verification {grid-area:1/5}
-.document-sheet .ax-sheet .sessions .map-node:first-of-type {border-color:#719589}
-.document-sheet .ax-sheet .handoff {font-size:13px;color:var(--green);text-align:center;line-height:1}
-.document-sheet .ax-sheet .wire {grid-area:1/2;align-self:start;margin-top:103px;position:relative;border-top:2px solid #638a7c;color:var(--green);font-size:12px}
-.document-sheet .ax-sheet .wire span {position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap}
-.document-sheet .ax-sheet .wire::after {content:'';position:absolute;right:1px;top:-5px;width:8px;height:8px;border-top:2px solid #638a7c;border-right:2px solid #638a7c;transform:rotate(45deg)}
-.document-sheet .ax-sheet .review-wire {grid-area:1/4;margin-top:187px}
-.document-sheet .ax-sheet .feedback {grid-area:2/3/3/6;align-self:start;height:28px;margin:0 12% 0 13%;position:relative;border:1.5px dashed #71958a;border-top:0;border-radius:0 0 8px 8px;text-align:center;color:var(--green);font-size:13.5px;line-height:1;background:linear-gradient(transparent 0,transparent 99%)}
-.document-sheet .ax-sheet .feedback::after {content:'';position:absolute;left:-4px;top:0;width:6px;height:6px;border-top:1.5px solid #71958a;border-left:1.5px solid #71958a;transform:rotate(45deg)}
-.document-sheet .ax-sheet .feedback {padding-top:9px}
+.document-sheet .ax-sheet .architecture-grid .capture img {max-height:none;height:auto}
+.document-sheet .ax-sheet .codex-brief {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.27fr);gap:42px;margin-top:28px}
+.document-sheet .ax-sheet .brief-input {background:var(--panel);border-top:2px solid var(--green);padding:15px 18px}
+.document-sheet .ax-sheet .brief-input h2,.document-sheet .ax-sheet .brief-process h2 {color:var(--green)}
+.document-sheet .ax-sheet .brief-input>div {padding:14px 0;border-bottom:1px solid var(--line)}
+.document-sheet .ax-sheet .brief-input>div:last-child {border-bottom:0;padding-bottom:1px}
+.document-sheet .ax-sheet .brief-input p+p {margin-top:3px}
+.document-sheet .ax-sheet .brief-process .panel {border-top:1px solid var(--line);padding:15px 0 20px}
+.document-sheet .ax-sheet .brief-process .panel:first-child {border-color:var(--green)}
+.document-sheet .ax-sheet .agent-diagram {display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.24fr) 48px minmax(0,1fr);align-items:center;margin-top:30px}
+.document-sheet .ax-sheet .agent-endpoint {border-top:2px solid var(--green);padding:13px 10px 11px 0}
+.document-sheet .ax-sheet .agent-endpoint h2,.document-sheet .ax-sheet .agent-lanes h2,.document-sheet .ax-sheet .agent-proof h2 {color:var(--green)}
+.document-sheet .ax-sheet .agent-lanes {position:relative;background:var(--panel);padding:0 15px}
+.document-sheet .ax-sheet .agent-lanes h2 {position:absolute;top:-27px;left:0}
+.document-sheet .ax-sheet .agent-lanes>div {min-height:81px;padding:9px 0;display:grid;align-content:center;gap:4px}
+.document-sheet .ax-sheet .agent-lanes>div+div {border-top:1px solid var(--line)}
+.document-sheet .ax-sheet .agent-lanes strong {color:var(--green)}
+.document-sheet .ax-sheet .agent-lines {height:243px;display:grid;grid-template-rows:repeat(3,1fr);align-items:center;position:relative;color:#6d8377}
+.document-sheet .ax-sheet .agent-lines::before {content:'';position:absolute;top:16.67%;bottom:16.67%;left:50%;border-left:1px solid currentColor}
+.document-sheet .ax-sheet .agent-lines i {width:50%;justify-self:end;border-top:1px solid currentColor;position:relative}
+.document-sheet .ax-sheet .agent-join i {justify-self:start}
+.document-sheet .ax-sheet .agent-join {margin-right:7px}
+.document-sheet .ax-sheet .agent-lines i:nth-child(2) {width:100%}
+.document-sheet .ax-sheet .agent-split i::after,.document-sheet .ax-sheet .agent-join i:nth-child(2)::after {content:'';position:absolute;right:1px;top:-4px;width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
+.document-sheet .ax-sheet .agent-proof {margin-top:26px;padding-top:11px;border-top:1px solid var(--line)}
+.document-sheet .ax-sheet .agent-proof>p {margin-top:5px}
+.document-sheet .ax-sheet .agent-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:11px}
+.document-sheet .ax-sheet .agent-stats strong {font-size:32px;line-height:1.25;color:var(--blue);font-variant-numeric:tabular-nums}
+.document-sheet .ax-sheet .agent-stats p+p {margin-top:3px;color:var(--muted)}
 .document-sheet .ax-sheet .case-shots {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .document-sheet .ax-sheet .case-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .document-sheet .ax-sheet .case-panels .panel {padding:9px 7px 9px 0;border-top:1px solid var(--line)}
@@ -73,7 +81,6 @@
 .document-sheet .ax-sheet .case-sequence h2 {margin-bottom:8px}
 .document-sheet .ax-sheet.save-case .case-panels .panel {padding:14px 8px 13px 0}
 .document-sheet .ax-sheet .case-detail {grid-template-columns:1.12fr 1fr;gap:20px}
-.document-sheet .ax-sheet .case-detail .capture img {max-height:382px}
 .document-sheet .ax-sheet .case-detail .case-panels {grid-template-columns:1fr;gap:9px}
 .document-sheet .ax-sheet .case-detail .case-panels .panel {padding:8px 0}
 .document-sheet .ax-sheet .case-detail .case-panels .panel p {margin-top:4px}
@@ -109,16 +116,13 @@
 .document-sheet .ax-sheet .validation-table th:first-child {width:24%}
 .document-sheet .ax-sheet .validation-table th:nth-child(2) {width:33%}
 .document-sheet .ax-sheet .validation-table td:first-child {font-weight:700;color:var(--green)}
-.document-sheet .ax-sheet .metrics {padding-top:17px}
-.document-sheet .ax-sheet .metrics>section {border-top:2px solid var(--green);padding:14px 10px 17px 0}
-.document-sheet .ax-sheet .metrics h2 {color:var(--green)}
-.document-sheet .ax-sheet .metric-value {margin:10px 0 18px;font-size:27px;line-height:1.25;white-space:nowrap;color:var(--blue);letter-spacing:-.9px;font-variant-numeric:tabular-nums}
-.document-sheet .ax-sheet .pair-bars {display:grid;gap:7px;margin:0 0 20px}
-.document-sheet .ax-sheet .pair-bars>div {display:grid;grid-template-columns:26px 1fr;align-items:center;font-size:12px;color:var(--muted)}
-.document-sheet .ax-sheet .pair-bars i {display:block;height:8px;min-width:3px;background:#a5b7b4;border-radius:3px}
-.document-sheet .ax-sheet .pair-bars>div:last-child i {background:#4d8171}
+.document-sheet .ax-sheet .metric-ledger {border-top:2px solid var(--green)}
+.document-sheet .ax-sheet .metric-ledger>section {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.document-sheet .ax-sheet .metric-ledger h2 {color:var(--green)}
+.document-sheet .ax-sheet .metric-value {margin-top:6px;font-size:35px;line-height:1.24;white-space:nowrap;color:var(--blue);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.document-sheet .ax-sheet .metric-note {max-width:640px}
+.document-sheet .ax-sheet.performance .scope {border-top:0;padding-top:3px}
 .document-sheet .ax-sheet .campus-grid {display:grid;grid-template-columns:1.38fr 1fr;align-items:start;gap:20px}
-.document-sheet .ax-sheet .campus-grid>.capture img {max-height:424px}
 .document-sheet .ax-sheet .campus-aside .stack {gap:12px}
 .document-sheet .ax-sheet .campus-examples {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:11px;margin-top:15px}
 .document-sheet .ax-sheet .campus-examples img {aspect-ratio:1.45;object-fit:cover;object-position:center top}
@@ -139,9 +143,9 @@
 .document-sheet .ax-sheet .battery-detail .capture img {max-height:241px}
 .document-sheet .ax-sheet .moa-chat .capture-frame,.document-sheet .ax-sheet .moa-review-browser .capture-frame,.document-sheet .ax-sheet .moa-auth-prototype .capture-frame,.document-sheet .ax-sheet .moa-auth-restored .capture-frame,.document-sheet .ax-sheet .moa-destination-after .capture-frame,.document-sheet .ax-sheet .moa-preview .capture-frame,.document-sheet .ax-sheet .moa-onboarding .capture-frame,.document-sheet .ax-sheet .moa-material-picker .capture-frame,.document-sheet .ax-sheet .campus-chat .capture-frame,.document-sheet .ax-sheet .campus-notice .capture-frame,.document-sheet .ax-sheet .campus-calendar .capture-frame {aspect-ratio:var(--shot-ratio)}
 .document-sheet .ax-sheet .capture-frame img {max-width:none}
-.document-sheet .ax-sheet .moa-chat img,.document-sheet .ax-sheet .moa-review-browser img,.document-sheet .ax-sheet .moa-auth-prototype img,.document-sheet .ax-sheet .moa-auth-restored img,.document-sheet .ax-sheet .moa-destination-after img,.document-sheet .ax-sheet .moa-preview img,.document-sheet .ax-sheet .moa-onboarding img,.document-sheet .ax-sheet .moa-material-picker img,.document-sheet .ax-sheet .campus-chat img,.document-sheet .ax-sheet .campus-notice img,.document-sheet .ax-sheet .campus-calendar img {position:absolute;width:var(--shot-width);max-height:none;left:var(--shot-left);top:var(--shot-top)}
+.document-sheet .ax-sheet .moa-chat .capture-frame img,.document-sheet .ax-sheet .moa-review-browser .capture-frame img,.document-sheet .ax-sheet .moa-auth-prototype .capture-frame img,.document-sheet .ax-sheet .moa-auth-restored .capture-frame img,.document-sheet .ax-sheet .moa-destination-after .capture-frame img,.document-sheet .ax-sheet .moa-preview .capture-frame img,.document-sheet .ax-sheet .moa-onboarding .capture-frame img,.document-sheet .ax-sheet .moa-material-picker .capture-frame img,.document-sheet .ax-sheet .campus-chat .capture-frame img,.document-sheet .ax-sheet .campus-notice .capture-frame img,.document-sheet .ax-sheet .campus-calendar .capture-frame img {position:absolute;width:var(--shot-width);height:auto;max-height:none;object-fit:fill;left:var(--shot-left);top:var(--shot-top)}
 .document-sheet .ax-sheet .moa-chat {--shot-ratio:1.9;--shot-width:149%;--shot-left:-31%;--shot-top:-32%}
-.document-sheet .ax-sheet .moa-review-browser {--shot-ratio:1.55;--shot-width:129%;--shot-left:-21%;--shot-top:-11%}
+.document-sheet .ax-sheet .moa-review-browser {--shot-ratio:1.52;--shot-width:141%;--shot-left:-25%;--shot-top:-34%}
 .document-sheet .ax-sheet .moa-auth-prototype,.document-sheet .ax-sheet .moa-auth-restored {--shot-ratio:2.36;--shot-width:128%;--shot-left:-14%;--shot-top:-36%}
 .document-sheet .ax-sheet .moa-destination-after {--shot-ratio:1.5;--shot-width:145%;--shot-left:-22%;--shot-top:-5%}
 .document-sheet .ax-sheet .moa-preview {--shot-ratio:1.7;--shot-width:119%;--shot-left:-17%;--shot-top:-1%}
@@ -151,7 +155,7 @@
 .document-sheet .ax-sheet .campus-notice {--shot-ratio:1.65;--shot-width:130%;--shot-left:-23%;--shot-top:-19%}
 .document-sheet .ax-sheet .campus-calendar {--shot-ratio:1.65;--shot-width:126%;--shot-left:-14%;--shot-top:-5%}
 
-.slide-document .document-sheet:has(.ax-sheet) {background:#f8f6ef}
+.slide-document .document-sheet:has(.ax-sheet) {background:#faf8f2}
 .slide-document .document-sheet .ax-sheet {
   width: 100%;
   height: auto;
@@ -169,15 +173,15 @@
 .slide-document .document-sheet .ax-sheet .validation-table td {overflow-wrap:anywhere}
 @media (max-width: 1080px) {
   .slide-document .document-sheet .ax-sheet .lead {margin:10px 0 17px}
-  .slide-document .document-sheet .ax-sheet .metric-value {font-size:21px}
-  .slide-document .document-sheet .ax-sheet .map-node {padding:9px}
-  .slide-document .document-sheet .ax-sheet .codex-map {grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 60px minmax(0,1fr)}
+  .slide-document .document-sheet .ax-sheet .metric-value {font-size:28px}
+  .slide-document .document-sheet .ax-sheet .agent-diagram {grid-template-columns:minmax(0,1fr) 32px minmax(0,1.24fr) 32px minmax(0,1fr)}
 }
 @media (max-width: 760px) {
   .slide-document .document-sheet .ax-sheet {padding-inline:12px}
   .slide-document .document-sheet .ax-sheet .two-col,
   .slide-document .document-sheet .ax-sheet .cover-body,
-  .slide-document .document-sheet .ax-sheet .codex-map,
+  .slide-document .document-sheet .ax-sheet .codex-brief,
+  .slide-document .document-sheet .ax-sheet .agent-diagram,
   .slide-document .document-sheet .ax-sheet .trio,
   .slide-document .document-sheet .ax-sheet .snapshots,
   .slide-document .document-sheet .ax-sheet .cover-others,
@@ -185,10 +189,9 @@
   .slide-document .document-sheet .ax-sheet .campus-grid,
   .slide-document .document-sheet .ax-sheet .battery-comparison,
   .slide-document .document-sheet .ax-sheet .battery-detail {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-  .slide-document .document-sheet .ax-sheet .map-zone {grid-area:auto}
-  .slide-document .document-sheet .ax-sheet .wire,
-  .slide-document .document-sheet .ax-sheet .feedback {display:none}
-  .slide-document .document-sheet .ax-sheet .codex-map {grid-template-rows:auto}
+  .slide-document .document-sheet .ax-sheet .agent-lines {display:none}
+  .slide-document .document-sheet .ax-sheet .agent-lanes h2 {position:static;padding-top:8px}
+  .slide-document .document-sheet .ax-sheet .metric-ledger>section {grid-template-columns:1fr;gap:8px}
   .slide-document .document-sheet .ax-sheet .case-panels,
   .slide-document .document-sheet .ax-sheet .case-shots {grid-template-columns:1fr}
   .slide-document .document-sheet .ax-sheet .sequence {flex-wrap:wrap}
