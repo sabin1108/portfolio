@@ -51,28 +51,43 @@
 .document-sheet .ax-sheet .brief-input p+p {margin-top:3px}
 .document-sheet .ax-sheet .brief-process .panel {border-top:1px solid var(--line);padding:15px 0 20px}
 .document-sheet .ax-sheet .brief-process .panel:first-child {border-color:var(--green)}
-.document-sheet .ax-sheet .agent-diagram {display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.24fr) 48px minmax(0,1fr);align-items:center;margin-top:30px}
-.document-sheet .ax-sheet .agent-endpoint {border-top:2px solid var(--green);padding:13px 10px 11px 0}
-.document-sheet .ax-sheet .agent-endpoint h2,.document-sheet .ax-sheet .agent-lanes h2,.document-sheet .ax-sheet .agent-proof h2 {color:var(--green)}
-.document-sheet .ax-sheet .agent-lanes {position:relative;background:var(--panel);padding:0 15px}
-.document-sheet .ax-sheet .agent-lanes h2 {position:absolute;top:-27px;left:0}
-.document-sheet .ax-sheet .agent-lanes>div {min-height:81px;padding:9px 0;display:grid;align-content:center;gap:4px}
-.document-sheet .ax-sheet .agent-lanes>div+div {border-top:1px solid var(--line)}
-.document-sheet .ax-sheet .agent-lanes strong {color:var(--green)}
-.document-sheet .ax-sheet .agent-lines {height:243px;display:grid;grid-template-rows:repeat(3,1fr);align-items:center;position:relative;color:#6d8377}
-.document-sheet .ax-sheet .agent-lines::before {content:'';position:absolute;top:16.67%;bottom:16.67%;left:50%;border-left:1px solid currentColor}
-.document-sheet .ax-sheet .agent-lines i {width:50%;justify-self:end;border-top:1px solid currentColor;position:relative}
-.document-sheet .ax-sheet .agent-join i {justify-self:start}
-.document-sheet .ax-sheet .agent-join {margin-right:7px}
-.document-sheet .ax-sheet .agent-lines i:nth-child(2) {width:100%}
-.document-sheet .ax-sheet .agent-split i::after,.document-sheet .ax-sheet .agent-join i:nth-child(2)::after {content:'';position:absolute;right:1px;top:-4px;width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
-.document-sheet .ax-sheet .agent-proof {margin-top:26px;padding-top:11px;border-top:1px solid var(--line)}
+.document-sheet .ax-sheet .agent-diagram {display:grid;grid-template-columns:minmax(0,2.25fr) 78px minmax(0,1fr);align-items:center;margin-top:18px}
+.document-sheet .ax-sheet .agent-tree {min-width:0}
+.document-sheet .ax-sheet .agent-owner,.document-sheet .ax-sheet .agent-lead {width:82%;margin-inline:auto;padding:9px 13px;border-top:2px solid var(--green);background:var(--panel)}
+.document-sheet .ax-sheet .agent-owner h2,.document-sheet .ax-sheet .agent-lead h2,.document-sheet .ax-sheet .agent-review h2,.document-sheet .ax-sheet .agent-proof h2 {color:var(--green)}
+.document-sheet .ax-sheet .agent-owner p,.document-sheet .ax-sheet .agent-lead p {font-size:14.5px;line-height:1.5;margin-top:4px}
+.document-sheet .ax-sheet .agent-lead h2,.document-sheet .ax-sheet .agent-lanes h3 {display:flex;align-items:center;gap:7px}
+.document-sheet .ax-sheet .agent-connector,.document-sheet .ax-sheet .agent-branch {position:relative;height:18px;color:#6d8377}
+.document-sheet .ax-sheet .agent-connector::before,.document-sheet .ax-sheet .agent-branch::before {content:'';position:absolute;left:50%;top:0;bottom:0;border-left:1px solid currentColor}
+.document-sheet .ax-sheet .agent-connector::after {content:'';position:absolute;bottom:1px;left:calc(50% - 3px);width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.document-sheet .ax-sheet .agent-branch::after {content:'';position:absolute;left:16.66%;right:16.66%;bottom:0;border-top:1px solid currentColor}
+.document-sheet .ax-sheet .agent-lanes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:10px}
+.document-sheet .ax-sheet .agent-lanes section {position:relative;min-width:0;border-top:1px solid var(--line);padding:9px 3px 0 0}
+.document-sheet .ax-sheet .agent-lanes section::before {content:'';position:absolute;top:-11px;height:11px;left:50%;border-left:1px solid #6d8377}
+.document-sheet .ax-sheet .agent-lanes h3 {font-size:15px;line-height:1.35;color:var(--green);margin:0 0 5px;word-break:keep-all}
+.document-sheet .ax-sheet .agent-lanes p {font-size:14px;line-height:1.5}
+.document-sheet .ax-sheet .codex-mark {width:25px;height:25px;border-radius:5px;overflow:hidden;display:inline-block;flex:none}
+.document-sheet .ax-sheet .codex-mark img {display:block;width:100%;height:100%;object-fit:contain;transform:scale(2.9)}
+.document-sheet .ax-sheet .agent-lead .codex-mark {width:31px;height:31px}
+.document-sheet .ax-sheet .agent-report {position:relative;border-top:1px solid #6d8377;margin:0 11px 0 6px;color:var(--green);text-align:center}
+.document-sheet .ax-sheet .agent-report span {position:absolute;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px}
+.document-sheet .ax-sheet .agent-report::after {content:'';position:absolute;right:0;top:-4px;width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
+.document-sheet .ax-sheet .agent-review {padding:10px 0;border-top:2px solid var(--green);min-width:0}
+.document-sheet .ax-sheet .agent-review p {font-size:14.5px}
+.document-sheet .ax-sheet .agent-review .agent-revision {border-top:1px dashed #7c9287;color:var(--green);margin-top:11px;padding-top:8px;font-size:13.5px;font-weight:700}
+.document-sheet .ax-sheet .agent-proof {margin-top:17px;padding-top:9px;border-top:1px solid var(--line)}
 .document-sheet .ax-sheet .agent-proof>p {margin-top:5px}
 .document-sheet .ax-sheet .agent-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:11px}
 .document-sheet .ax-sheet .agent-stats strong {font-size:32px;line-height:1.25;color:var(--blue);font-variant-numeric:tabular-nums}
 .document-sheet .ax-sheet .agent-stats p+p {margin-top:3px;color:var(--muted)}
+.document-sheet .ax-sheet .codex-source {display:inline-block;margin-top:9px;color:var(--muted);font-size:11px}
 .document-sheet .ax-sheet .case-shots {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.document-sheet .ax-sheet .case-shots .capture-frame,.document-sheet .ax-sheet .campus-grid .capture-frame {display:flex;align-items:flex-start;justify-content:flex-start;background:transparent;border:0}
+.document-sheet .ax-sheet .case-shots .capture img,.document-sheet .ax-sheet .campus-grid .capture img {width:auto;height:auto;max-width:100%;object-fit:contain;border:1px solid var(--line)}
+.document-sheet .ax-sheet .case-shots .capture img {max-height:330px}
 .document-sheet .ax-sheet .case-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.document-sheet .ax-sheet.auth-case .case-panels {grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.document-sheet .ax-sheet.auth-case .case-panels .panel {font-size:14.4px}
 .document-sheet .ax-sheet .case-panels .panel {padding:9px 7px 9px 0;border-top:1px solid var(--line)}
 .document-sheet .ax-sheet .case-panels h2,.document-sheet .ax-sheet .case-sequence h2 {color:var(--green)}
 .document-sheet .ax-sheet .case-panels .case-result {border-top:2px solid var(--green)}
@@ -96,10 +111,12 @@
 .document-sheet .ax-sheet .examples>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
 .document-sheet .ax-sheet .examples article {padding:8px 6px 6px 0}
 .document-sheet .ax-sheet .examples p+p {margin-top:3px}
-.document-sheet .ax-sheet .snapshots {display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:start;gap:22px}
-.document-sheet .ax-sheet .snapshot-side {display:grid;gap:11px}
-.document-sheet .ax-sheet .snapshots figcaption {font-size:17px;font-weight:700;color:var(--green);margin:9px 0 4px}
-.document-sheet .ax-sheet .snapshots p {font-size:15px}
+.document-sheet .ax-sheet .onboarding-pair {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:start;gap:24px}
+.document-sheet .ax-sheet .onboarding-pair .capture img {max-height:none;height:auto}
+.document-sheet .ax-sheet .onboarding-pair>div>p {margin-top:10px}
+.document-sheet .ax-sheet .onboarding-focus .capture-frame {aspect-ratio:1.46}
+.document-sheet .ax-sheet .onboarding-focus .capture-frame img {position:absolute;width:264%;height:auto;left:-43%;top:0;max-height:none;object-fit:fill}
+.document-sheet .ax-sheet .campus-examples h2 {color:var(--green);margin-bottom:9px}
 .document-sheet .ax-sheet .scope {margin-top:16px;padding:10px 0;border-top:1px solid var(--line)}
 .document-sheet .ax-sheet .quote {border-left:4px solid #6a9485;background:#e6ede6;padding:12px 17px;margin:0 0 17px}
 .document-sheet .ax-sheet .quote span {font-size:13px;color:var(--green);font-weight:700}
@@ -123,37 +140,27 @@
 .document-sheet .ax-sheet .metric-note {max-width:640px}
 .document-sheet .ax-sheet.performance .scope {border-top:0;padding-top:3px}
 .document-sheet .ax-sheet .campus-grid {display:grid;grid-template-columns:1.38fr 1fr;align-items:start;gap:20px}
-.document-sheet .ax-sheet .campus-aside .stack {gap:12px}
-.document-sheet .ax-sheet .campus-examples {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:11px;margin-top:15px}
-.document-sheet .ax-sheet .campus-examples img {aspect-ratio:1.45;object-fit:cover;object-position:center top}
+.document-sheet .ax-sheet .campus-grid .capture img {max-height:423px}
+.document-sheet .ax-sheet .campus-examples {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px;margin-top:15px}
+.document-sheet .ax-sheet .campus-examples img {width:100%;max-height:none;height:auto}
+.document-sheet .ax-sheet .campus-examples section>p {margin-top:8px}
+.document-sheet .ax-sheet.demo-files .campus-examples {margin-top:0}
+.document-sheet .ax-sheet.demo-files .scope {margin-top:12px;padding-top:7px}
 .document-sheet .ax-sheet .battery-comparison {display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .document-sheet .ax-sheet .battery-comparison>section {padding:9px 0 8px;border-top:1px solid var(--line)}
 .document-sheet .ax-sheet .battery-comparison>section:last-child {border-top:2px solid var(--green);padding-top:8px}
 .document-sheet .ax-sheet .battery-comparison h2 {margin-bottom:10px;color:var(--green)}
 .document-sheet .ax-sheet .battery-comparison p {margin-top:7px;font-size:14.5px;line-height:1.5}
-.document-sheet .ax-sheet .taskbar-before,.document-sheet .ax-sheet .battery-strip {width:100%;height:49px;border:1px solid #263c54;border-radius:4px;background:#121e31;overflow:hidden}
+.document-sheet .ax-sheet .battery-strip {width:100%;height:49px;border:1px solid #263c54;border-radius:4px;background:#121e31;overflow:hidden}
 .document-sheet .ax-sheet .battery-strip img {display:block;width:100%;height:100%;object-fit:contain;object-position:right center}
-.document-sheet .ax-sheet .taskbar-before {display:flex;align-items:center;justify-content:flex-end;gap:17px;color:#f0f2f5;padding:0 13px;font-size:13px;white-space:nowrap}
-.document-sheet .ax-sheet .taskbar-spacer {flex:1}
-.document-sheet .ax-sheet .taskbar-clock {font-size:12px;margin-left:7px}
-.document-sheet .ax-sheet .monitor-icon {display:block;width:14px;height:12px;border:1px solid #eff4f8;box-shadow:0 2px 0 -1px #eff4f8;border-radius:1px}
-.document-sheet .ax-sheet .speaker-icon {display:block;width:13px;height:10px;border-radius:50%;border-right:2px solid #eff4f8;position:relative}
-.document-sheet .ax-sheet .speaker-icon::before {content:'';position:absolute;left:0;top:2px;width:7px;height:6px;background:#eff4f8;clip-path:polygon(0 28%,36% 28%,100% 0,100% 100%,36% 72%,0 72%)}
 .document-sheet .ax-sheet .battery-detail {display:grid;grid-template-columns:1.18fr 1fr;align-items:start;gap:28px;margin-top:19px}
 .document-sheet .ax-sheet .battery-detail .capture img {max-height:241px}
-.document-sheet .ax-sheet .moa-chat .capture-frame,.document-sheet .ax-sheet .moa-review-browser .capture-frame,.document-sheet .ax-sheet .moa-auth-prototype .capture-frame,.document-sheet .ax-sheet .moa-auth-restored .capture-frame,.document-sheet .ax-sheet .moa-destination-after .capture-frame,.document-sheet .ax-sheet .moa-preview .capture-frame,.document-sheet .ax-sheet .moa-onboarding .capture-frame,.document-sheet .ax-sheet .moa-material-picker .capture-frame,.document-sheet .ax-sheet .campus-chat .capture-frame,.document-sheet .ax-sheet .campus-notice .capture-frame,.document-sheet .ax-sheet .campus-calendar .capture-frame {aspect-ratio:var(--shot-ratio)}
+.document-sheet .ax-sheet .moa-chat .capture-frame,.document-sheet .ax-sheet .moa-review-browser .capture-frame,.document-sheet .ax-sheet .moa-destination-after .capture-frame {aspect-ratio:var(--shot-ratio)}
 .document-sheet .ax-sheet .capture-frame img {max-width:none}
-.document-sheet .ax-sheet .moa-chat .capture-frame img,.document-sheet .ax-sheet .moa-review-browser .capture-frame img,.document-sheet .ax-sheet .moa-auth-prototype .capture-frame img,.document-sheet .ax-sheet .moa-auth-restored .capture-frame img,.document-sheet .ax-sheet .moa-destination-after .capture-frame img,.document-sheet .ax-sheet .moa-preview .capture-frame img,.document-sheet .ax-sheet .moa-onboarding .capture-frame img,.document-sheet .ax-sheet .moa-material-picker .capture-frame img,.document-sheet .ax-sheet .campus-chat .capture-frame img,.document-sheet .ax-sheet .campus-notice .capture-frame img,.document-sheet .ax-sheet .campus-calendar .capture-frame img {position:absolute;width:var(--shot-width);height:auto;max-height:none;object-fit:fill;left:var(--shot-left);top:var(--shot-top)}
+.document-sheet .ax-sheet .moa-chat .capture-frame img,.document-sheet .ax-sheet .moa-review-browser .capture-frame img,.document-sheet .ax-sheet .moa-destination-after .capture-frame img {position:absolute;width:var(--shot-width);height:auto;max-height:none;object-fit:fill;left:var(--shot-left);top:var(--shot-top)}
 .document-sheet .ax-sheet .moa-chat {--shot-ratio:1.9;--shot-width:149%;--shot-left:-31%;--shot-top:-32%}
 .document-sheet .ax-sheet .moa-review-browser {--shot-ratio:1.52;--shot-width:141%;--shot-left:-25%;--shot-top:-34%}
-.document-sheet .ax-sheet .moa-auth-prototype,.document-sheet .ax-sheet .moa-auth-restored {--shot-ratio:2.36;--shot-width:128%;--shot-left:-14%;--shot-top:-36%}
 .document-sheet .ax-sheet .moa-destination-after {--shot-ratio:1.5;--shot-width:145%;--shot-left:-22%;--shot-top:-5%}
-.document-sheet .ax-sheet .moa-preview {--shot-ratio:1.7;--shot-width:119%;--shot-left:-17%;--shot-top:-1%}
-.document-sheet .ax-sheet .moa-onboarding {--shot-ratio:2.67;--shot-width:161%;--shot-left:-23%;--shot-top:-7%}
-.document-sheet .ax-sheet .moa-material-picker {--shot-ratio:3.35;--shot-width:117%;--shot-left:-9%;--shot-top:-1%}
-.document-sheet .ax-sheet .campus-chat {--shot-ratio:1.35;--shot-width:119%;--shot-left:-17%;--shot-top:-1%}
-.document-sheet .ax-sheet .campus-notice {--shot-ratio:1.65;--shot-width:130%;--shot-left:-23%;--shot-top:-19%}
-.document-sheet .ax-sheet .campus-calendar {--shot-ratio:1.65;--shot-width:126%;--shot-left:-14%;--shot-top:-5%}
 
 .slide-document .document-sheet:has(.ax-sheet) {background:#faf8f2}
 .slide-document .document-sheet .ax-sheet {
@@ -171,10 +178,14 @@
 .slide-document .document-sheet .ax-sheet.cover h1 {font-size:clamp(36px,3.5vw,52px)}
 .slide-document .document-sheet .ax-sheet .metric-value p {overflow-wrap:normal}
 .slide-document .document-sheet .ax-sheet .validation-table td {overflow-wrap:anywhere}
+.slide-document .document-sheet .ax-sheet .case-shots .capture img {max-height:min(37dvh,380px)}
+.slide-document .document-sheet .ax-sheet .campus-grid .capture img {max-height:min(56dvh,540px)}
 @media (max-width: 1080px) {
   .slide-document .document-sheet .ax-sheet .lead {margin:10px 0 17px}
   .slide-document .document-sheet .ax-sheet .metric-value {font-size:28px}
-  .slide-document .document-sheet .ax-sheet .agent-diagram {grid-template-columns:minmax(0,1fr) 32px minmax(0,1.24fr) 32px minmax(0,1fr)}
+  .slide-document .document-sheet .ax-sheet .agent-diagram {grid-template-columns:minmax(0,2.4fr) 65px minmax(0,1fr)}
+  .slide-document .document-sheet .ax-sheet .agent-lanes h3 {font-size:14px}
+  .slide-document .document-sheet .ax-sheet.auth-case .case-panels {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width: 760px) {
   .slide-document .document-sheet .ax-sheet {padding-inline:12px}
@@ -183,16 +194,17 @@
   .slide-document .document-sheet .ax-sheet .codex-brief,
   .slide-document .document-sheet .ax-sheet .agent-diagram,
   .slide-document .document-sheet .ax-sheet .trio,
-  .slide-document .document-sheet .ax-sheet .snapshots,
+  .slide-document .document-sheet .ax-sheet .onboarding-pair,
   .slide-document .document-sheet .ax-sheet .cover-others,
   .slide-document .document-sheet .ax-sheet .comparison,
   .slide-document .document-sheet .ax-sheet .campus-grid,
+  .slide-document .document-sheet .ax-sheet .campus-examples,
   .slide-document .document-sheet .ax-sheet .battery-comparison,
   .slide-document .document-sheet .ax-sheet .battery-detail {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-  .slide-document .document-sheet .ax-sheet .agent-lines {display:none}
-  .slide-document .document-sheet .ax-sheet .agent-lanes h2 {position:static;padding-top:8px}
+  .slide-document .document-sheet .ax-sheet .agent-report {display:none}
   .slide-document .document-sheet .ax-sheet .metric-ledger>section {grid-template-columns:1fr;gap:8px}
   .slide-document .document-sheet .ax-sheet .case-panels,
+  .slide-document .document-sheet .ax-sheet.auth-case .case-panels,
   .slide-document .document-sheet .ax-sheet .case-shots {grid-template-columns:1fr}
   .slide-document .document-sheet .ax-sheet .sequence {flex-wrap:wrap}
   .slide-document .document-sheet .ax-sheet .validation-table th,
