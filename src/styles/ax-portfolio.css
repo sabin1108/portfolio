@@ -41,8 +41,14 @@
 .document-sheet .ax-sheet .sequence {display:flex;align-items:center;gap:9px;margin-bottom:18px}
 .document-sheet .ax-sheet .sequence .step {flex:1;text-align:center;padding:9px 7px;border-bottom:1px solid var(--line);color:var(--green);font-weight:700}
 .document-sheet .ax-sheet .arrow {display:block;color:#6a8a7d;font-size:20px;line-height:1;text-align:center}
-.document-sheet .ax-sheet .architecture-grid {grid-template-columns:1.62fr 1fr;align-items:start}
-.document-sheet .ax-sheet .architecture-grid .capture img {max-height:none;height:auto}
+.document-sheet .ax-sheet.architecture .lead {margin-bottom:15px}
+.document-sheet .ax-sheet .architecture-layout .capture-frame {display:flex;justify-content:center;border:0;background:transparent}
+.document-sheet .ax-sheet .architecture-layout .capture img {width:auto;height:auto;max-width:100%;max-height:402px}
+.document-sheet .ax-sheet .architecture-layout figcaption {margin-top:3px;line-height:1.25;text-align:center}
+.document-sheet .ax-sheet .architecture-notes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:9px}
+.document-sheet .ax-sheet .architecture-notes .panel {border-top:1px solid var(--line);padding-top:8px}
+.document-sheet .ax-sheet .architecture-notes h2 {color:var(--green);font-size:16px}
+.document-sheet .ax-sheet .architecture-notes p {font-size:14px;line-height:1.48;margin-top:4px}
 .document-sheet .ax-sheet .codex-brief {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.27fr);gap:42px;margin-top:28px}
 .document-sheet .ax-sheet .brief-input {background:var(--panel);border-top:2px solid var(--green);padding:15px 18px}
 .document-sheet .ax-sheet .brief-input h2,.document-sheet .ax-sheet .brief-process h2 {color:var(--green)}
@@ -144,8 +150,9 @@
 .document-sheet .ax-sheet .campus-examples {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px;margin-top:15px}
 .document-sheet .ax-sheet .campus-examples img {width:100%;max-height:none;height:auto}
 .document-sheet .ax-sheet .campus-examples section>p {margin-top:8px}
-.document-sheet .ax-sheet.demo-files .campus-examples {margin-top:0}
-.document-sheet .ax-sheet.demo-files .scope {margin-top:12px;padding-top:7px}
+.document-sheet .ax-sheet:has(.demo-evidence) .lead {margin-bottom:13px}
+.document-sheet .ax-sheet .demo-evidence .capture {width:fit-content;max-width:100%;margin-inline:auto}
+.document-sheet .ax-sheet .demo-evidence .capture img {width:auto;height:auto;max-width:100%;max-height:501px}
 .document-sheet .ax-sheet .battery-comparison {display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .document-sheet .ax-sheet .battery-comparison>section {padding:9px 0 8px;border-top:1px solid var(--line)}
 .document-sheet .ax-sheet .battery-comparison>section:last-child {border-top:2px solid var(--green);padding-top:8px}
@@ -178,6 +185,9 @@
 .slide-document .document-sheet .ax-sheet.cover h1 {font-size:clamp(36px,3.5vw,52px)}
 .slide-document .document-sheet .ax-sheet .metric-value p {overflow-wrap:normal}
 .slide-document .document-sheet .ax-sheet .validation-table td {overflow-wrap:anywhere}
+.slide-document .document-sheet .ax-sheet .architecture-layout .capture img {max-height:min(49dvh,520px)}
+.slide-document .document-sheet .ax-sheet .architecture-notes p {font-size:clamp(14px,1.03vw,16px)}
+.slide-document .document-sheet .ax-sheet .demo-evidence .capture img {max-height:min(62dvh,630px)}
 .slide-document .document-sheet .ax-sheet .case-shots .capture img {max-height:min(37dvh,380px)}
 .slide-document .document-sheet .ax-sheet .campus-grid .capture img {max-height:min(56dvh,540px)}
 @media (max-width: 1080px) {
@@ -192,6 +202,7 @@
   .slide-document .document-sheet .ax-sheet .two-col,
   .slide-document .document-sheet .ax-sheet .cover-body,
   .slide-document .document-sheet .ax-sheet .codex-brief,
+  .slide-document .document-sheet .ax-sheet .architecture-notes,
   .slide-document .document-sheet .ax-sheet .agent-diagram,
   .slide-document .document-sheet .ax-sheet .trio,
   .slide-document .document-sheet .ax-sheet .onboarding-pair,
