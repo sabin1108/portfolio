@@ -3,6 +3,7 @@ import type {KeyboardEvent} from 'react';
 import {ArrowDownToLine, ArrowUpRight, ChevronLeft, FileText, Menu, Minus, Plus, X, ZoomIn} from 'lucide-react';
 import applicationCompanies from './application-companies.json';
 import {createWheelNavigation, wheelPixels} from './wheel-navigation';
+import '../styles/ax-portfolio.css';
 
 type DocumentPage = {id: string; title: string; html: string; width: number; height: number; kind?: string; visual?: string};
 type PortfolioDocument = {id: string; title: string; pdf: string; pages: DocumentPage[]};
@@ -275,6 +276,7 @@ export default function App() {
   const [route] = useState(() => {
     const pathname = window.location.pathname;
     if (window.location.search) return null;
+    if (pathname === '/ax') return {source: '/documents/ax/manifest.json', portfolio: 'portfolio', resume: undefined, company: null};
     const application = Object.entries(applicationCompanies).find(([,company]) => company.path === pathname);
     if (application) {
       const [slug, {name}] = application;
