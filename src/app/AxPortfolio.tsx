@@ -1,0 +1,376 @@
+import {useEffect, useRef, useState} from 'react';
+import {ArrowDown, ArrowUpRight, ClipboardCheck, CodeXml, FlaskConical, ScanSearch, UserRound} from 'lucide-react';
+import MoaPreviewDemo from './MoaPreviewDemo';
+import '../styles/ax-web.css';
+
+const documents = '/documents/ax/';
+const media = documents + 'media/';
+const github = 'https://github.com/sabin1108/file_moa';
+const contact = 'minsabin1108@gmail.com';
+
+const demoScreens = [
+  {
+    label: '정리안 검토',
+    file: 'moa-review-browser.png',
+    alt: '변경 전과 변경 후의 폴더 구조를 나란히 표시한 모아 화면',
+    description: '현재 위치와 바뀔 위치를 나란히 보고, 검토한 뒤 실행합니다.',
+    width: 1440,
+    height: 1023,
+  },
+  {
+    label: '원문 미리보기',
+    file: 'moa-preview.png',
+    alt: '폴더 목록 옆에 출시 일정 Markdown 본문을 표시한 모아 화면',
+    description: '가상 출시 일정 문서의 담당자와 배포 전 확인 항목을 읽을 수 있습니다.',
+    width: 2040,
+    height: 1445,
+  },
+  {
+    label: '질문 결과와 출처',
+    file: 'moa-material-answer.png',
+    alt: '두 일정 문서의 날짜, 담당자, 저장 위치를 비교한 답변과 출처',
+    description: '선택한 두 문서의 일정과 담당자, 저장 위치를 비교한 실제 답변입니다.',
+    width: 1440,
+    height: 1000,
+  },
+];
+const heroScreen = demoScreens[0];
+
+const workingSteps = [
+  {title: '문제점 발견', description: '일상에서 개선할 수 있는 문제를 찾아 정리합니다.', proof: '학교 정보 챗봇', href: '#campus'},
+  {title: '요구 정리', description: '요구사항을 문서와 화면으로 정리하고, 프로토타입에서 동작을 확인합니다.', proof: '모아의 정리안 검토', href: '#moa-plan'},
+  {title: '첫 사용 안내', description: '처음 쓰는 사람도 따라 할 수 있도록 온보딩과 가이드를 만듭니다.', proof: '모아의 첫 사용 안내', href: '#moa-onboarding'},
+  {title: 'AI와 협업', description: '새로운 AI 도구를 익히고, 요구 정리와 구현, 검토에 맞게 활용합니다.', proof: 'Codex 작업 방식', href: '#workflow'},
+];
+
+export default function AxPortfolio() {
+  const [screenIndex, setScreenIndex] = useState(0);
+  const [demo, setDemo] = useState<string>();
+  const [zoom, setZoom] = useState<{src: string; alt: string}>();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const screen = demoScreens[screenIndex];
+
+  useEffect(() => {
+    document.title = '민사빈 | AX 포트폴리오';
+    const controller = new AbortController();
+    fetch('/documents/manifest.json', {signal: controller.signal})
+      .then(response => response.ok ? response.json() : null)
+      .then(manifest => {
+        const link: unknown = manifest?.profile?.project?.demo;
+        if (typeof link === 'string' && link.startsWith('https://')) setDemo(link);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (zoom && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [zoom]);
+
+  return (
+    <div className="ax-web ax-site" id="top">
+      <a className="ax-skip" href="#main">본문으로 건너뛰기</a>
+      <header className="ax-header">
+        <div className="ax-wrap ax-header-inner">
+          <a className="ax-brand" href="#top">민사빈</a>
+          <nav aria-label="목차">
+            <a href="#about">소개</a>
+            <a href="#moa">프로젝트</a>
+            <a href="#workflow">AI 작업 방식</a>
+            <a href="#contact">연락처</a>
+          </nav>
+          <a className="ax-action ax-action-solid ax-header-download" href={documents + '민사빈_AX_이력서.pdf'} download>
+            이력서 PDF <ArrowDown size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="ax-cover" id="about" aria-labelledby="ax-title">
+          <div className="ax-wrap ax-hero">
+            <div className="ax-intro">
+              <div className="ax-hero-introduction">
+                <h1 id="ax-title">AX <span>Developer</span></h1>
+                <div className="ax-hero-copy">
+                  <p className="ax-hero-statement">AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</p>
+                  <p>일하는 환경에서 반복되는 불편을 찾아 직접 도구를 만들고 배포합니다. 만든 뒤에도 실제로 사용해 보면서 막히는 지점을 찾아 고칩니다.</p>
+                  <p>AI에 구현을 맡길 때도 요구사항과 완료 기준을 먼저 적습니다. 사용자가 변경을 확인하고 승인할 수 있는 절차를 만들고, 구현 결과는 테스트와 실제 화면으로 확인합니다.</p>
+                </div>
+                <a className="ax-action ax-action-solid ax-hero-demo" href="#moa-demo">MOA 직접 해 보기 <ArrowUpRight size={16} aria-hidden="true" /></a>
+              </div>
+              <button className="ax-image-button ax-hero-visual" type="button" aria-label="MOA 정리안 검토 화면 크게 보기" onClick={() => setZoom({src: media + heroScreen.file, alt: heroScreen.alt})}>
+                <img src={media + heroScreen.file} alt={heroScreen.alt} width={heroScreen.width} height={heroScreen.height} fetchPriority="high" />
+                <span className="ax-hero-visual-caption"><span>MOA 정리안 검토 화면</span><ArrowUpRight size={16} aria-hidden="true" /></span>
+              </button>
+            </div>
+            <div className="ax-hero-shortcuts">
+              <nav id="project-index" aria-label="프로젝트 바로가기">
+                <a className="ax-action" href="#moa">MOA</a>
+                <a className="ax-action" href="#campus">학교 정보 챗봇</a>
+              </nav>
+              <div className="ax-hero-downloads" aria-label="PDF 다운로드">
+                <a className="ax-action" href={documents + '민사빈_AX_포트폴리오.pdf'} download>포트폴리오 PDF <ArrowDown size={14} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <dl className="ax-hero-skills" aria-label="프로젝트에 사용한 기술과 도구">
+              <div><dt>웹 구현</dt><dd>TypeScript, React, Next.js</dd></div>
+              <div><dt>데이터와 배포</dt><dd>Prisma, PostgreSQL, Vercel</dd></div>
+              <div><dt>AI와 협업</dt><dd>Codex, OpenAI API</dd><dd>하네스, 서브에이전트, MCP, 스킬</dd></div>
+              <div><dt>검증</dt><dd>Vitest, Playwright</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section className="ax-work" aria-labelledby="ax-work-title">
+          <div className="ax-wrap ax-work-layout">
+            <h2 id="ax-work-title">불편에서 개선까지</h2>
+            <ol>
+              {workingSteps.map(step => (
+                <li key={step.href}><h3>{step.title}</h3><p>{step.description}</p><a href={step.href}>{step.proof} <span aria-hidden="true">→</span></a></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="ax-wrap ax-section ax-feature-project" id="moa" aria-labelledby="ax-moa-title">
+          <div className="ax-section-heading">
+            <div>
+              <h2 id="ax-moa-title">자료를 정리해 주는<br className="ax-mobile-break" /> AI 챗봇 MOA</h2>
+            </div>
+            <div className="ax-actions">
+              <a className="ax-action ax-action-solid" href="#moa-demo">직접 해 보기</a>
+              {demo && <a className="ax-action" href={demo} target="_blank" rel="noreferrer">MOA 공개 데모</a>}
+              <a className="ax-action" href={github} target="_blank" rel="noreferrer">프로젝트 코드</a>
+            </div>
+          </div>
+          <p className="ax-lead">흩어진 자료를 찾고, 바뀔 폴더 구조를 먼저 확인한 뒤 파일을 옮기는 웹 서비스입니다. 개인 프로젝트로 기획부터 구현, 배포와 검증까지 맡았습니다.</p>
+
+          <div className="ax-case-main" id="moa-plan">
+            <div className="ax-case-text">
+              <h3>문서가 쌓일수록 정리와 검색이 어려웠습니다</h3>
+              <p>파일이 늘면서 어떤 문서가 어디에 있는지 기억하기 어려워졌습니다. 필요한 자료를 찾을 때는 파일명에 의존했고, 제목만으로 내용을 알기 어려운 문서는 하나씩 열어 확인해야 했습니다.</p>
+              <ul className="ax-project-summary">
+                <li>파일명과 본문에서 자료를 찾고, 선택한 문서로 질문하거나 정리안을 요청할 수 있게 했습니다.</li>
+                <li>현재 폴더와 변경 후 모습을 나란히 보여주고, 사용자가 승인한 뒤 파일 작업을 실행하도록 했습니다. 기존 파일을 덮어쓸 때는 복구 사본을 먼저 보관했습니다.</li>
+                <li>파일 작업을 Stepper로 나누고, URL과 작업 초안을 연결해 새로고침 뒤에도 검토를 이어갈 수 있게 했습니다.</li>
+                <li>잘 바뀌지 않는 설정 표시 정보는 Next.js Data Cache에서 재사용했습니다.</li>
+              </ul>
+              <dl className="ax-summary-results">
+                <div><dt>설정 반복 진입 중앙값</dt><dd>1.541초 → 0.675초</dd></div>
+                <div><dt>원본 보호 관련 검사</dt><dd>58개 통과</dd></div>
+              </dl>
+              <a className="ax-text-link" href="#verification">측정 조건과 검증 과정 보기</a>
+            </div>
+            <MoaPreviewDemo />
+          </div>
+
+          <div className="ax-decision-notes">
+            <section aria-labelledby="ax-file-safety-title">
+              <h3 id="ax-file-safety-title">파일을 바꾸기 전에 확인하고 남겼습니다</h3>
+              <p>AI는 정리안을 제안합니다. 사용자가 변경 전후의 폴더를 비교하고 승인하면 브라우저가 파일과 쓰기 권한을 다시 확인합니다. 복사할 위치에 같은 이름의 파일이 있으면 기존 대상 파일의 복구 사본을 따로 저장하고, 사본과 대상을 확인한 뒤 사용자가 덮어쓰기를 한 번 더 승인해야 실행합니다.</p>
+            </section>
+            <section aria-labelledby="ax-url-title">
+              <h3 id="ax-url-title">새로고침 뒤에도 작업을 이어갔습니다</h3>
+              <p>Stepper는 지금 할 일을 보여주고, URL의 searchParams에는 작업 종류, 단계, 초안 ID를 남겼습니다. 선택한 파일과 목적지는 브라우저의 IndexedDB 초안에 저장했습니다. 새로고침하면 초안을 불러와 현재 파일과 권한을 다시 확인한 뒤 검토 화면을 복원합니다. 파일 변경에는 다시 확인과 승인이 필요합니다.</p>
+            </section>
+            <section aria-labelledby="ax-components-title">
+              <h3 id="ax-components-title">여러 화면에 쓰는 UI를 공통 부품으로 만들었습니다</h3>
+              <p>목적지 탐색창, 경로 입력창, 생성 폼을 복사와 이동 화면에서 조합해 썼습니다. 공통 UI를 바꿀 때는 한 곳을 수정하고, 같은 이름을 만났을 때의 처리나 원본 보존처럼 작업마다 다른 규칙은 각 기능에서 관리했습니다.</p>
+            </section>
+          </div>
+
+          <section className="ax-app-evidence" aria-labelledby="ax-app-evidence-title">
+            <div>
+              <h3 id="ax-app-evidence-title">실제 MOA 화면</h3>
+              <p>정리안 검토부터 문서 미리보기와 답변 출처까지, 공개 데모에서 확인한 화면입니다.</p>
+            </div>
+            <div className="ax-gallery">
+              <div className="ax-gallery-controls" role="group" aria-label="MOA 화면 선택">
+                {demoScreens.map((item, index) => (
+                  <button key={item.file} type="button" aria-pressed={screenIndex === index} onClick={() => setScreenIndex(index)}>{item.label}</button>
+                ))}
+              </div>
+              <figure aria-live="polite">
+                <button className="ax-image-button" type="button" onClick={() => setZoom({src: media + screen.file, alt: screen.alt})} aria-label={screen.label + ' 화면 크게 보기'}>
+                  <img src={media + screen.file} alt={screen.alt} width={screen.width} height={screen.height} loading="lazy" />
+                </button>
+                <figcaption>{screen.description}</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section className="ax-architecture" aria-labelledby="ax-architecture-title">
+            <h3 id="ax-architecture-title">브라우저와 서버의 역할</h3>
+            <div className="ax-architecture-body">
+              <p>Next.js 안에서 화면, 인증 확인, API를 연결했습니다. 브라우저는 사용자가 연결한 폴더를 읽고 승인한 파일 작업을 실행합니다. 서버는 Better Auth로 세션을 확인하고, 동의한 범위의 자료를 모델에 전달합니다.</p>
+              <button className="ax-image-button" type="button" aria-label="MOA 아키텍처 크게 보기" onClick={() => setZoom({src:'/media/moa-architecture.svg',alt:'모아에서 브라우저와 서버가 맡는 역할'})}>
+                <img src="/media/moa-architecture.svg" alt="모아에서 브라우저와 서버가 맡는 역할" width={1600} height={900} loading="lazy" />
+              </button>
+            </div>
+          </section>
+
+          <section className="ax-onboarding" id="moa-onboarding" aria-labelledby="ax-onboarding-title">
+            <div>
+              <h3 id="ax-onboarding-title">처음 어디서 시작할지 안내했습니다</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>처음 들어오면 폴더, 채팅, 설정 중 어디서 시작할지 알기 어려웠습니다.</dd></div>
+                <div><dt>해결</dt><dd>준비된 예시 자료로 화면을 둘러보는 안내를 만들었습니다. 다음 단계로 진행하거나 건너뛰고 바로 체험할 수 있게 했습니다.</dd></div>
+              </dl>
+            </div>
+            <figure>
+              <button className="ax-image-button" type="button" aria-label="MOA 첫 사용 안내 크게 보기" onClick={() => setZoom({src:media + 'moa-onboarding.png',alt:'MOA 첫 사용 안내의 다음과 건너뛰기 버튼'})}>
+                <img src={media + 'moa-onboarding.png'} alt="MOA 첫 사용 안내의 다음과 건너뛰기 버튼" width={1366} height={950} loading="lazy" />
+              </button>
+            </figure>
+          </section>
+
+          <div className="ax-verification" id="verification">
+            <h3>문제 해결과 검증</h3>
+            <div className="ax-proof-grid">
+              <article>
+                <h4>메모장에서 바뀐 원본을 보호</h4>
+                <dl className="ax-problem">
+                  <div><dt>문제</dt><dd>저장 직후 메모장에서 고친 파일을 방금 저장한 결과로 받아들여, 다음 자동 저장에서 덮어쓸 수 있었습니다.</dd></div>
+                  <div><dt>해결</dt><dd>저장 직후 파일을 다시 읽어 쓰기로 한 내용과 비교했습니다. 내용이 다르면 다음 저장을 멈췄습니다. 파일 크기와 수정 시각이 같은 경우도 Vitest로 재현했습니다.</dd></div>
+                </dl>
+                <p className="ax-result"><strong>58개</strong> 관련 검사 통과</p>
+              </article>
+              <article>
+                <h4>같은 설정 정보를 기다리는 시간 단축</h4>
+                <dl className="ax-problem">
+                  <div><dt>문제</dt><dd>설정을 열 때마다 같은 표시 정보를 다시 기다려야 했습니다.</dd></div>
+                  <div><dt>해결</dt><dd>잘 바뀌지 않는 정보를 로그인 뒤 준비하고, 설정을 다시 열 때 Next.js Data Cache에서 재사용했습니다. 같은 로컬 프로덕션 환경에서 반복 진입을 비교했습니다.</dd></div>
+                </dl>
+                <p className="ax-result"><strong>1.541초 → 0.675초</strong> 중앙값 약 56.2% 감소</p>
+              </article>
+            </div>
+            <p className="ax-qa-note"><strong>브라우저 확인</strong> Playwright로 온보딩, 원문 미리보기, 질문 자료 선택을 조작했습니다. 배포 검증에서는 두 가상 문서의 답변과 출처도 확인했습니다.</p>
+          </div>
+        </section>
+
+        <section className="ax-workflow" id="workflow" aria-labelledby="ax-workflow-title">
+          <div className="ax-wrap ax-section">
+            <h2 id="ax-workflow-title" className="ax-display-title">Codex와 작업한 방식</h2>
+            <figure className="ax-codex-flow">
+              <div className="ax-flow-board">
+                <div className="ax-flow-zone" aria-hidden="true" />
+                <svg className="ax-flow-wires" viewBox="0 0 1200 432" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <marker id="ax-flow-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="m0 0 8 4-8 4Z" fill="currentColor" />
+                    </marker>
+                  </defs>
+                  <path d="M214 72H232Q244 72 244 84V204Q244 216 256 216H267" markerEnd="url(#ax-flow-tip)" />
+                  <path d="M454 216H468Q480 216 480 204V156Q480 144 492 144H507" markerEnd="url(#ax-flow-tip)" />
+                  <path d="M454 216H468Q480 216 480 228V276Q480 288 492 288H507" markerEnd="url(#ax-flow-tip)" />
+                  <path d="M694 144H708Q720 144 720 156V204Q720 216 732 216H747" markerEnd="url(#ax-flow-tip)" />
+                  <path d="M694 288H708Q720 288 720 276V228Q720 216 732 216H747" markerEnd="url(#ax-flow-tip)" />
+                  <path d="M934 216H944Q956 216 956 204V84Q956 72 968 72H987" markerEnd="url(#ax-flow-tip)" />
+                  <path className="ax-flow-return" d="M1174 72H1178Q1190 72 1190 84V378Q1190 390 1178 390H372Q360 390 360 378V272" markerEnd="url(#ax-flow-tip)" />
+                </svg>
+                <div className="ax-flow-node ax-flow-owner">
+                  <UserRound aria-hidden="true" />
+                  <h3>내가 기준을 정함</h3>
+                  <p>사용자가 할 일과 완료 조건</p>
+                </div>
+                <div className="ax-flow-node ax-flow-lead">
+                  <span className="ax-flow-brand"><img src={media + 'codex-symbol.png'} width={25} height={25} alt="Codex" /></span>
+                  <h3>메인 에이전트</h3>
+                  <p>담당 파일을 나누고 변경을 통합</p>
+                </div>
+                <div className="ax-flow-node ax-flow-build">
+                  <CodeXml aria-hidden="true" />
+                  <h3>구현 에이전트</h3>
+                  <p>화면과 조작 구현</p>
+                </div>
+                <div className="ax-flow-node ax-flow-test">
+                  <FlaskConical aria-hidden="true" />
+                  <h3>테스트 에이전트</h3>
+                  <p>실패 재현과 실행 화면 확인</p>
+                </div>
+                <div className="ax-flow-node ax-flow-review">
+                  <ScanSearch aria-hidden="true" />
+                  <h3>금붕어 독립 검토</h3>
+                  <p>새 에이전트가 현재 코드와 테스트 확인</p>
+                </div>
+                <div className="ax-flow-node ax-flow-approval">
+                  <ClipboardCheck aria-hidden="true" />
+                  <h3>내가 다시 확인</h3>
+                  <p>화면과 결과를 보고 수정 판단</p>
+                </div>
+                <span className="ax-flow-return-label">수정이 필요하면 메인 에이전트에 다시 요청</span>
+              </div>
+              <figcaption>작업 전시관에서는 담당 파일과 완료 기준을 정해 화면 구현과 테스트 준비를 병렬로 진행했습니다. MOA의 금붕어 검토에서는 구현 대화를 보지 않은 에이전트가 빠진 조건을 찾았습니다.</figcaption>
+            </figure>
+            <dl className="ax-flow-tools">
+              <div><dt>하네스</dt><dd>AGENTS.md에 참고 자료와 검사 순서를 적고, 변경 뒤 Vitest와 Playwright로 확인했습니다.</dd></div>
+              <div><dt>서브에이전트</dt><dd>구현과 테스트에 각각 작업 범위를 주고, 구현에 참여하지 않은 에이전트에게 별도 검토를 맡겼습니다.</dd></div>
+              <div><dt>MCP</dt><dd>GitHub에서 모아 커밋의 검사 상태를 확인하고, Node REPL에서 포트폴리오 작업 결과를 확인했습니다.</dd></div>
+              <div><dt>스킬</dt><dd>요구 정리, 화면 설계, 파일 보호, 코드 검토와 테스트에 맞는 스킬을 골라 썼습니다.</dd></div>
+            </dl>
+            <p className="ax-workflow-result"><strong>Codex 훅으로 작업 상태 자동 수집</strong> 요청과 서브에이전트의 시작·종료 이벤트를 받아 작업실 화면에 표시했습니다. 에이전트별 진행과 완료 상태를 한눈에 확인할 수 있었습니다.</p>
+            <div className="ax-codex-records">
+              <h3>다음 작업에서도 같은 기준을 쓸 수 있게 기록했습니다</h3>
+              <dl>
+                <div><dt>구현 전에 정한 기준</dt><dd>프로토타입과 기존 코드, 예시를 주고 필요한 기능과 수정할 파일 범위, 그대로 유지할 동작, 완료 조건을 적었습니다. 파일 변경을 제안하는 단계와 사용자가 승인하는 단계를 구분하고, 원본 보존 규칙도 요구사항에 명시했습니다.</dd></div>
+                <div><dt>요구사항과 질문</dt><dd>새 요구사항에는 번호를 붙이고 취소와 정정을 기록했습니다. 제가 질문하고 비교한 대안과 결정 이유는 별도로 남겼습니다. 다음 작업을 시작할 때 참고할 자료를 AGENTS.md에 연결했습니다.</dd></div>
+                <div><dt>오류와 재검증</dt><dd>발견한 오류는 발생 조건, 원인, 수정과 검증 결과를 모았습니다. 자세한 재현 과정과 남은 문제는 인수인계에 남겼고, 수정 뒤에는 같은 조건으로 테스트하거나 실행 화면을 다시 확인했습니다.</dd></div>
+              </dl>
+            </div>
+            <section className="ax-skill-uses" aria-labelledby="ax-skill-uses-title">
+              <h3 id="ax-skill-uses-title">스킬을 쓴 곳</h3>
+              <dl>
+                <div><dt>기획</dt><dd>작업 기록 스킬로 요구사항과 수정 이력을 관리했습니다. 시안에 필요한 동작과 완료 기준을 적고 구현 전에 확인했습니다.</dd></div>
+                <div><dt>디자인</dt><dd>Design Taste와 Minimalist UI를 시안에 적용했습니다. 자료 목록과 본문의 공간을 나누고, 사용자가 눌러야 할 조작을 먼저 보이게 했습니다.</dd></div>
+                <div><dt>안전장치</dt><dd>파일 작업 스킬에는 사용자 승인, 충돌 확인, 원본 보호 기준을 뒀습니다. API 스킬에는 인증 확인과 입력 검증, 요청 취소 조건을 적었습니다.</dd></div>
+                <div><dt>검토와 테스트</dt><dd>금붕어 독립 검토로 놓친 조건을 찾았습니다. Vitest로 실패 조건을 재현하고 Playwright로 실제 화면을 조작해 확인했습니다. 수정 이유와 검사 결과는 기록에 남겼습니다.</dd></div>
+              </dl>
+            </section>
+            <p className="ax-workflow-result"><strong>WORKROOM 화면 검증</strong> 약 20분 동안 18개 장면을 2,448회 전환해 브라우저 오류 0건을 확인했습니다.</p>
+          </div>
+        </section>
+
+        <section className="ax-wrap ax-section" id="campus" aria-labelledby="ax-campus-title">
+          <h2 id="ax-campus-title" className="ax-display-title">한경국립대 학교 정보 챗봇</h2>
+          <div className="ax-campus-layout">
+            <dl className="ax-problem">
+              <div><dt>문제</dt><dd>공지, 학사일정, 식단이 여러 학교 사이트에 흩어져 있어 필요한 정보를 한곳에서 찾기 어려웠습니다.</dd></div>
+              <div><dt>해결</dt><dd>팀에서 약 6개 학교 사이트의 정보를 크롤링해 한 챗봇에서 찾을 수 있게 했습니다.</dd></div>
+              <div><dt>담당</dt><dd>React와 TypeScript로 채팅, 공지, 일정 화면을 만들고 학교 정보 API를 연결했습니다. 답변에서 공지 원문과 학사일정도 확인할 수 있게 했습니다.</dd></div>
+            </dl>
+            <figure className="ax-campus">
+              <button className="ax-image-button" type="button" aria-label="학교 정보 챗봇 화면 크게 보기" onClick={() => setZoom({src:media + 'campus-chat.png',alt:'학교 챗봇의 공지와 식단 답변'})}>
+                <img src={media + 'campus-chat.png'} alt="학교 챗봇의 공지와 식단 답변" width={1273} height={938} loading="lazy" />
+              </button>
+              <figcaption>학교 챗봇의 공지와 식단 답변</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="ax-wrap ax-education" aria-labelledby="ax-education-title">
+          <h2 id="ax-education-title">학습과 연구</h2>
+          <ul>
+            <li>한경국립대학교 소프트웨어융합학과 졸업</li>
+            <li>LG CNS AM Inspire Camp 7기 교육 중</li>
+            <li>생성형 AI 기반 포트폴리오 요약 플랫폼 논문 제1저자</li>
+            <li>BRIGHT MAKERS EXPO 2025 캡스톤디자인 경진대회 우수상</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer id="contact" className="ax-footer">
+        <div className="ax-wrap"><h2 className="ax-display-title">연락처</h2><a href={'mailto:' + contact}>{contact}</a><a href="#top">위로 이동 ↑</a></div>
+      </footer>
+
+      <dialog ref={dialog} className="ax-image-dialog" aria-label="화면 확대" onClose={() => setZoom(undefined)} onClick={event => {if (event.target === event.currentTarget) event.currentTarget.close();}}>
+        {zoom && <div>
+          <div className="ax-dialog-actions">
+            <a href={zoom.src} target="_blank" rel="noreferrer">이미지 원본</a>
+            <form method="dialog"><button type="submit" autoFocus>닫기</button></form>
+          </div>
+          <img src={zoom.src} alt={zoom.alt} />
+        </div>}
+      </dialog>
+    </div>
+  );
+}

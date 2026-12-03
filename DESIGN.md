@@ -83,6 +83,8 @@
 - VoltaON resume: use two columns for the eight project cases to shorten lines, and leave more space between cases. The web reader uses a single column at widths of 900px or less. Keep the portrait and the 12pt body in the two-page A4 PDF.
 
 ## Implementation constraints
+
+- InBody and the shared AX site use selectable web text, real links, and native layout. Screenshots illustrate the project only. PDF pages are for download and never serve as the website body.
 - React18 + Vite6 existing toolchain. No dependency upgrades or new framework.
 - Generated content must record source hashes and selected/excluded case IDs.
 - Old files with uncommitted user edits stay intact in archive.
