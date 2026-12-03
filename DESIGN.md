@@ -85,6 +85,8 @@
 ## Implementation constraints
 
 - InBody and the shared AX site use selectable web text, real links, and native layout. Screenshots illustrate the project only. PDF pages are for download and never serve as the website body.
+- The scrollable `/ax` site is the web reference for company-specific AX pages. Keep its introduction, project evidence and work-process navigation. Tailor the cases and resume to the role.
+- Use the approved 23-page common AX expanded manuscript and PDF as the complete submission reference. Company PDFs select the relevant pages separately from the scrollable website.
 - React18 + Vite6 existing toolchain. No dependency upgrades or new framework.
 - Generated content must record source hashes and selected/excluded case IDs.
 - Old files with uncommitted user edits stay intact in archive.

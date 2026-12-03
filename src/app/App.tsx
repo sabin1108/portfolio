@@ -1,5 +1,5 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
-import type {KeyboardEvent, MouseEvent} from 'react';
+import type {KeyboardEvent} from 'react';
 import {ArrowDownToLine, ArrowUpRight, ChevronLeft, FileText, Menu, Minus, Plus, X, ZoomIn} from 'lucide-react';
 import applicationCompanies from './application-companies.json';
 import {createWheelNavigation, wheelPixels} from './wheel-navigation';
@@ -107,7 +107,6 @@ function Viewer({documents, company}: {documents: ViewerDocuments; company: Comp
   const selectedResume = tab === 'resume' ? documents.resume : undefined;
   const doc = selectedResume ?? documents.portfolio;
   const resume = Boolean(selectedResume);
-  const axPortfolio = !resume && company?.route === '/InBody';
   const current = doc.pages[Math.min(active, doc.pages.length - 1)];
   const {profile} = documents;
 
@@ -234,15 +233,6 @@ function Viewer({documents, company}: {documents: ViewerDocuments; company: Comp
     wheelNavigation.lock(performance.now());
     if (resume) document.getElementById(`${doc.id}-${next}`)?.scrollIntoView({block: 'start', behavior: 'instant'});
   }
-  function openSlideLink(event: MouseEvent<HTMLElement>) {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
-    const link = event.target.closest<HTMLAnchorElement>('a[data-slide-target]');
-    if (!link) return;
-    const target = Number(link.dataset.slideTarget);
-    if (!Number.isInteger(target) || target < 1 || target > doc.pages.length) return;
-    event.preventDefault();
-    move(target - 1);
-  }
   function renderPage(page: DocumentPage, index: number) {
     return <section key={page.id} id={`${doc.id}-${index}`} className={`document-page ${resume ? 'resume-page' : 'slide-reader'}`} data-page={index} aria-label={page.title}>
       <DocumentSurface page={page} fitSlide={!resume}/>
@@ -250,7 +240,7 @@ function Viewer({documents, company}: {documents: ViewerDocuments; company: Comp
     </section>;
   }
 
-  return <div className={`viewer-shell ${resume ? 'resume-view' : 'deck-view'}${axPortfolio ? ' ax-reader' : ''}`}>
+  return <div className={`viewer-shell ${resume ? 'resume-view' : 'deck-view'}`}>
     <a className="skip-link" href="#document" onClick={event => {event.preventDefault(); document.getElementById('document')?.focus();}}>본문으로 이동</a>
     <aside className={`page-index toc-rail ${menu ? 'is-open' : ''}`} aria-label="문서 목차">
       <button className="toc-toggle" type="button" aria-expanded={menu} aria-label={menu ? '목차 접기' : '목차 펼치기'} onClick={() => setMenu(!menu)}>{menu ? <X size={20}/> : <Menu size={20}/>}</button>
@@ -268,7 +258,7 @@ function Viewer({documents, company}: {documents: ViewerDocuments; company: Comp
       </div>
     </div>
     <div ref={viewport} className={`workspace ${resume ? 'resume-workspace' : 'portfolio-workspace'}`}>
-      <main id="document" tabIndex={-1} className={`document-pages ${resume ? '' : 'slide-document'}`} aria-label={doc.title} role={company ? 'tabpanel' : undefined} aria-labelledby={company ? `tab-${tab}` : undefined} onClick={openSlideLink}>
+      <main id="document" tabIndex={-1} className={`document-pages ${resume ? '' : 'slide-document'}`} aria-label={doc.title} role={company ? 'tabpanel' : undefined} aria-labelledby={company ? `tab-${tab}` : undefined}>
         {resume ? doc.pages.map(renderPage) : renderPage(current, Math.min(active, doc.pages.length - 1))}
       </main>
     </div>

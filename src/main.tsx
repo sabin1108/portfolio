@@ -4,10 +4,12 @@ import App from './app/App';
 import './styles/index.css';
 
 const AxPortfolio = React.lazy(() => import('./app/AxPortfolio'));
-const isAxPortfolio = window.location.pathname === '/ax' && !window.location.search;
+const InBodyPortfolio = React.lazy(() => import('./app/InBodyPortfolio'));
+const path = window.location.search ? '' : window.location.pathname;
+const Route = path === '/ax' ? AxPortfolio : path === '/InBody' ? InBodyPortfolio : App;
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    {isAxPortfolio ? <React.Suspense fallback={null}><AxPortfolio /></React.Suspense> : <App />}
+    <React.Suspense fallback={null}><Route /></React.Suspense>
   </React.StrictMode>,
 );

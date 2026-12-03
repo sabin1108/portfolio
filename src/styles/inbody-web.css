@@ -1,0 +1,161 @@
+.inbody-web-context {
+  margin-bottom: .9rem !important;
+  color: var(--ax-accent);
+  font-size: .85rem;
+}
+
+.inbody-web .ax-intro h1 {
+  font-size: clamp(2.1rem, 3.75vw, 3.35rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.inbody-web-metrics > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .35rem;
+}
+
+.inbody-web-metrics dt {
+  color: var(--ax-muted);
+  font-size: .83rem;
+  font-weight: 500;
+}
+
+.inbody-web-metrics dd {
+  color: var(--ax-accent);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.inbody-web-case,
+.inbody-web-resume {
+  border-top: 1px solid var(--ax-line);
+}
+
+.inbody-web-case > .document-sheet {
+  position: relative;
+  background: transparent;
+}
+
+.inbody-web .document-sheet .ax-sheet {
+  --paper: var(--ax-paper);
+  --ink: var(--ax-ink);
+  --muted: var(--ax-muted);
+  --line: var(--ax-line);
+  --green: var(--ax-accent);
+  --panel: var(--ax-panel);
+  --white: #20201d;
+  --blue: var(--ax-accent);
+  width: auto;
+  height: auto;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.inbody-web .document-sheet .ax-sheet > h2 {
+  color: var(--ink);
+  font: 550 clamp(1.85rem, 3.5vw, 3.1rem)/1.2 var(--ax-text);
+  letter-spacing: -.037em;
+}
+
+.inbody-web .document-sheet .ax-sheet .lead {
+  max-width: 52rem;
+  color: var(--muted);
+  margin: .85rem 0 1.6rem;
+}
+
+.inbody-web .ax-sheet .panel h3 {
+  color: var(--green);
+  font-size: 1.08rem;
+}
+
+.inbody-web .ax-sheet .inbody-flow h3 {
+  margin: 0;
+  color: var(--green);
+  font-size: .98rem;
+}
+
+.inbody-web .ax-sheet .capture-frame {
+  border-radius: .8rem;
+}
+
+.inbody-web .ax-sheet .capture img {
+  height: auto;
+  max-height: min(55vh, 450px);
+}
+
+.inbody-web-resume .ax-section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.inbody-web-resume-body {
+  overflow: hidden;
+  color-scheme: light;
+  border: 1px solid var(--ax-line);
+  border-radius: 1rem;
+}
+
+.inbody-web-resume-body .inbody-resume-sheet > footer {
+  display: none;
+}
+
+.inbody-web-resume-body > :first-child .inbody-resume-sheet {
+  padding-bottom: 0;
+}
+
+.inbody-web .inbody-resume-sheet :is(a, button):focus-visible {
+  outline-color: #244e67;
+}
+
+@media (max-width: 820px) {
+  .inbody-web .document-sheet .ax-sheet .inbody-items-with-figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inbody-web .document-sheet .ax-sheet .inbody-flow {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    align-items: stretch;
+    gap: .55rem;
+    padding: .75rem;
+  }
+
+  .inbody-web .document-sheet .ax-sheet .inbody-flow-node {
+    grid-area: auto;
+    width: 100%;
+  }
+
+  .inbody-web .document-sheet .ax-sheet .inbody-flow-wires {
+    display: none;
+  }
+
+  .inbody-web .document-sheet .ax-sheet .inbody-flow-return {
+    position: static;
+    grid-column: 1 / -1;
+    transform: none;
+    padding: 0;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .inbody-web .document-sheet .ax-sheet :is(.inbody-items, .inbody-items-three) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inbody-web .document-sheet .ax-sheet :is(th, td) {
+    padding: .45rem;
+    overflow-wrap: anywhere;
+  }
+
+  .inbody-web :where(section[id], main[id]) {
+    scroll-margin-top: 8rem;
+  }
+}
