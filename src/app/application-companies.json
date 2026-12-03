@@ -50,5 +50,9 @@
   "secube": {
     "path": "/Secube",
     "name": "㈜시큐브"
+  },
+  "inbody": {
+    "path": "/InBody",
+    "name": "(주)인바디"
   }
 }
