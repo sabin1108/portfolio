@@ -30,8 +30,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.inbody-web-case,
-.inbody-web-resume {
+.inbody-web-case {
   border-top: 1px solid var(--ax-line);
 }
 
@@ -89,8 +88,10 @@
   max-height: min(55vh, 450px);
 }
 
-.inbody-web-resume .ax-section-heading {
+.inbody-web-resume > h1 {
   margin-bottom: 1.5rem;
+  font-size: clamp(1.85rem, 3.5vw, 3.1rem);
+  line-height: 1.2;
 }
 
 .inbody-web-resume-body {

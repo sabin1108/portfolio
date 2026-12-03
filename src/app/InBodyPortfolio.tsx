@@ -10,12 +10,16 @@ type Manifest = {
   documents: {portfolio: DocumentEntry; resume: DocumentEntry};
 };
 type InBodyContent = {
+  kind: 'portfolio';
   profile: Manifest['profile'];
   portfolio: DocumentEntry;
-  resume: DocumentEntry;
   headline: string;
   summary: string[];
   metrics: {label: string; value: string}[];
+} | {
+  kind: 'resume';
+  profile: Manifest['profile'];
+  resume: DocumentEntry;
 };
 
 const documentPath = '/documents/applications/inbody/';
@@ -34,15 +38,20 @@ function isDocumentEntry(value: unknown): value is DocumentEntry {
       && typeof page.title === 'string' && typeof page.html === 'string');
 }
 
-function readContent(manifest: Partial<Manifest>): InBodyContent {
-  const portfolio = manifest.documents?.portfolio;
-  const resume = manifest.documents?.resume;
-  if (!isDocumentEntry(portfolio) || !isDocumentEntry(resume)
-    || typeof manifest.profile?.name !== 'string' || typeof manifest.profile?.email !== 'string') {
-    throw new Error('Invalid InBody portfolio manifest');
+function readContent(manifest: Partial<Manifest>, resumeOnly: boolean): InBodyContent {
+  const {profile, documents} = manifest;
+  if (typeof profile?.name !== 'string' || typeof profile?.email !== 'string') {
+    throw new Error('Invalid InBody profile');
   }
+  if (resumeOnly) {
+    const resume = documents?.resume;
+    if (!isDocumentEntry(resume)) throw new Error('Invalid InBody resume');
+    return {kind: 'resume', profile, resume};
+  }
+  const portfolio = documents?.portfolio;
+  if (!isDocumentEntry(portfolio)) throw new Error('Invalid InBody portfolio');
 
-  // The same-origin manifest contains our authored markup for the web portfolio and resume.
+  // The same-origin manifest contains our authored web markup.
   const parser = new DOMParser();
   const [cover, ...details] = portfolio.pages;
   const coverMarkup = parser.parseFromString(cover.html, 'text/html');
@@ -77,23 +86,23 @@ function readContent(manifest: Partial<Manifest>): InBodyContent {
     return {id, title: page.title, html: content.innerHTML};
   });
 
-  return {profile: manifest.profile, portfolio: {...portfolio, pages}, resume, headline: cover.title, summary, metrics};
+  return {kind: 'portfolio', profile, portfolio: {...portfolio, pages}, headline: cover.title, summary, metrics};
 }
 
-export default function InBodyPortfolio() {
+export default function InBodyPortfolio({resumeOnly}: {resumeOnly: boolean}) {
   const [data, setData] = useState<InBodyContent>();
   const [hasError, setHasError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    document.title = '인바디 AX 포트폴리오와 이력서 | 민사빈';
+    document.title = resumeOnly ? '인바디 이력서 | 민사빈' : '인바디 AX 포트폴리오 | 민사빈';
     const controller = new AbortController();
     fetch(`${documentPath}manifest.json`, {signal: controller.signal})
       .then(response => {
         if (!response.ok) throw new Error('InBody portfolio unavailable');
         return response.json();
       })
-      .then(readContent)
+      .then(manifest => readContent(manifest, resumeOnly))
       .then(content => {
         if (!controller.signal.aborted) setData(content);
       })
@@ -101,10 +110,10 @@ export default function InBodyPortfolio() {
         if (!controller.signal.aborted) setHasError(true);
       });
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, resumeOnly]);
 
   useEffect(() => {
-    if (!data) return;
+    if (data?.kind !== 'portfolio') return;
     const frame = requestAnimationFrame(() => {
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     });
@@ -118,11 +127,32 @@ export default function InBodyPortfolio() {
             setHasError(false);
             setAttempt(value => value + 1);
           }}>다시 불러오기</button></>
-        : <p role="status">인바디 포트폴리오를 불러오고 있습니다.</p>}
+        : <p role="status">인바디 {resumeOnly ? '이력서를' : '포트폴리오를'} 불러오고 있습니다.</p>}
     </main></div>;
   }
 
-  const {profile, portfolio, resume, headline, summary, metrics} = data;
+  if (data.kind === 'resume') {
+    const {profile, resume} = data;
+    return <div className="ax-web ax-site inbody-web">
+      <a className="ax-skip" href="#resume">본문으로 건너뛰기</a>
+      <header className="ax-header">
+        <div className="ax-wrap ax-header-inner">
+          <a className="ax-brand" href="/InBody">{profile.name} 포트폴리오</a>
+          <a className="ax-action ax-action-solid ax-header-download" href={resume.pdf} download>
+            이력서 PDF <ArrowDown size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </header>
+      <main className="ax-wrap ax-section inbody-web-resume" id="resume" aria-labelledby="resume-title">
+        <h1 id="resume-title">인바디 이력서</h1>
+        <div className="inbody-web-resume-body">
+          {resume.pages.map(({id, html}) => <div key={id} dangerouslySetInnerHTML={{__html: html}} />)}
+        </div>
+      </main>
+    </div>;
+  }
+
+  const {profile, portfolio, headline, summary, metrics} = data;
   return <div className="ax-web ax-site inbody-web" id="top">
     <a className="ax-skip" href="#inbody-main">본문으로 건너뛰기</a>
     <header className="ax-header">
@@ -133,7 +163,6 @@ export default function InBodyPortfolio() {
           <a href="#results">성과</a>
           <a href="#codex">Codex</a>
           <a href="#retrospective">회고</a>
-          <a href="#resume">이력서</a>
         </nav>
         <a className="ax-action ax-action-solid ax-header-download" href={portfolio.pdf} download>
           포트폴리오 PDF <ArrowDown size={16} aria-hidden="true" />
@@ -150,7 +179,6 @@ export default function InBodyPortfolio() {
             <div className="ax-hero-copy">{summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
             <div className="ax-actions ax-hero-demo">
               <a className="ax-action ax-action-solid" href="#project">프로젝트 보기</a>
-              <a className="ax-action" href="#resume">웹 이력서 보기</a>
             </div>
           </div>
           <a className="ax-image-button ax-hero-visual" href={reviewImage} target="_blank" rel="noopener noreferrer">
@@ -170,15 +198,6 @@ export default function InBodyPortfolio() {
         </section>)}
       </div>
 
-      <section className="ax-wrap ax-section inbody-web-resume" id="resume" aria-labelledby="resume-title">
-        <div className="ax-section-heading">
-          <h2 id="resume-title">인바디 이력서</h2>
-          <a className="ax-action ax-action-solid" href={resume.pdf} download>이력서 PDF <ArrowDown size={16} aria-hidden="true" /></a>
-        </div>
-        <div className="inbody-web-resume-body">
-          {resume.pages.map(({id, html}) => <div key={id} dangerouslySetInnerHTML={{__html: html}} />)}
-        </div>
-      </section>
     </main>
 
     <footer className="ax-footer">
