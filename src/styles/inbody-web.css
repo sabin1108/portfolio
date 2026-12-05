@@ -88,6 +88,33 @@
   max-height: min(55vh, 450px);
 }
 
+.inbody-web .inbody-portfolio-sheet :is(.reading-tree-pair, .reading-outcome) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inbody-web .inbody-portfolio-sheet .reading-tree {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.inbody-web .inbody-portfolio-sheet .reading-tree:last-child {
+  background: var(--panel);
+}
+
+.inbody-web .inbody-portfolio-sheet .reading-tree pre {
+  overflow: auto;
+  margin: 9px 0 0;
+  color: var(--ink);
+  font: 14px/1.6 Consolas, "Malgun Gothic", monospace;
+}
+
+.inbody-web .inbody-portfolio-sheet .reading-outcome { margin-top: 20px; }
+
 .inbody-web-resume > h1 {
   margin-bottom: 1.5rem;
   font-size: clamp(1.85rem, 3.5vw, 3.1rem);
@@ -147,6 +174,9 @@
 }
 
 @media (max-width: 600px) {
+  .inbody-web .inbody-portfolio-sheet :is(.reading-tree-pair, .reading-outcome) {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .inbody-web .document-sheet .ax-sheet :is(.inbody-items, .inbody-items-three) {
     grid-template-columns: minmax(0, 1fr);
   }
