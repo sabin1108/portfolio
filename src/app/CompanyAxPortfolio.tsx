@@ -5,11 +5,12 @@ import '../styles/inbody-web.css';
 
 type Page = {id: string; title: string; html: string};
 type DocumentEntry = {pdf: string; pages: Page[]};
+type Company = 'inbody' | 'teamjcurve';
 type Manifest = {
   profile: {name: string; email: string};
-  documents: {portfolio: DocumentEntry; resume: DocumentEntry};
+  documents: {portfolio: DocumentEntry; resume?: DocumentEntry};
 };
-type InBodyContent = {
+type AxContent = {
   kind: 'portfolio';
   profile: Manifest['profile'];
   portfolio: DocumentEntry;
@@ -22,11 +23,11 @@ type InBodyContent = {
   resume: DocumentEntry;
 };
 
-const documentPath = '/documents/applications/inbody/';
+const companyNames = {inbody: '인바디', teamjcurve: '팀제이커브'};
 const reviewImage = '/documents/ax/media/moa-review-browser.png';
-const sectionIds = ['project', 'architecture', 'workflow', 'document-results', 'results', 'codex', 'validation', 'retrospective'];
+const inBodySectionIds = ['project', 'architecture', 'workflow', 'document-results', 'results', 'codex', 'validation', 'retrospective'];
 
-function isDocumentEntry(value: unknown): value is DocumentEntry {
+function isDocumentEntry(value: unknown, documentPath: string): value is DocumentEntry {
   if (!value || typeof value !== 'object') return false;
   const document = value as Partial<DocumentEntry>;
   return typeof document.pdf === 'string'
@@ -38,18 +39,18 @@ function isDocumentEntry(value: unknown): value is DocumentEntry {
       && typeof page.title === 'string' && typeof page.html === 'string');
 }
 
-function readContent(manifest: Partial<Manifest>, resumeOnly: boolean): InBodyContent {
+function readContent(manifest: Partial<Manifest>, documentPath: string, resumeOnly: boolean, sectionIds: string[]): AxContent {
   const {profile, documents} = manifest;
   if (typeof profile?.name !== 'string' || typeof profile?.email !== 'string') {
-    throw new Error('Invalid InBody profile');
+    throw new Error('Invalid AX profile');
   }
   if (resumeOnly) {
     const resume = documents?.resume;
-    if (!isDocumentEntry(resume)) throw new Error('Invalid InBody resume');
+    if (!isDocumentEntry(resume, documentPath)) throw new Error('Invalid AX resume');
     return {kind: 'resume', profile, resume};
   }
   const portfolio = documents?.portfolio;
-  if (!isDocumentEntry(portfolio)) throw new Error('Invalid InBody portfolio');
+  if (!isDocumentEntry(portfolio, documentPath)) throw new Error('Invalid AX portfolio');
 
   // The same-origin manifest contains our authored web markup.
   const parser = new DOMParser();
@@ -67,7 +68,7 @@ function readContent(manifest: Partial<Manifest>, resumeOnly: boolean): InBodyCo
     const id = sectionIds[index] ?? page.id;
     const document = parser.parseFromString(page.html, 'text/html');
     const content = document.querySelector('.ax-content');
-    if (!content) throw new Error('Invalid InBody section');
+    if (!content) throw new Error('Invalid AX section');
     content.querySelectorAll('h2').forEach(heading => {
       const subheading = document.createElement('h3');
       subheading.append(...heading.childNodes);
@@ -89,20 +90,22 @@ function readContent(manifest: Partial<Manifest>, resumeOnly: boolean): InBodyCo
   return {kind: 'portfolio', profile, portfolio: {...portfolio, pages}, headline: cover.title, summary, metrics};
 }
 
-export default function InBodyPortfolio({resumeOnly}: {resumeOnly: boolean}) {
-  const [data, setData] = useState<InBodyContent>();
+export default function CompanyAxPortfolio({company, resumeOnly}: {company: Company; resumeOnly: boolean}) {
+  const [data, setData] = useState<AxContent>();
   const [hasError, setHasError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const name = companyNames[company];
+  const documentPath = `/documents/applications/${company}/`;
 
   useEffect(() => {
-    document.title = resumeOnly ? '인바디 이력서 | 민사빈' : '인바디 AX 포트폴리오 | 민사빈';
+    document.title = `${name} ${resumeOnly ? '이력서' : 'AX 포트폴리오'} | 민사빈`;
     const controller = new AbortController();
     fetch(`${documentPath}manifest.json`, {signal: controller.signal})
       .then(response => {
-        if (!response.ok) throw new Error('InBody portfolio unavailable');
+        if (!response.ok) throw new Error('AX portfolio unavailable');
         return response.json();
       })
-      .then(manifest => readContent(manifest, resumeOnly))
+      .then(manifest => readContent(manifest, documentPath, resumeOnly, company === 'inbody' ? inBodySectionIds : []))
       .then(content => {
         if (!controller.signal.aborted) setData(content);
       })
@@ -110,7 +113,7 @@ export default function InBodyPortfolio({resumeOnly}: {resumeOnly: boolean}) {
         if (!controller.signal.aborted) setHasError(true);
       });
     return () => controller.abort();
-  }, [attempt, resumeOnly]);
+  }, [attempt, company, documentPath, name, resumeOnly]);
 
   useEffect(() => {
     if (data?.kind !== 'portfolio') return;
@@ -123,11 +126,11 @@ export default function InBodyPortfolio({resumeOnly}: {resumeOnly: boolean}) {
   if (!data) {
     return <div className="ax-web ax-site inbody-web"><main className="ax-wrap ax-section">
       {hasError
-        ? <><h1>인바디 문서를 불러오지 못했습니다</h1><button className="ax-action" type="button" onClick={() => {
+        ? <><h1>{name} 문서를 불러오지 못했습니다</h1><button className="ax-action" type="button" onClick={() => {
             setHasError(false);
             setAttempt(value => value + 1);
           }}>다시 불러오기</button></>
-        : <p role="status">인바디 {resumeOnly ? '이력서를' : '포트폴리오를'} 불러오고 있습니다.</p>}
+        : <p role="status">{name} {resumeOnly ? '이력서를' : '포트폴리오를'} 불러오고 있습니다.</p>}
     </main></div>;
   }
 
@@ -154,15 +157,15 @@ export default function InBodyPortfolio({resumeOnly}: {resumeOnly: boolean}) {
 
   const {profile, portfolio, headline, summary, metrics} = data;
   return <div className="ax-web ax-site inbody-web" id="top">
-    <a className="ax-skip" href="#inbody-main">본문으로 건너뛰기</a>
+    <a className="ax-skip" href="#ax-main">본문으로 건너뛰기</a>
     <header className="ax-header">
       <div className="ax-wrap ax-header-inner">
         <a className="ax-brand" href="#top">{profile.name}</a>
-        <nav aria-label="인바디 포트폴리오 목차">
+        <nav aria-label={`${name} 포트폴리오 목차`}>
           <a href="#project">프로젝트</a>
           <a href="#results">성과</a>
           <a href="#codex">Codex</a>
-          <a href="#retrospective">회고</a>
+          {company === 'inbody' ? <a href="#retrospective">회고</a> : <a href="#tools">작은 도구</a>}
         </nav>
         <a className="ax-action ax-action-solid ax-header-download" href={portfolio.pdf} download>
           포트폴리오 PDF <ArrowDown size={16} aria-hidden="true" />
@@ -170,11 +173,11 @@ export default function InBodyPortfolio({resumeOnly}: {resumeOnly: boolean}) {
       </div>
     </header>
 
-    <main id="inbody-main">
+    <main id="ax-main">
       <div className="ax-wrap ax-hero">
         <div className="ax-intro">
           <div className="ax-hero-introduction">
-            <p className="inbody-web-context">인바디 AX 기획 및 개발 지원</p>
+            <p className="inbody-web-context">{company === 'inbody' ? '인바디 AX 기획 및 개발 지원' : '팀제이커브 AX 프로젝트 매니저 지원'}</p>
             <h1>{headline}</h1>
             <div className="ax-hero-copy">{summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
             <div className="ax-actions ax-hero-demo">
