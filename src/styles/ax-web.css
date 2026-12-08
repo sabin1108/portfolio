@@ -302,6 +302,11 @@ html:has(.ax-site), body:has(.ax-site) { background: #171715; color-scheme: dark
 
 .ax-site #campus { border-top: 1px solid var(--ax-line); }
 .ax-campus-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(1.1rem, 4vw, 3.1rem); margin-top: 1.7rem; }
+.ax-document-trees { min-width: 0; margin: 0; display: grid; gap: .75rem; }
+.ax-document-trees > div { min-width: 0; padding: .9rem 1rem; border: 1px solid var(--ax-line); border-radius: .65rem; }
+.ax-document-trees h3 { font-size: .95rem; }
+.ax-document-trees pre { overflow-x: auto; margin: .5rem 0 0; font: .8rem/1.5 ui-monospace, monospace; }
+.ax-document-trees figcaption { color: var(--ax-muted); font-size: .85rem; }
 .ax-campus { max-width: 34rem; }
 .ax-campus img { height: auto; }
 .ax-education { display: grid; grid-template-columns: minmax(11rem, .65fr) minmax(0, 2fr); padding-block: 2.4rem 3.5rem; gap: 1.75rem; border-top: 1px solid var(--ax-line); }

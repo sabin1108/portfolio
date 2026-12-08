@@ -1,15 +1,12 @@
 import {useEffect, useRef, useState} from 'react';
 import {ArrowDown, ArrowUpRight, ClipboardCheck, CodeXml, FlaskConical, ScanSearch, UserRound} from 'lucide-react';
 import MoaPreviewDemo from './MoaPreviewDemo';
+import documentTrees from './moa-document-trees.json';
 import '../styles/ax-web.css';
 
 const documents = '/documents/ax/';
 const mPlaygroundDocuments = '/documents/applications/mplayground/민사빈_엠플레이그라운드_';
 const media = documents + 'media/';
-const readingResult = {
-  src: '/documents/applications/inbody/media/moa-reading-result.png',
-  alt: '모아에서 업무별 문서와 먼저 읽을 자료를 확인하는 화면',
-};
 const github = 'https://github.com/sabin1108/file_moa';
 const contact = 'minsabin1108@gmail.com';
 
@@ -295,6 +292,24 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
           </div>
         </section>
 
+        {mPlayground && <section className="ax-wrap ax-section ax-feature-project" id="document-classification" aria-labelledby="ax-classification-title">
+          <h2 id="ax-classification-title">MOA 개발 문서 398개의 읽기 순서를 정했습니다</h2>
+          <p className="ax-lead">프로젝트를 다시 시작할 때 필요한 기준부터 찾을 수 있도록, 기획서와 구현 명세, 테스트 기록의 사본을 읽을 시점에 따라 나눴습니다.</p>
+          <div className="ax-campus-layout">
+            <dl className="ax-problem">
+              <div><dt>분류 기준</dt><dd>10개 업무 영역과 38개 주제로 분류하고, 먼저 읽기 8개, 작업 중 참고 234개, 과거 기록 156개로 나눴습니다.</dd></div>
+              <div><dt>오분류 수정</dt><dd>현재 성능 정책이 과거 기록으로 분류됐습니다. 원문과 발췌를 비교해 빠진 제목을 찾고, 제목 목록과 지침을 보완한 뒤 같은 문서를 다시 확인했습니다.</dd></div>
+              <div><dt>AI 제안과 검토</dt><dd>문서 제목과 본문 발췌를 바탕으로 MOA가 335개를 제안했습니다. 보류·실패 63개는 Codex로 원문을 대조해 보완했고, 기존 제안 중 27개의 업무나 주제를 고쳤습니다.</dd></div>
+            </dl>
+            <figure className="ax-document-trees">
+              {Object.entries(documentTrees).map(([label, tree]) => (
+                <div key={label}><h3>{label}</h3><pre>{tree}</pre></div>
+              ))}
+              <figcaption>같은 Markdown 문서 4개의 정리 전후 경로입니다. 정리 후는 분류에 따라 배치한 비교 사본이며 하위 폴더 번호는 생략했습니다.</figcaption>
+            </figure>
+          </div>
+        </section>}
+
         <section className="ax-workflow" id="workflow" aria-labelledby="ax-workflow-title">
           <div className="ax-wrap ax-section">
             <h2 id="ax-workflow-title" className="ax-display-title">Codex와 작업한 방식</h2>
@@ -403,25 +418,6 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
             <li>BRIGHT MAKERS EXPO 2025 캡스톤디자인 경진대회 우수상</li>
           </ul>
         </section>
-
-        {mPlayground && <section className="ax-wrap ax-section ax-feature-project" id="document-classification" aria-labelledby="ax-classification-title">
-          <h2 id="ax-classification-title">실제 개발 문서 398개에 적용했습니다</h2>
-          <p className="ax-lead">프로젝트를 다시 시작할 때 필요한 기준부터 찾을 수 있도록, 기획서와 구현 명세, 테스트 기록의 사본을 읽을 시점에 따라 나눴습니다.</p>
-          <div className="ax-campus-layout">
-            <dl className="ax-problem">
-              <div><dt>분류 기준</dt><dd>10개 업무 영역과 38개 주제로 분류하고, 먼저 읽기 8개, 작업 중 참고 234개, 과거 기록 156개로 나눴습니다.</dd></div>
-              <div><dt>오분류 수정</dt><dd>현재 성능 정책이 과거 기록으로 분류됐습니다. 원문과 발췌를 비교해 빠진 제목을 찾고, 제목 목록과 지침을 보완한 뒤 같은 문서를 다시 확인했습니다.</dd></div>
-              <div><dt>검토 범위</dt><dd>MOA가 335개의 분류를 제안했습니다. 보류·실패 63개를 원문과 대조해 보완했고, 기존 제안 중 27개도 고쳤습니다.</dd></div>
-              <div><dt>실행 검증</dt><dd>실제 파일 이동과 복구는 핵심 문서 사본 8개로 확인했습니다.</dd></div>
-            </dl>
-            <figure className="ax-campus">
-              <button className="ax-image-button" type="button" aria-label="MOA 문서 분류 결과 크게 보기" onClick={() => setZoom(readingResult)}>
-                <img src={readingResult.src} alt={readingResult.alt} width={1150} height={936} loading="lazy" />
-              </button>
-              <figcaption>MOA에서 먼저 읽을 문서와 안내를 확인한 화면</figcaption>
-            </figure>
-          </div>
-        </section>}
 
         {mPlayground && <section className="ax-wrap ax-section ax-feature-project" id="application" aria-labelledby="ax-application-title">
           <h2 id="ax-application-title">엠플레이그라운드에서 검증하고 싶은 과제</h2>
