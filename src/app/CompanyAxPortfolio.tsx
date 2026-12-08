@@ -5,7 +5,6 @@ import '../styles/inbody-web.css';
 
 type Page = {id: string; title: string; html: string};
 type DocumentEntry = {pdf: string; pages: Page[]};
-type Company = 'inbody' | 'teamjcurve';
 type Manifest = {
   profile: {name: string; email: string};
   documents: {portfolio: DocumentEntry; resume?: DocumentEntry};
@@ -23,7 +22,12 @@ type AxContent = {
   resume: DocumentEntry;
 };
 
-const companyNames = {inbody: '인바디', teamjcurve: '팀제이커브'};
+const companies = {
+  inbody: {name: '인바디', path: '/InBody', role: 'AX 기획 및 개발'},
+  teamjcurve: {name: '팀제이커브', path: '/TeamJCurve', role: 'AX 프로젝트 매니저'},
+  mplayground: {name: '엠플레이그라운드', path: '/MPlayground', role: 'AX 프로젝트 담당자'},
+};
+type Company = keyof typeof companies;
 const reviewImage = '/documents/ax/media/moa-review-browser.png';
 const inBodySectionIds = ['project', 'architecture', 'workflow', 'document-results', 'results', 'codex', 'validation', 'retrospective'];
 
@@ -94,7 +98,7 @@ export default function CompanyAxPortfolio({company, resumeOnly}: {company: Comp
   const [data, setData] = useState<AxContent>();
   const [hasError, setHasError] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const name = companyNames[company];
+  const {name, path, role} = companies[company];
   const documentPath = `/documents/applications/${company}/`;
 
   useEffect(() => {
@@ -140,14 +144,14 @@ export default function CompanyAxPortfolio({company, resumeOnly}: {company: Comp
       <a className="ax-skip" href="#resume">본문으로 건너뛰기</a>
       <header className="ax-header">
         <div className="ax-wrap ax-header-inner">
-          <a className="ax-brand" href="/InBody">{profile.name} 포트폴리오</a>
+          <a className="ax-brand" href={path}>{profile.name} 포트폴리오</a>
           <a className="ax-action ax-action-solid ax-header-download" href={resume.pdf} download>
             이력서 PDF <ArrowDown size={16} aria-hidden="true" />
           </a>
         </div>
       </header>
       <main className="ax-wrap ax-section inbody-web-resume" id="resume" aria-labelledby="resume-title">
-        <h1 id="resume-title">인바디 이력서</h1>
+        <h1 id="resume-title">{name} 이력서</h1>
         <div className="inbody-web-resume-body">
           {resume.pages.map(({id, html}) => <div key={id} dangerouslySetInnerHTML={{__html: html}} />)}
         </div>
@@ -164,8 +168,10 @@ export default function CompanyAxPortfolio({company, resumeOnly}: {company: Comp
         <nav aria-label={`${name} 포트폴리오 목차`}>
           <a href="#project">프로젝트</a>
           <a href="#results">성과</a>
+          {company === 'mplayground' && <a href="#qa">QA</a>}
           <a href="#codex">Codex</a>
-          {company === 'inbody' ? <a href="#retrospective">회고</a> : <a href="#tools">작은 도구</a>}
+          {company === 'teamjcurve' && <a href="#tools">작은 도구</a>}
+          {company === 'inbody' && <a href="#retrospective">회고</a>}
         </nav>
         <a className="ax-action ax-action-solid ax-header-download" href={portfolio.pdf} download>
           포트폴리오 PDF <ArrowDown size={16} aria-hidden="true" />
@@ -177,11 +183,12 @@ export default function CompanyAxPortfolio({company, resumeOnly}: {company: Comp
       <div className="ax-wrap ax-hero">
         <div className="ax-intro">
           <div className="ax-hero-introduction">
-            <p className="inbody-web-context">{company === 'inbody' ? '인바디 AX 기획 및 개발 지원' : '팀제이커브 AX 프로젝트 매니저 지원'}</p>
+            <p className="inbody-web-context">{name} {role} 지원</p>
             <h1>{headline}</h1>
             <div className="ax-hero-copy">{summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
             <div className="ax-actions ax-hero-demo">
               <a className="ax-action ax-action-solid" href="#project">프로젝트 보기</a>
+              {company === 'mplayground' && <a className="ax-action" href={`${path}/resume`}>이력서 보기</a>}
             </div>
           </div>
           <a className="ax-image-button ax-hero-visual" href={reviewImage} target="_blank" rel="noopener noreferrer">

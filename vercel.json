@@ -1,6 +1,8 @@
 {
   "trailingSlash": false,
   "headers": [
+    {"source":"/MPlayground","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
+    {"source":"/MPlayground/resume","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/InBody","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/InBody/resume","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/TeamJCurve","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
@@ -23,6 +25,8 @@
     {"source":"/documents/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex"}]}
   ],
   "rewrites": [
+    {"source":"/MPlayground","destination":"/index.html"},
+    {"source":"/MPlayground/resume","destination":"/index.html"},
     {"source":"/InBody","destination":"/index.html"},
     {"source":"/InBody/resume","destination":"/index.html"},
     {"source":"/TeamJCurve","destination":"/index.html"},
