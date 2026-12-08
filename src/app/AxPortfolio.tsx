@@ -36,7 +36,6 @@ const demoScreens = [
     height: 1000,
   },
 ];
-const heroScreen = demoScreens[0];
 
 const workingSteps = [
   {title: '문제점 발견', description: '일상에서 개선할 수 있는 문제를 찾아 정리합니다.', proof: '학교 정보 챗봇', href: '#campus'},
@@ -53,6 +52,9 @@ const mPlaygroundSteps = [
 ];
 
 export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolean}) {
+  const heroScreen = mPlayground
+    ? {file: 'moa-intro.png', title: 'MOA 소개 페이지 첫 화면', alt: 'MOA의 기능을 소개하는 페이지 첫 화면', width: 1366, height: 950}
+    : {...demoScreens[0], title: 'MOA 정리안 검토 화면'};
   const [screenIndex, setScreenIndex] = useState(0);
   const [demo, setDemo] = useState<string>();
   const [zoom, setZoom] = useState<{src: string; alt: string}>();
@@ -114,9 +116,9 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
                 </div>
                 <a className="ax-action ax-action-solid ax-hero-demo" href="#moa-demo">MOA 직접 해 보기 <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
-              <button className="ax-image-button ax-hero-visual" type="button" aria-label="MOA 정리안 검토 화면 크게 보기" onClick={() => setZoom({src: media + heroScreen.file, alt: heroScreen.alt})}>
+              <button className="ax-image-button ax-hero-visual" type="button" aria-label={`${heroScreen.title} 크게 보기`} onClick={() => setZoom({src: media + heroScreen.file, alt: heroScreen.alt})}>
                 <img src={media + heroScreen.file} alt={heroScreen.alt} width={heroScreen.width} height={heroScreen.height} fetchPriority="high" />
-                <span className="ax-hero-visual-caption"><span>MOA 정리안 검토 화면</span><ArrowUpRight size={16} aria-hidden="true" /></span>
+                <span className="ax-hero-visual-caption"><span>{heroScreen.title}</span><ArrowUpRight size={16} aria-hidden="true" /></span>
               </button>
             </div>
             <div className="ax-hero-shortcuts">
@@ -299,13 +301,13 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
             <dl className="ax-problem">
               <div><dt>분류 기준</dt><dd>10개 업무 영역과 38개 주제로 분류하고, 먼저 읽기 8개, 작업 중 참고 234개, 과거 기록 156개로 나눴습니다.</dd></div>
               <div><dt>오분류 수정</dt><dd>현재 성능 정책이 과거 기록으로 분류됐습니다. 원문과 발췌를 비교해 빠진 제목을 찾고, 제목 목록과 지침을 보완한 뒤 같은 문서를 다시 확인했습니다.</dd></div>
-              <div><dt>AI 제안과 검토</dt><dd>문서 제목과 본문 발췌를 바탕으로 MOA가 335개를 제안했습니다. 보류·실패 63개는 Codex로 원문을 대조해 보완했고, 기존 제안 중 27개의 업무나 주제를 고쳤습니다.</dd></div>
+              <div><dt>AI 제안과 검토</dt><dd>문서 제목과 본문 발췌를 MOA에 넣어 업무·주제·읽기 순서를 제안받았습니다. AI 제안 335개 중 27개의 업무나 주제를 고쳤고, 보류·실패 63개는 Codex로 원문을 대조해 분류했습니다.</dd></div>
             </dl>
             <figure className="ax-document-trees">
               {Object.entries(documentTrees).map(([label, tree]) => (
                 <div key={label}><h3>{label}</h3><pre>{tree}</pre></div>
               ))}
-              <figcaption>같은 Markdown 문서 4개의 정리 전후 경로입니다. 정리 후는 분류에 따라 배치한 비교 사본이며 하위 폴더 번호는 생략했습니다.</figcaption>
+              <figcaption>전체 398개 문서 중 4개의 정리 전후 경로입니다. ‘…’는 생략한 파일과 폴더입니다. 정리 후 경로는 분류에 따라 배치한 사본을 기준으로 하며, 하위 폴더 번호는 생략했습니다.</figcaption>
             </figure>
           </div>
         </section>}
@@ -419,24 +421,10 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
           </ul>
         </section>
 
-        {mPlayground && <section className="ax-wrap ax-section ax-feature-project" id="application" aria-labelledby="ax-application-title">
-          <h2 id="ax-application-title">엠플레이그라운드에서 검증하고 싶은 과제</h2>
-          <p className="ax-lead">본사와 매장 담당자가 반복해서 확인하는 업무를 먼저 듣겠습니다. 같은 문의에 답하려고 안내를 여러 곳에서 찾는 일이 잦다면, 그 흐름부터 작은 시안으로 검증하겠습니다.</p>
-          <div className="ax-decision-notes">
-            <section aria-labelledby="ax-application-prototype">
-              <h3 id="ax-application-prototype">승인된 안내에서 답변 초안 찾기</h3>
-              <p>답변 초안과 원문 위치를 함께 보여주고, 근거가 없으면 담당자가 확인하도록 안내하겠습니다.</p>
-            </section>
-            <section aria-labelledby="ax-application-qa">
-              <h3 id="ax-application-qa">실제 문의로 QA하기</h3>
-              <p>최신 공지, 매장별 예외, 근거가 없는 문의를 각각 확인하겠습니다. 적용 전후의 답변 준비 시간과 담당자가 다시 확인한 건수를 비교하겠습니다.</p>
-            </section>
-          </div>
-        </section>}
       </main>
 
       <footer id="contact" className="ax-footer">
-        <div className="ax-wrap"><h2 className="ax-display-title">연락처</h2><a href={'mailto:' + contact}>{contact}</a>{mPlayground && <a href="/MPlayground/resume">이력서 웹</a>}<a href="#top">위로 이동 ↑</a></div>
+        <div className="ax-wrap"><h2 className="ax-display-title">연락처</h2><a href={'mailto:' + contact}>{contact}</a><a href="#top">위로 이동 ↑</a></div>
       </footer>
 
       <dialog ref={dialog} className="ax-image-dialog" aria-label="화면 확대" onClose={() => setZoom(undefined)} onClick={event => {if (event.target === event.currentTarget) event.currentTarget.close();}}>

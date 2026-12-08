@@ -1,4 +1,4 @@
 {
-  "정리 전": "docs/\n├─ code-map.md\n├─ guidelines.md\n├─ testing-strategy.md\n└─ performance-policy.md",
-  "정리 후": "02_정리후/\n├─ 개발구조·공통규칙\n│  └─ 코드읽기·개발규칙 / 먼저 읽기\n│     ├─ code-map.md\n│     └─ guidelines.md\n└─ 테스트·품질·성능\n   ├─ 테스트설계·데이터셋 / 먼저 읽기\n   │  └─ testing-strategy.md\n   └─ 성능·비용측정 / 작업 중 참고\n      └─ performance-policy.md"
+  "정리 전": "docs/\n├─ code-map.md\n├─ guidelines.md\n├─ testing-strategy.md\n├─ performance-policy.md\n└─ …",
+  "정리 후": "02_정리후/\n├─ 개발구조·공통규칙\n│  └─ 코드읽기·개발규칙 / 먼저 읽기\n│     ├─ code-map.md\n│     └─ guidelines.md\n├─ 테스트·품질·성능\n│  ├─ 테스트설계·데이터셋 / 먼저 읽기\n│  │  └─ testing-strategy.md\n│  └─ 성능·비용측정 / 작업 중 참고\n│     └─ performance-policy.md\n└─ …"
 }
