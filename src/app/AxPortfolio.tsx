@@ -317,8 +317,8 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
                 </svg>
                 <div className="ax-flow-node ax-flow-owner">
                   <UserRound aria-hidden="true" />
-                  <h3>내가 기준을 정함</h3>
-                  <p>사용자가 할 일과 완료 조건</p>
+                  <h3>작업 기준 설정</h3>
+                  <p>구현할 기능과 완료 조건 정의</p>
                 </div>
                 <div className="ax-flow-node ax-flow-lead">
                   <span className="ax-flow-brand"><img src={media + 'codex-symbol.png'} width={25} height={25} alt="Codex" /></span>
@@ -342,8 +342,8 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
                 </div>
                 <div className="ax-flow-node ax-flow-approval">
                   <ClipboardCheck aria-hidden="true" />
-                  <h3>내가 다시 확인</h3>
-                  <p>화면과 결과를 보고 수정 판단</p>
+                  <h3>결과 검토</h3>
+                  <p>실제 화면과 테스트 결과를 확인하고 수정 여부 결정</p>
                 </div>
                 <span className="ax-flow-return-label">수정이 필요하면 메인 에이전트에 다시 요청</span>
               </div>
