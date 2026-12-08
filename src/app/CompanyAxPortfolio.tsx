@@ -7,7 +7,7 @@ type Page = {id: string; title: string; html: string};
 type DocumentEntry = {pdf: string; pages: Page[]};
 type Manifest = {
   profile: {name: string; email: string};
-  documents: {portfolio: DocumentEntry; resume?: DocumentEntry};
+  documents: {portfolio?: DocumentEntry; resume?: DocumentEntry};
 };
 type AxContent = {
   kind: 'portfolio';
@@ -168,7 +168,6 @@ export default function CompanyAxPortfolio({company, resumeOnly}: {company: Comp
         <nav aria-label={`${name} 포트폴리오 목차`}>
           <a href="#project">프로젝트</a>
           <a href="#results">성과</a>
-          {company === 'mplayground' && <a href="#qa">QA</a>}
           <a href="#codex">Codex</a>
           {company === 'teamjcurve' && <a href="#tools">작은 도구</a>}
           {company === 'inbody' && <a href="#retrospective">회고</a>}
@@ -188,7 +187,6 @@ export default function CompanyAxPortfolio({company, resumeOnly}: {company: Comp
             <div className="ax-hero-copy">{summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
             <div className="ax-actions ax-hero-demo">
               <a className="ax-action ax-action-solid" href="#project">프로젝트 보기</a>
-              {company === 'mplayground' && <a className="ax-action" href={`${path}/resume`}>이력서 보기</a>}
             </div>
           </div>
           <a className="ax-image-button ax-hero-visual" href={reviewImage} target="_blank" rel="noopener noreferrer">

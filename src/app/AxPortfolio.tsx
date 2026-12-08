@@ -4,7 +4,12 @@ import MoaPreviewDemo from './MoaPreviewDemo';
 import '../styles/ax-web.css';
 
 const documents = '/documents/ax/';
+const mPlaygroundDocuments = '/documents/applications/mplayground/민사빈_엠플레이그라운드_';
 const media = documents + 'media/';
+const readingResult = {
+  src: '/documents/applications/inbody/media/moa-reading-result.png',
+  alt: '모아에서 업무별 문서와 먼저 읽을 자료를 확인하는 화면',
+};
 const github = 'https://github.com/sabin1108/file_moa';
 const contact = 'minsabin1108@gmail.com';
 
@@ -43,15 +48,23 @@ const workingSteps = [
   {title: 'AI와 협업', description: '새로운 AI 도구를 익히고, 요구 정리와 구현, 검토에 맞게 활용합니다.', proof: 'Codex 작업 방식', href: '#workflow'},
 ];
 
-export default function AxPortfolio() {
+const mPlaygroundSteps = [
+  {title: '문제점 발견', description: '여러 사이트에 흩어진 공지와 일정을 한곳에서 찾을 수 있게 했습니다.', proof: '학교 정보 챗봇', href: '#campus'},
+  {title: '요구 정리', description: '시안을 써 보고, AI가 제안한 경로를 검토한 뒤 승인하는 순서로 바꿨습니다.', proof: '모아의 정리안 검토', href: '#moa-plan'},
+  {title: '첫 사용 안내', description: '설정 없이 예시 자료로 시작하고, 안내를 따라가거나 바로 체험할 수 있게 했습니다.', proof: '모아의 첫 사용 안내', href: '#moa-onboarding'},
+  {title: 'AI와 협업', description: '완료 기준을 먼저 적고, 구현 검토에서 찾은 실패 조건을 테스트로 남겼습니다.', proof: 'Codex 작업 방식', href: '#workflow'},
+];
+
+export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolean}) {
   const [screenIndex, setScreenIndex] = useState(0);
   const [demo, setDemo] = useState<string>();
   const [zoom, setZoom] = useState<{src: string; alt: string}>();
   const dialog = useRef<HTMLDialogElement>(null);
   const screen = demoScreens[screenIndex];
+  const pdf = mPlayground ? mPlaygroundDocuments : documents + '민사빈_AX_';
 
   useEffect(() => {
-    document.title = '민사빈 | AX 포트폴리오';
+    document.title = mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
     const controller = new AbortController();
     fetch('/documents/manifest.json', {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)
@@ -61,7 +74,7 @@ export default function AxPortfolio() {
       })
       .catch(() => {});
     return () => controller.abort();
-  }, []);
+  }, [mPlayground]);
 
   useEffect(() => {
     if (zoom && dialog.current && !dialog.current.open) dialog.current.showModal();
@@ -79,7 +92,7 @@ export default function AxPortfolio() {
             <a href="#workflow">AI 작업 방식</a>
             <a href="#contact">연락처</a>
           </nav>
-          <a className="ax-action ax-action-solid ax-header-download" href={documents + '민사빈_AX_이력서.pdf'} download>
+          <a className="ax-action ax-action-solid ax-header-download" href={pdf + '이력서.pdf'} download>
             이력서 PDF <ArrowDown size={14} aria-hidden="true" />
           </a>
         </div>
@@ -93,8 +106,14 @@ export default function AxPortfolio() {
                 <h1 id="ax-title">AX <span>Developer</span></h1>
                 <div className="ax-hero-copy">
                   <p className="ax-hero-statement">AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</p>
-                  <p>일하는 환경에서 반복되는 불편을 찾아 직접 도구를 만들고 배포합니다. 만든 뒤에도 실제로 사용해 보면서 막히는 지점을 찾아 고칩니다.</p>
-                  <p>AI에 구현을 맡길 때도 요구사항과 완료 기준을 먼저 적습니다. 사용자가 변경을 확인하고 승인할 수 있는 절차를 만들고, 구현 결과는 테스트와 실제 화면으로 확인합니다.</p>
+                  {mPlayground ? <>
+                    <p><strong>엠플레이그라운드 AX 프로젝트 담당자 지원</strong></p>
+                    <p>문서를 찾고 정리하는 시간을 줄이려고 MOA를 만들었습니다. 시안을 써 보며 검토와 승인을 나눴고, 실제 개발 문서로 AI 분류 결과를 확인했습니다.</p>
+                    <p>이슈가 생기면 원문이나 화면에서 조건을 찾고, 고친 뒤에도 같은 문제가 생기지 않는지 테스트합니다.</p>
+                  </> : <>
+                    <p>일하는 환경에서 반복되는 불편을 찾아 직접 도구를 만들고 배포합니다. 만든 뒤에도 실제로 사용해 보면서 막히는 지점을 찾아 고칩니다.</p>
+                    <p>AI에 구현을 맡길 때도 요구사항과 완료 기준을 먼저 적습니다. 사용자가 변경을 확인하고 승인할 수 있는 절차를 만들고, 구현 결과는 테스트와 실제 화면으로 확인합니다.</p>
+                  </>}
                 </div>
                 <a className="ax-action ax-action-solid ax-hero-demo" href="#moa-demo">MOA 직접 해 보기 <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
@@ -109,7 +128,7 @@ export default function AxPortfolio() {
                 <a className="ax-action" href="#campus">학교 정보 챗봇</a>
               </nav>
               <div className="ax-hero-downloads" aria-label="PDF 다운로드">
-                <a className="ax-action" href={documents + '민사빈_AX_포트폴리오.pdf'} download>포트폴리오 PDF <ArrowDown size={14} aria-hidden="true" /></a>
+                <a className="ax-action" href={pdf + '포트폴리오.pdf'} download>포트폴리오 PDF <ArrowDown size={14} aria-hidden="true" /></a>
               </div>
             </div>
             <dl className="ax-hero-skills" aria-label="프로젝트에 사용한 기술과 도구">
@@ -125,7 +144,7 @@ export default function AxPortfolio() {
           <div className="ax-wrap ax-work-layout">
             <h2 id="ax-work-title">불편에서 개선까지</h2>
             <ol>
-              {workingSteps.map(step => (
+              {(mPlayground ? mPlaygroundSteps : workingSteps).map(step => (
                 <li key={step.href}><h3>{step.title}</h3><p>{step.description}</p><a href={step.href}>{step.proof} <span aria-hidden="true">→</span></a></li>
               ))}
             </ol>
@@ -183,6 +202,11 @@ export default function AxPortfolio() {
             <div>
               <h3 id="ax-app-evidence-title">실제 MOA 화면</h3>
               <p>정리안 검토부터 문서 미리보기와 답변 출처까지, 공개 데모에서 확인한 화면입니다.</p>
+              {mPlayground && <dl className="ax-problem">
+                <div><dt>검색</dt><dd>연결한 폴더에서 파일명, 경로, 본문으로 찾습니다. 빈 폴더와 권한 오류는 각각 다음 행동을 안내합니다.</dd></div>
+                <div><dt>질문</dt><dd>보낼 발췌를 미리 확인하고, 답변에 표시된 출처에서 원문을 다시 엽니다.</dd></div>
+                <div><dt>검토</dt><dd>정리안에서 현재 경로와 변경될 위치를 비교한 뒤 파일 이동을 승인합니다.</dd></div>
+              </dl>}
             </div>
             <div className="ax-gallery">
               <div className="ax-gallery-controls" role="group" aria-label="MOA 화면 선택">
@@ -202,7 +226,11 @@ export default function AxPortfolio() {
           <section className="ax-architecture" aria-labelledby="ax-architecture-title">
             <h3 id="ax-architecture-title">브라우저와 서버의 역할</h3>
             <div className="ax-architecture-body">
-              <p>Next.js 안에서 화면, 인증 확인, API를 연결했습니다. 브라우저는 사용자가 연결한 폴더를 읽고 승인한 파일 작업을 실행합니다. 서버는 Better Auth로 세션을 확인하고, 동의한 범위의 자료를 모델에 전달합니다.</p>
+              {mPlayground ? <dl className="ax-problem">
+                <div><dt>브라우저</dt><dd>연결한 폴더를 읽고 PDF 본문을 추출합니다. 검토 초안을 IndexedDB에 저장하고, 승인된 파일 변경은 브라우저에서 실행합니다.</dd></div>
+                <div><dt>서버</dt><dd>Better Auth로 세션을 확인하고, 사용자가 전송을 확인한 질문과 문서 발췌를 모델에 보냅니다.</dd></div>
+                <div><dt>응답 표시</dt><dd>일반 대화의 응답은 화면에 조금씩 표시합니다. 취소한 요청의 늦은 응답은 현재 대화에 섞이지 않게 했습니다.</dd></div>
+              </dl> : <p>Next.js 안에서 화면, 인증 확인, API를 연결했습니다. 브라우저는 사용자가 연결한 폴더를 읽고 승인한 파일 작업을 실행합니다. 서버는 Better Auth로 세션을 확인하고, 동의한 범위의 자료를 모델에 전달합니다.</p>}
               <button className="ax-image-button" type="button" aria-label="MOA 아키텍처 크게 보기" onClick={() => setZoom({src:'/media/moa-architecture.svg',alt:'모아에서 브라우저와 서버가 맡는 역할'})}>
                 <img src="/media/moa-architecture.svg" alt="모아에서 브라우저와 서버가 맡는 역할" width={1600} height={900} loading="lazy" />
               </button>
@@ -234,6 +262,7 @@ export default function AxPortfolio() {
                   <div><dt>해결</dt><dd>저장 직후 파일을 다시 읽어 쓰기로 한 내용과 비교했습니다. 내용이 다르면 다음 저장을 멈췄습니다. 파일 크기와 수정 시각이 같은 경우도 Vitest로 재현했습니다.</dd></div>
                 </dl>
                 <p className="ax-result"><strong>58개</strong> 관련 검사 통과</p>
+                {mPlayground && <p className="ax-qa-note">독립 재점검에서 반례 3건과 관련 테스트 63개를 확인했습니다.</p>}
               </article>
               <article>
                 <h4>같은 설정 정보를 기다리는 시간 단축</h4>
@@ -243,6 +272,24 @@ export default function AxPortfolio() {
                 </dl>
                 <p className="ax-result"><strong>1.541초 → 0.675초</strong> 중앙값 약 56.2% 감소</p>
               </article>
+              {mPlayground && <>
+                <article>
+                  <h4>같은 PDF의 본문 추출 결과 재사용</h4>
+                  <dl className="ax-problem">
+                    <div><dt>문제</dt><dd>같은 문서로 다시 질문할 때마다 본문을 추출했습니다.</dd></div>
+                    <div><dt>해결</dt><dd>파일 내용과 추출 조건이 같으면 IndexedDB의 본문을 재사용했습니다. Worker가 준비된 상태에서 같은 합성 24쪽 PDF의 본문 처리 구간을 비교했습니다.</dd></div>
+                  </dl>
+                  <p className="ax-result"><strong>103.75ms → 1.25ms</strong> 본문 처리 중앙값</p>
+                </article>
+                <article>
+                  <h4>설정 안내가 나타날 때 화면 밀림 완화</h4>
+                  <dl className="ax-problem">
+                    <div><dt>문제</dt><dd>권한 안내가 늦게 뜨면서 읽던 내용과 버튼 위치가 바뀌었습니다.</dd></div>
+                    <div><dt>해결</dt><dd>안내 영역의 자리를 먼저 확보하고, 데스크톱 설정 화면의 레이아웃 이동을 측정했습니다.</dd></div>
+                  </dl>
+                  <p className="ax-result"><strong>0.036 → 0.007</strong> 데스크톱 최대 CLS</p>
+                </article>
+              </>}
             </div>
             <p className="ax-qa-note"><strong>브라우저 확인</strong> Playwright로 온보딩, 원문 미리보기, 질문 자료 선택을 조작했습니다. 배포 검증에서는 두 가상 문서의 답변과 출처도 확인했습니다.</p>
           </div>
@@ -356,10 +403,44 @@ export default function AxPortfolio() {
             <li>BRIGHT MAKERS EXPO 2025 캡스톤디자인 경진대회 우수상</li>
           </ul>
         </section>
+
+        {mPlayground && <section className="ax-wrap ax-section ax-feature-project" id="document-classification" aria-labelledby="ax-classification-title">
+          <h2 id="ax-classification-title">실제 개발 문서 398개에 적용했습니다</h2>
+          <p className="ax-lead">프로젝트를 다시 시작할 때 필요한 기준부터 찾을 수 있도록, 기획서와 구현 명세, 테스트 기록의 사본을 읽을 시점에 따라 나눴습니다.</p>
+          <div className="ax-campus-layout">
+            <dl className="ax-problem">
+              <div><dt>분류 기준</dt><dd>10개 업무 영역과 38개 주제로 분류하고, 먼저 읽기 8개, 작업 중 참고 234개, 과거 기록 156개로 나눴습니다.</dd></div>
+              <div><dt>오분류 수정</dt><dd>현재 성능 정책이 과거 기록으로 분류됐습니다. 원문과 발췌를 비교해 빠진 제목을 찾고, 제목 목록과 지침을 보완한 뒤 같은 문서를 다시 확인했습니다.</dd></div>
+              <div><dt>검토 범위</dt><dd>MOA가 335개의 분류를 제안했습니다. 보류·실패 63개를 원문과 대조해 보완했고, 기존 제안 중 27개도 고쳤습니다.</dd></div>
+              <div><dt>실행 검증</dt><dd>실제 파일 이동과 복구는 핵심 문서 사본 8개로 확인했습니다.</dd></div>
+            </dl>
+            <figure className="ax-campus">
+              <button className="ax-image-button" type="button" aria-label="MOA 문서 분류 결과 크게 보기" onClick={() => setZoom(readingResult)}>
+                <img src={readingResult.src} alt={readingResult.alt} width={1150} height={936} loading="lazy" />
+              </button>
+              <figcaption>MOA에서 먼저 읽을 문서와 안내를 확인한 화면</figcaption>
+            </figure>
+          </div>
+        </section>}
+
+        {mPlayground && <section className="ax-wrap ax-section ax-feature-project" id="application" aria-labelledby="ax-application-title">
+          <h2 id="ax-application-title">엠플레이그라운드에서 검증하고 싶은 과제</h2>
+          <p className="ax-lead">본사와 매장 담당자가 반복해서 확인하는 업무를 먼저 듣겠습니다. 같은 문의에 답하려고 안내를 여러 곳에서 찾는 일이 잦다면, 그 흐름부터 작은 시안으로 검증하겠습니다.</p>
+          <div className="ax-decision-notes">
+            <section aria-labelledby="ax-application-prototype">
+              <h3 id="ax-application-prototype">승인된 안내에서 답변 초안 찾기</h3>
+              <p>답변 초안과 원문 위치를 함께 보여주고, 근거가 없으면 담당자가 확인하도록 안내하겠습니다.</p>
+            </section>
+            <section aria-labelledby="ax-application-qa">
+              <h3 id="ax-application-qa">실제 문의로 QA하기</h3>
+              <p>최신 공지, 매장별 예외, 근거가 없는 문의를 각각 확인하겠습니다. 적용 전후의 답변 준비 시간과 담당자가 다시 확인한 건수를 비교하겠습니다.</p>
+            </section>
+          </div>
+        </section>}
       </main>
 
       <footer id="contact" className="ax-footer">
-        <div className="ax-wrap"><h2 className="ax-display-title">연락처</h2><a href={'mailto:' + contact}>{contact}</a><a href="#top">위로 이동 ↑</a></div>
+        <div className="ax-wrap"><h2 className="ax-display-title">연락처</h2><a href={'mailto:' + contact}>{contact}</a>{mPlayground && <a href="/MPlayground/resume">이력서 웹</a>}<a href="#top">위로 이동 ↑</a></div>
       </footer>
 
       <dialog ref={dialog} className="ax-image-dialog" aria-label="화면 확대" onClose={() => setZoom(undefined)} onClick={event => {if (event.target === event.currentTarget) event.currentTarget.close();}}>
