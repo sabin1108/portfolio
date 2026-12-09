@@ -53,16 +53,19 @@ const mPlaygroundSteps = [
   {title: 'AI와 협업', description: '완료 기준을 먼저 적고, 구현 검토에서 찾은 실패 조건을 테스트로 남겼습니다.', proof: 'Codex 작업 방식', href: '#workflow'},
 ];
 
-const kmongSteps = [
+const frontendSteps = [
   {title: '작업 흐름 설계', description: '현재 할 일과 변경 결과가 보이도록 파일 작업을 단계별로 나눴습니다.', proof: 'MOA 정리 흐름', href: '#moa-plan'},
   {title: '화면 상태 관리', description: '로딩 중에는 화면을 유지하고, 취소한 요청의 늦은 결과는 반영하지 않았습니다.', proof: '프론트엔드 문제 해결', href: '#frontend-cases'},
   {title: 'AI 결과 검증', description: '문서 원문과 AI의 분류 제안을 비교해 잘못 분류된 자료를 바로잡았습니다.', proof: '문서 398개 분류', href: '#document-classification'},
   {title: 'Codex 활용', description: '작업 기준을 문서에 남기고 코드와 실제 화면을 검증했습니다.', proof: 'Codex 작업 방식', href: '#workflow'},
 ];
 
-export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPlayground?: boolean; frontendCompany?: 'makeitall' | 'kmong'}) {
-  const kmong = frontendCompany === 'kmong';
-  const heroScreen = mPlayground || frontendCompany
+export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPlayground?: boolean; frontendVariant?: 'common' | 'makeitall' | 'kmong'}) {
+  const kmong = frontendVariant === 'kmong';
+  const commonFrontend = frontendVariant === 'common';
+  const frontendFocus = kmong || commonFrontend;
+  const commonDocuments = commonFrontend || (!mPlayground && !frontendVariant);
+  const heroScreen = mPlayground || frontendVariant
     ? {file: 'moa-intro.png', title: 'MOA 소개 페이지 첫 화면', alt: 'MOA의 기능을 소개하는 페이지 첫 화면', width: 1366, height: 950}
     : {...demoScreens[0], title: 'MOA 정리안 검토 화면'};
   const [screenIndex, setScreenIndex] = useState(0);
@@ -70,12 +73,12 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
   const [zoom, setZoom] = useState<{src: string; alt: string}>();
   const dialog = useRef<HTMLDialogElement>(null);
   const screen = demoScreens[screenIndex];
-  const pdf = mPlayground ? mPlaygroundDocuments : documents + '민사빈_AX_';
-  const portfolioPdf = kmong ? '/documents/applications/kmong/민사빈_크몽_프론트엔드_포트폴리오.pdf'
-    : frontendCompany ? '/documents/applications/makeitall/민사빈_메이킷올_포트폴리오.pdf' : pdf + '포트폴리오.pdf';
+  const pdf = commonDocuments ? '/documents/common/민사빈_' : mPlaygroundDocuments;
+  const portfolioPdf = commonDocuments ? pdf + '포트폴리오.pdf' : kmong ? '/documents/applications/kmong/민사빈_크몽_프론트엔드_포트폴리오.pdf'
+    : frontendVariant ? '/documents/applications/makeitall/민사빈_메이킷올_포트폴리오.pdf' : pdf + '포트폴리오.pdf';
 
   useEffect(() => {
-    document.title = kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendCompany ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
+    document.title = commonFrontend ? '프론트엔드 포트폴리오 | 민사빈' : kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendVariant ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
     const controller = new AbortController();
     fetch('/documents/manifest.json', {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)
@@ -85,7 +88,7 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
       })
       .catch(() => {});
     return () => controller.abort();
-  }, [mPlayground, frontendCompany, kmong]);
+  }, [mPlayground, frontendVariant, kmong, commonFrontend]);
 
   useEffect(() => {
     if (zoom && dialog.current && !dialog.current.open) dialog.current.showModal();
@@ -100,12 +103,13 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
           <nav aria-label="목차">
             <a href="#about">소개</a>
             <a href="#moa">프로젝트</a>
-            {frontendCompany && <a href="#frontend-cases">문제 해결</a>}
+            {frontendVariant && <a href="#frontend-cases">문제 해결</a>}
+            {commonDocuments && !commonFrontend && <a href="#document-classification">AI 적용</a>}
             <a href="#workflow">AI 작업 방식</a>
             <a href="#contact">연락처</a>
           </nav>
-          <a className="ax-action ax-action-solid ax-header-download" href={frontendCompany ? portfolioPdf : pdf + '이력서.pdf'} download>
-            {frontendCompany ? '포트폴리오 PDF' : '이력서 PDF'} <ArrowDown size={14} aria-hidden="true" />
+          <a className="ax-action ax-action-solid ax-header-download" href={frontendVariant ? portfolioPdf : pdf + '이력서.pdf'} download>
+            {frontendVariant ? '포트폴리오 PDF' : '이력서 PDF'} <ArrowDown size={14} aria-hidden="true" />
           </a>
         </div>
       </header>
@@ -115,14 +119,14 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
           <div className="ax-wrap ax-hero">
             <div className="ax-intro">
               <div className="ax-hero-introduction">
-                <h1 id="ax-title">{kmong ? 'Front-End ' : frontendCompany ? '' : 'AX '}<span>Developer</span></h1>
+                <h1 id="ax-title">{frontendFocus ? 'Front-End ' : frontendVariant ? '' : 'AX '}<span>Developer</span></h1>
                 <div className="ax-hero-copy">
-                  <p className="ax-hero-statement">{kmong ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendCompany ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
-                  {kmong ? <>
-                    <p><strong>2027 크몽 개발 인턴 지원 · 프론트엔드</strong></p>
+                  <p className="ax-hero-statement">{frontendFocus ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendVariant ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
+                  {frontendFocus ? <>
+                    {kmong && <p><strong>2027 크몽 개발 인턴 지원 · 프론트엔드</strong></p>}
                     <p>React와 Next.js로 문서를 찾고 정리하는 MOA를 만들었습니다. 폴더를 읽거나 요청을 취소해도 사용자가 하던 일을 이어갈 수 있게 화면 상태를 설계했습니다.</p>
                     <p>Codex에 시안과 완료 기준을 전달하고, 변경을 합친 뒤 테스트와 실제 화면에서 결과를 확인했습니다.</p>
-                  </> : frontendCompany ? <>
+                  </> : frontendVariant ? <>
                     <p><strong>메이킷올 에듀테크 AI Native 풀스택 개발자 지원</strong></p>
                     <p>MOA에서 기획부터 배포까지 맡아 React·Next.js로 자료 탐색 화면과 인증, AI 요청을 연결했습니다. 사용자가 원문과 변경 내용을 확인하고 승인할 수 있게 만들었습니다.</p>
                     <p>Codex에 수정 범위와 완료 기준을 전달하고, 구현한 코드를 테스트와 실제 화면으로 확인했습니다.</p>
@@ -131,7 +135,7 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
                     <p>문서를 찾고 정리하는 시간을 줄이려고 MOA를 만들었습니다. 시안을 써 보며 검토와 승인을 나눴고, 실제 개발 문서로 AI 분류 결과를 확인했습니다.</p>
                     <p>이슈가 생기면 원문이나 화면에서 조건을 찾고, 고친 뒤에도 같은 문제가 생기지 않는지 테스트합니다.</p>
                   </> : <>
-                    <p>일하는 환경에서 반복되는 불편을 찾아 직접 도구를 만들고 배포합니다. 만든 뒤에도 실제로 사용해 보면서 막히는 지점을 찾아 고칩니다.</p>
+                    <p>문서를 찾고 정리하는 시간이 반복되는 문제에서 MOA를 만들었습니다. AI가 답변의 출처와 정리안을 제안하고, 사용자는 근거와 변경 내용을 확인한 뒤 작업을 결정합니다.</p>
                     <p>AI에 구현을 맡길 때도 요구사항과 완료 기준을 먼저 적습니다. 사용자가 변경을 확인하고 승인할 수 있는 절차를 만들고, 구현 결과는 테스트와 실제 화면으로 확인합니다.</p>
                   </>}
                 </div>
@@ -148,6 +152,7 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
                 <a className="ax-action" href="#campus">학교 정보 챗봇</a>
               </nav>
               <div className="ax-hero-downloads" aria-label="PDF 다운로드">
+                {commonFrontend && <a className="ax-action" href={pdf + '이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>}
                 <a className="ax-action" href={portfolioPdf} download>포트폴리오 PDF <ArrowDown size={14} aria-hidden="true" /></a>
               </div>
             </div>
@@ -164,7 +169,7 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
           <div className="ax-wrap ax-work-layout">
             <h2 id="ax-work-title">불편에서 개선까지</h2>
             <ol>
-              {(kmong ? kmongSteps : mPlayground ? mPlaygroundSteps : workingSteps).map(step => (
+              {(frontendFocus ? frontendSteps : mPlayground ? mPlaygroundSteps : workingSteps).map(step => (
                 <li key={step.href}><h3>{step.title}</h3><p>{step.description}</p><a href={step.href}>{step.proof} <span aria-hidden="true">→</span></a></li>
               ))}
             </ol>
@@ -196,9 +201,9 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
               </ul>
               <dl className="ax-summary-results">
                 <div><dt>설정 반복 진입 중앙값</dt><dd>1.541초 → 0.675초</dd></div>
-                {kmong ? <div><dt>검사 단계 상단 이동</dt><dd>76.27px → 0px</dd></div> : <div><dt>원본 보호 관련 검사</dt><dd>58개 통과</dd></div>}
+                {frontendFocus ? <div><dt>검사 단계 상단 이동</dt><dd>76.27px → 0px</dd></div> : <div><dt>원본 보호 관련 검사</dt><dd>58개 통과</dd></div>}
               </dl>
-              <a className="ax-text-link" href={kmong ? '#frontend-cases' : '#verification'}>측정 조건과 검증 과정 보기</a>
+              <a className="ax-text-link" href={frontendFocus ? '#frontend-cases' : '#verification'}>측정 조건과 검증 과정 보기</a>
             </div>
             <MoaPreviewDemo />
           </div>
@@ -272,7 +277,7 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
             </figure>
           </section>
 
-          {!kmong && <div className="ax-verification" id="verification">
+          {!frontendFocus && <div className="ax-verification" id="verification">
             <h3>문제 해결과 검증</h3>
             <div className="ax-proof-grid">
               <article>
@@ -315,21 +320,21 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
           </div>}
         </section>
 
-        {frontendCompany && <section className="ax-wrap ax-section ax-feature-project" id="frontend-cases" aria-labelledby="frontend-cases-title">
+        {frontendVariant && <section className="ax-wrap ax-section ax-feature-project" id="frontend-cases" aria-labelledby="frontend-cases-title">
           <h2 id="frontend-cases-title">프론트엔드 문제 해결</h2>
-          <div className={`ax-proof-grid${kmong ? ' ax-kmong-cases' : ''}`}>
-            {(kmong ? kmongCases : makeItAllCases.frontend).map(({title, problem, change, check}) => <article key={title}>
+          <div className={`ax-proof-grid${frontendFocus ? ' ax-kmong-cases' : ''}`}>
+            {(frontendFocus ? kmongCases : makeItAllCases.frontend).map(({title, problem, change, check}) => <article key={title}>
               <h3>{title}</h3>
               <dl className="ax-problem">
                 <div><dt>문제</dt><dd>{problem}</dd></div>
                 <div><dt>해결</dt><dd>{change}</dd></div>
-                <div><dt>{kmong ? '검증' : '검증과 결과'}</dt><dd>{check}</dd></div>
+                <div><dt>{frontendFocus ? '검증' : '검증과 결과'}</dt><dd>{check}</dd></div>
               </dl>
             </article>)}
           </div>
         </section>}
 
-        {(mPlayground || frontendCompany) && <section className="ax-wrap ax-section ax-feature-project" id="document-classification" aria-labelledby="ax-classification-title">
+        <section className="ax-wrap ax-section ax-feature-project" id="document-classification" aria-labelledby="ax-classification-title">
           <h2 id="ax-classification-title">MOA 개발 문서 398개의 읽기 순서를 정했습니다</h2>
           <p className="ax-lead">프로젝트를 다시 시작할 때 필요한 기준부터 찾을 수 있도록, 기획서와 구현 명세, 테스트 기록의 사본을 읽을 시점에 따라 나눴습니다.</p>
           <div className="ax-campus-layout">
@@ -345,7 +350,7 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
               <figcaption>전체 398개 문서 중 4개의 정리 전후 경로입니다. ‘…’는 생략한 파일과 폴더입니다. 정리 후 경로는 분류에 따라 배치한 사본을 기준으로 하며, 하위 폴더 번호는 생략했습니다.</figcaption>
             </figure>
           </div>
-        </section>}
+        </section>
 
         <section className="ax-workflow" id="workflow" aria-labelledby="ax-workflow-title">
           <div className="ax-wrap ax-section">
@@ -401,11 +406,11 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
               </div>
               <figcaption>작업 전시관에서는 담당 파일과 완료 기준을 정해 화면 구현과 테스트 준비를 병렬로 진행했습니다. MOA의 금붕어 검토에서는 구현 대화를 보지 않은 에이전트가 빠진 조건을 찾았습니다.</figcaption>
             </figure>
-            {frontendCompany && <div className="ax-decision-notes">
+            {frontendVariant && <div className="ax-decision-notes">
               {makeItAllCases.codex.map(({title, text}) => <section key={title}><h3>{title}</h3><p>{text}</p></section>)}
             </div>}
             <dl className="ax-flow-tools">
-              <div><dt>하네스</dt><dd>{frontendCompany ? makeItAllCases.harness : 'AGENTS.md에 참고 자료와 검사 순서를 적고, 변경 뒤 Vitest와 Playwright로 확인했습니다.'}</dd></div>
+              <div><dt>하네스</dt><dd>{frontendVariant ? makeItAllCases.harness : 'AGENTS.md에 참고 자료와 검사 순서를 적고, 변경 뒤 Vitest와 Playwright로 확인했습니다.'}</dd></div>
               <div><dt>서브에이전트</dt><dd>구현과 테스트에 각각 작업 범위를 주고, 구현에 참여하지 않은 에이전트에게 별도 검토를 맡겼습니다.</dd></div>
               <div><dt>MCP</dt><dd>GitHub에서 모아 커밋의 검사 상태를 확인하고, Node REPL에서 포트폴리오 작업 결과를 확인했습니다.</dd></div>
               <div><dt>스킬</dt><dd>요구 정리, 화면 설계, 파일 보호, 코드 검토와 테스트에 맞는 스킬을 골라 썼습니다.</dd></div>
@@ -422,7 +427,7 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
             <section className="ax-skill-uses" aria-labelledby="ax-skill-uses-title">
               <h3 id="ax-skill-uses-title">스킬을 쓴 곳</h3>
               <dl>
-                {frontendCompany ? makeItAllCases.skills.map(({name, use}) => <div key={name}><dt>{name}</dt><dd>{use}</dd></div>) : <>
+                {frontendVariant ? makeItAllCases.skills.map(({name, use}) => <div key={name}><dt>{name}</dt><dd>{use}</dd></div>) : <>
                 <div><dt>기획</dt><dd>작업 기록 스킬로 요구사항과 수정 이력을 관리했습니다. 시안에 필요한 동작과 완료 기준을 적고 구현 전에 확인했습니다.</dd></div>
                 <div><dt>디자인</dt><dd>Design Taste와 Minimalist UI를 시안에 적용했습니다. 자료 목록과 본문의 공간을 나누고, 사용자가 눌러야 할 조작을 먼저 보이게 했습니다.</dd></div>
                 <div><dt>안전장치</dt><dd>파일 작업 스킬에는 사용자 승인, 충돌 확인, 원본 보호 기준을 뒀습니다. API 스킬에는 인증 확인과 입력 검증, 요청 취소 조건을 적었습니다.</dd></div>
