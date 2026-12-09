@@ -75,7 +75,7 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
     : frontendCompany ? '/documents/applications/makeitall/민사빈_메이킷올_포트폴리오.pdf' : pdf + '포트폴리오.pdf';
 
   useEffect(() => {
-    document.title = frontendCompany ? `${kmong ? '크몽' : '메이킷올'} 프론트엔드 포트폴리오 | 민사빈` : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
+    document.title = kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendCompany ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
     const controller = new AbortController();
     fetch('/documents/manifest.json', {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)
@@ -115,17 +115,17 @@ export default function AxPortfolio({mPlayground = false, frontendCompany}: {mPl
           <div className="ax-wrap ax-hero">
             <div className="ax-intro">
               <div className="ax-hero-introduction">
-                <h1 id="ax-title">{frontendCompany ? 'Front-End' : 'AX'} <span>Developer</span></h1>
+                <h1 id="ax-title">{kmong ? 'Front-End ' : frontendCompany ? '' : 'AX '}<span>Developer</span></h1>
                 <div className="ax-hero-copy">
-                  <p className="ax-hero-statement">{kmong ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendCompany ? <>복잡한 작업도 다음 행동이<br />분명한 화면을 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
+                  <p className="ax-hero-statement">{kmong ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendCompany ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
                   {kmong ? <>
                     <p><strong>2027 크몽 개발 인턴 지원 · 프론트엔드</strong></p>
                     <p>React와 Next.js로 문서를 찾고 정리하는 MOA를 만들었습니다. 폴더를 읽거나 요청을 취소해도 사용자가 하던 일을 이어갈 수 있게 화면 상태를 설계했습니다.</p>
                     <p>Codex에 시안과 완료 기준을 전달하고, 변경을 합친 뒤 테스트와 실제 화면에서 결과를 확인했습니다.</p>
                   </> : frontendCompany ? <>
                     <p><strong>메이킷올 에듀테크 AI Native 풀스택 개발자 지원</strong></p>
-                    <p>React·Next.js로 자료 탐색과 정리 흐름을 만들었습니다. 로딩, 취소, 새로고침이 있어도 사용자가 하던 작업을 이어갈 수 있도록 화면 상태를 설계했습니다.</p>
-                    <p>AI는 분류와 답변의 근거를 제안하고, 사용자는 원문과 변경 내용을 확인한 뒤 다음 행동을 결정합니다.</p>
+                    <p>MOA에서 기획부터 배포까지 맡아 React·Next.js로 자료 탐색 화면과 인증, AI 요청을 연결했습니다. 사용자가 원문과 변경 내용을 확인하고 승인할 수 있게 만들었습니다.</p>
+                    <p>Codex에 수정 범위와 완료 기준을 전달하고, 구현한 코드를 테스트와 실제 화면으로 확인했습니다.</p>
                   </> : mPlayground ? <>
                     <p><strong>엠플레이그라운드 AX 프로젝트 담당자 지원</strong></p>
                     <p>문서를 찾고 정리하는 시간을 줄이려고 MOA를 만들었습니다. 시안을 써 보며 검토와 승인을 나눴고, 실제 개발 문서로 AI 분류 결과를 확인했습니다.</p>
