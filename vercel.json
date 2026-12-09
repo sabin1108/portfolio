@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "headers": [
+    {"source":"/MakeItAll","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/MPlayground","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/MPlayground/resume","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/InBody","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
@@ -25,6 +26,7 @@
     {"source":"/documents/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex"}]}
   ],
   "rewrites": [
+    {"source":"/MakeItAll","destination":"/index.html"},
     {"source":"/MPlayground","destination":"/index.html"},
     {"source":"/MPlayground/resume","destination":"/index.html"},
     {"source":"/InBody","destination":"/index.html"},

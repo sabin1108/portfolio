@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {ArrowDown, ArrowUpRight, ClipboardCheck, CodeXml, FlaskConical, ScanSearch, UserRound} from 'lucide-react';
 import MoaPreviewDemo from './MoaPreviewDemo';
 import documentTrees from './moa-document-trees.json';
+import makeItAllCases from './makeitall-cases.json';
 import '../styles/ax-web.css';
 
 const documents = '/documents/ax/';
@@ -51,8 +52,8 @@ const mPlaygroundSteps = [
   {title: 'AI와 협업', description: '완료 기준을 먼저 적고, 구현 검토에서 찾은 실패 조건을 테스트로 남겼습니다.', proof: 'Codex 작업 방식', href: '#workflow'},
 ];
 
-export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolean}) {
-  const heroScreen = mPlayground
+export default function AxPortfolio({mPlayground = false, makeItAll = false}: {mPlayground?: boolean; makeItAll?: boolean}) {
+  const heroScreen = mPlayground || makeItAll
     ? {file: 'moa-intro.png', title: 'MOA 소개 페이지 첫 화면', alt: 'MOA의 기능을 소개하는 페이지 첫 화면', width: 1366, height: 950}
     : {...demoScreens[0], title: 'MOA 정리안 검토 화면'};
   const [screenIndex, setScreenIndex] = useState(0);
@@ -60,10 +61,10 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
   const [zoom, setZoom] = useState<{src: string; alt: string}>();
   const dialog = useRef<HTMLDialogElement>(null);
   const screen = demoScreens[screenIndex];
-  const pdf = mPlayground ? mPlaygroundDocuments : documents + '민사빈_AX_';
+  const pdf = makeItAll ? '/documents/applications/makeitall/민사빈_메이킷올_' : mPlayground ? mPlaygroundDocuments : documents + '민사빈_AX_';
 
   useEffect(() => {
-    document.title = mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
+    document.title = makeItAll ? '메이킷올 프론트엔드 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
     const controller = new AbortController();
     fetch('/documents/manifest.json', {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)
@@ -73,7 +74,7 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
       })
       .catch(() => {});
     return () => controller.abort();
-  }, [mPlayground]);
+  }, [mPlayground, makeItAll]);
 
   useEffect(() => {
     if (zoom && dialog.current && !dialog.current.open) dialog.current.showModal();
@@ -88,11 +89,12 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
           <nav aria-label="목차">
             <a href="#about">소개</a>
             <a href="#moa">프로젝트</a>
+            {makeItAll && <a href="#frontend-cases">문제 해결</a>}
             <a href="#workflow">AI 작업 방식</a>
             <a href="#contact">연락처</a>
           </nav>
-          <a className="ax-action ax-action-solid ax-header-download" href={pdf + '이력서.pdf'} download>
-            이력서 PDF <ArrowDown size={14} aria-hidden="true" />
+          <a className="ax-action ax-action-solid ax-header-download" href={pdf + (makeItAll ? '포트폴리오.pdf' : '이력서.pdf')} download>
+            {makeItAll ? '포트폴리오 PDF' : '이력서 PDF'} <ArrowDown size={14} aria-hidden="true" />
           </a>
         </div>
       </header>
@@ -102,10 +104,14 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
           <div className="ax-wrap ax-hero">
             <div className="ax-intro">
               <div className="ax-hero-introduction">
-                <h1 id="ax-title">AX <span>Developer</span></h1>
+                <h1 id="ax-title">{makeItAll ? 'Front-End' : 'AX'} <span>Developer</span></h1>
                 <div className="ax-hero-copy">
-                  <p className="ax-hero-statement">AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</p>
-                  {mPlayground ? <>
+                  <p className="ax-hero-statement">{makeItAll ? <>복잡한 작업도 다음 행동이<br />분명한 화면을 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
+                  {makeItAll ? <>
+                    <p><strong>메이킷올 에듀테크 AI Native 풀스택 개발자 지원</strong></p>
+                    <p>React·Next.js로 자료 탐색과 정리 흐름을 만들었습니다. 로딩, 취소, 새로고침이 있어도 사용자가 하던 작업을 이어갈 수 있도록 화면 상태를 설계했습니다.</p>
+                    <p>AI는 분류와 답변의 근거를 제안하고, 사용자는 원문과 변경 내용을 확인한 뒤 다음 행동을 결정합니다.</p>
+                  </> : mPlayground ? <>
                     <p><strong>엠플레이그라운드 AX 프로젝트 담당자 지원</strong></p>
                     <p>문서를 찾고 정리하는 시간을 줄이려고 MOA를 만들었습니다. 시안을 써 보며 검토와 승인을 나눴고, 실제 개발 문서로 AI 분류 결과를 확인했습니다.</p>
                     <p>이슈가 생기면 원문이나 화면에서 조건을 찾고, 고친 뒤에도 같은 문제가 생기지 않는지 테스트합니다.</p>
@@ -294,7 +300,21 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
           </div>
         </section>
 
-        {mPlayground && <section className="ax-wrap ax-section ax-feature-project" id="document-classification" aria-labelledby="ax-classification-title">
+        {makeItAll && <section className="ax-wrap ax-section ax-feature-project" id="frontend-cases" aria-labelledby="frontend-cases-title">
+          <h2 id="frontend-cases-title">프론트엔드 문제 해결</h2>
+          <div className="ax-proof-grid">
+            {makeItAllCases.frontend.map(({title, problem, change, check}) => <article key={title}>
+              <h3>{title}</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>{problem}</dd></div>
+                <div><dt>해결</dt><dd>{change}</dd></div>
+                <div><dt>검증과 결과</dt><dd>{check}</dd></div>
+              </dl>
+            </article>)}
+          </div>
+        </section>}
+
+        {(mPlayground || makeItAll) && <section className="ax-wrap ax-section ax-feature-project" id="document-classification" aria-labelledby="ax-classification-title">
           <h2 id="ax-classification-title">MOA 개발 문서 398개의 읽기 순서를 정했습니다</h2>
           <p className="ax-lead">프로젝트를 다시 시작할 때 필요한 기준부터 찾을 수 있도록, 기획서와 구현 명세, 테스트 기록의 사본을 읽을 시점에 따라 나눴습니다.</p>
           <div className="ax-campus-layout">
@@ -315,6 +335,9 @@ export default function AxPortfolio({mPlayground = false}: {mPlayground?: boolea
         <section className="ax-workflow" id="workflow" aria-labelledby="ax-workflow-title">
           <div className="ax-wrap ax-section">
             <h2 id="ax-workflow-title" className="ax-display-title">Codex와 작업한 방식</h2>
+            {makeItAll && <div className="ax-decision-notes">
+              {makeItAllCases.codex.map(({title, text}) => <section key={title}><h3>{title}</h3><p>{text}</p></section>)}
+            </div>}
             <figure className="ax-codex-flow">
               <div className="ax-flow-board">
                 <div className="ax-flow-zone" aria-hidden="true" />
