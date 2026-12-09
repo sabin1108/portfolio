@@ -335,9 +335,6 @@ export default function AxPortfolio({mPlayground = false, makeItAll = false}: {m
         <section className="ax-workflow" id="workflow" aria-labelledby="ax-workflow-title">
           <div className="ax-wrap ax-section">
             <h2 id="ax-workflow-title" className="ax-display-title">Codex와 작업한 방식</h2>
-            {makeItAll && <div className="ax-decision-notes">
-              {makeItAllCases.codex.map(({title, text}) => <section key={title}><h3>{title}</h3><p>{text}</p></section>)}
-            </div>}
             <figure className="ax-codex-flow">
               <div className="ax-flow-board">
                 <div className="ax-flow-zone" aria-hidden="true" />
@@ -389,8 +386,11 @@ export default function AxPortfolio({mPlayground = false, makeItAll = false}: {m
               </div>
               <figcaption>작업 전시관에서는 담당 파일과 완료 기준을 정해 화면 구현과 테스트 준비를 병렬로 진행했습니다. MOA의 금붕어 검토에서는 구현 대화를 보지 않은 에이전트가 빠진 조건을 찾았습니다.</figcaption>
             </figure>
+            {makeItAll && <div className="ax-decision-notes">
+              {makeItAllCases.codex.map(({title, text}) => <section key={title}><h3>{title}</h3><p>{text}</p></section>)}
+            </div>}
             <dl className="ax-flow-tools">
-              <div><dt>하네스</dt><dd>AGENTS.md에 참고 자료와 검사 순서를 적고, 변경 뒤 Vitest와 Playwright로 확인했습니다.</dd></div>
+              <div><dt>하네스</dt><dd>{makeItAll ? makeItAllCases.harness : 'AGENTS.md에 참고 자료와 검사 순서를 적고, 변경 뒤 Vitest와 Playwright로 확인했습니다.'}</dd></div>
               <div><dt>서브에이전트</dt><dd>구현과 테스트에 각각 작업 범위를 주고, 구현에 참여하지 않은 에이전트에게 별도 검토를 맡겼습니다.</dd></div>
               <div><dt>MCP</dt><dd>GitHub에서 모아 커밋의 검사 상태를 확인하고, Node REPL에서 포트폴리오 작업 결과를 확인했습니다.</dd></div>
               <div><dt>스킬</dt><dd>요구 정리, 화면 설계, 파일 보호, 코드 검토와 테스트에 맞는 스킬을 골라 썼습니다.</dd></div>
@@ -407,10 +407,12 @@ export default function AxPortfolio({mPlayground = false, makeItAll = false}: {m
             <section className="ax-skill-uses" aria-labelledby="ax-skill-uses-title">
               <h3 id="ax-skill-uses-title">스킬을 쓴 곳</h3>
               <dl>
+                {makeItAll ? makeItAllCases.skills.map(({name, use}) => <div key={name}><dt>{name}</dt><dd>{use}</dd></div>) : <>
                 <div><dt>기획</dt><dd>작업 기록 스킬로 요구사항과 수정 이력을 관리했습니다. 시안에 필요한 동작과 완료 기준을 적고 구현 전에 확인했습니다.</dd></div>
                 <div><dt>디자인</dt><dd>Design Taste와 Minimalist UI를 시안에 적용했습니다. 자료 목록과 본문의 공간을 나누고, 사용자가 눌러야 할 조작을 먼저 보이게 했습니다.</dd></div>
                 <div><dt>안전장치</dt><dd>파일 작업 스킬에는 사용자 승인, 충돌 확인, 원본 보호 기준을 뒀습니다. API 스킬에는 인증 확인과 입력 검증, 요청 취소 조건을 적었습니다.</dd></div>
                 <div><dt>검토와 테스트</dt><dd>금붕어 독립 검토로 놓친 조건을 찾았습니다. Vitest로 실패 조건을 재현하고 Playwright로 실제 화면을 조작해 확인했습니다. 수정 이유와 검사 결과는 기록에 남겼습니다.</dd></div>
+                </>}
               </dl>
             </section>
             <p className="ax-workflow-result"><strong>WORKROOM 화면 검증</strong> 약 20분 동안 18개 장면을 2,448회 전환해 브라우저 오류 0건을 확인했습니다.</p>
