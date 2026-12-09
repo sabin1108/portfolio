@@ -8,14 +8,14 @@ const CompanyAxPortfolio = React.lazy(() => import('./app/CompanyAxPortfolio'));
 const path = window.location.search ? '' : window.location.pathname;
 const inBody = path === '/InBody' || path === '/InBody/resume';
 const mPlayground = path === '/MPlayground';
-const makeItAll = path === '/MakeItAll';
+const frontendCompany = path === '/MakeItAll' ? 'makeitall' : path === '/Kmong' ? 'kmong' : undefined;
 const company = inBody ? 'inbody' : path === '/MPlayground/resume' ? 'mplayground' : path === '/TeamJCurve' ? 'teamjcurve' : null;
 const resumeOnly = path.endsWith('/resume') || (inBody && window.location.hash === '#resume');
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <React.Suspense fallback={null}>
-      {path === '/ax' || mPlayground || makeItAll ? <AxPortfolio mPlayground={mPlayground} makeItAll={makeItAll} /> : company ? <CompanyAxPortfolio company={company} resumeOnly={resumeOnly} /> : <App />}
+      {path === '/ax' || mPlayground || frontendCompany ? <AxPortfolio mPlayground={mPlayground} frontendCompany={frontendCompany} /> : company ? <CompanyAxPortfolio company={company} resumeOnly={resumeOnly} /> : <App />}
     </React.Suspense>
   </React.StrictMode>,
 );

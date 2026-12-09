@@ -235,6 +235,10 @@ html:has(.ax-site), body:has(.ax-site) { background: #171715; color-scheme: dark
 .ax-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2rem; margin-top: 1rem; }
 .ax-proof-grid article { display: flex; flex-direction: column; padding: .9rem 0 0; border-top: 1px solid var(--ax-line); }
 .ax-proof-grid h4 { font-size: 1.1rem; }
+.ax-kmong-cases { gap: 1.75rem 2.5rem; margin-top: 1.4rem; }
+.ax-kmong-cases h3 { font-size: 1.1rem; line-height: 1.4; }
+.ax-kmong-cases .ax-problem { font-size: .95rem; line-height: 1.65; }
+.ax-kmong-cases .ax-problem > div { grid-template-columns: 2.25rem minmax(0, 1fr); }
 .ax-result { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .55rem; margin-top: auto !important; padding-top: .75rem; color: var(--ax-accent); font-size: .875rem; }
 .ax-result strong { font: 500 clamp(1.4rem, 2.4vw, 2.1rem)/1.4 var(--ax-mono); letter-spacing: -.05em; }
 .ax-qa-note { margin-top: 1.2rem !important; color: var(--ax-muted); }
