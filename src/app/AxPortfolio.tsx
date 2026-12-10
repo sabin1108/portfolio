@@ -4,6 +4,7 @@ import MoaPreviewDemo from './MoaPreviewDemo';
 import documentTrees from './moa-document-trees.json';
 import makeItAllCases from './makeitall-cases.json';
 import kmongCases from './kmong-cases.json';
+import frontendTechnologyChoices from './frontend-technology-choices.json';
 import '../styles/ax-web.css';
 
 const documents = '/documents/ax/';
@@ -215,7 +216,10 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 <div><dt>설정 반복 진입 중앙값</dt><dd>1.541초 → 0.675초</dd></div>
                 {frontendFocus ? <div><dt>검사 단계 상단 이동</dt><dd>76.27px → 0px</dd></div> : <div><dt>원본 보호 관련 검사</dt><dd>58개 통과</dd></div>}
               </dl>
-              <a className="ax-text-link" href={frontendFocus ? '#frontend-cases' : '#verification'}>측정 조건과 검증 과정 보기</a>
+              <div className="ax-actions">
+                <a className="ax-text-link" href={frontendFocus ? '#frontend-cases' : '#verification'}>측정 조건과 검증 과정 보기</a>
+                {commonFrontend && <a className="ax-text-link" href="#technology-choices">기술을 선택한 이유 보기</a>}
+              </div>
             </div>
             <MoaPreviewDemo />
           </div>
@@ -331,6 +335,16 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
             <p className="ax-qa-note"><strong>브라우저 확인</strong> Playwright로 온보딩, 원문 미리보기, 질문 자료 선택을 조작했습니다. 배포 검증에서는 두 가상 문서의 답변과 출처도 확인했습니다.</p>
           </div>}
         </section>
+
+        {commonFrontend && <section className="ax-wrap ax-section ax-feature-project" id="technology-choices" aria-labelledby="technology-choices-title">
+          <h2 id="technology-choices-title">기술 선택과 설계 판단</h2>
+          <div className="ax-proof-grid ax-kmong-cases">
+            {frontendTechnologyChoices.map(({title, text}) => <article key={title}>
+              <h3>{title}</h3>
+              <p className="ax-qa-note">{text}</p>
+            </article>)}
+          </div>
+        </section>}
 
         {frontendVariant && <section className="ax-wrap ax-section ax-feature-project" id="frontend-cases" aria-labelledby="frontend-cases-title">
           <h2 id="frontend-cases-title">프론트엔드 문제 해결</h2>
