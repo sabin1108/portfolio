@@ -70,7 +70,6 @@ type FrontendCase = {
   metricLabel?: string;
 };
 
-const commonFrontendSteps = frontendSteps.map(step => step.href === '#frontend-cases' ? {...step, proof: '문제 해결 사례'} : step);
 const commonFrontendCases = kmongCases.map(({commonVersion, ...item}) => ({...item, ...commonVersion}));
 
 export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPlayground?: boolean; frontendVariant?: 'common' | 'makeitall' | 'kmong'}) {
@@ -87,12 +86,12 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
   const [zoom, setZoom] = useState<{src: string; alt: string}>();
   const dialog = useRef<HTMLDialogElement>(null);
   const screen = demoScreens[screenIndex];
-  const pdf = commonDocuments ? '/documents/common/민사빈_' : mPlaygroundDocuments;
+  const pdf = commonFrontend ? '/documents/common/민사빈_' : commonDocuments ? '/documents/ax/민사빈_AX_' : mPlaygroundDocuments;
   const portfolioPdf = commonDocuments ? pdf + '포트폴리오.pdf' : kmong ? '/documents/applications/kmong/민사빈_크몽_프론트엔드_포트폴리오.pdf'
     : frontendVariant ? '/documents/applications/makeitall/민사빈_메이킷올_포트폴리오.pdf' : pdf + '포트폴리오.pdf';
 
   useEffect(() => {
-    document.title = commonFrontend ? '개발자 포트폴리오 | 민사빈' : kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendVariant ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
+    document.title = commonFrontend ? '프론트엔드 포트폴리오 | 민사빈' : kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendVariant ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
     const controller = new AbortController();
     fetch('/documents/manifest.json', {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)
@@ -133,7 +132,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
           <div className="ax-wrap ax-hero">
             <div className="ax-intro">
               <div className="ax-hero-introduction">
-                <h1 id="ax-title">{commonFrontend ? '' : frontendFocus ? 'Front-End ' : frontendVariant ? '' : 'AX '}<span>Developer</span></h1>
+                <h1 id="ax-title">{frontendFocus ? 'Front-End ' : frontendVariant ? '' : 'AX '}<span>Developer</span></h1>
                 <div className="ax-hero-copy">
                   <p className="ax-hero-statement">{frontendFocus ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendVariant ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
                   {frontendFocus ? <>
@@ -173,7 +172,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
             <dl className="ax-hero-skills" aria-label="프로젝트에 사용한 기술과 도구">
               <div><dt>웹 구현</dt><dd>TypeScript, React, Next.js</dd></div>
               <div><dt>데이터와 배포</dt><dd>Prisma, PostgreSQL, Vercel</dd></div>
-              <div><dt>AI와 협업</dt><dd>Codex, OpenAI API</dd><dd>하네스, 서브에이전트, MCP, 스킬{commonFrontend && ', Orca'}</dd></div>
+              <div><dt>AI와 협업</dt><dd>Codex, OpenAI API</dd><dd>하네스, 서브에이전트, MCP, 스킬{commonDocuments && ', Orca'}</dd></div>
               <div><dt>검증</dt><dd>Vitest, Playwright</dd></div>
             </dl>
           </div>
@@ -183,7 +182,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
           <div className="ax-wrap ax-work-layout">
             <h2 id="ax-work-title">불편에서 개선까지</h2>
             <ol>
-              {(commonFrontend ? commonFrontendSteps : frontendFocus ? frontendSteps : mPlayground ? mPlaygroundSteps : workingSteps).map(step => (
+              {(frontendFocus ? frontendSteps : mPlayground ? mPlaygroundSteps : workingSteps).map(step => (
                 <li key={step.href}><h3>{step.title}</h3><p>{step.description}</p><a href={step.href}>{step.proof} <span aria-hidden="true">→</span></a></li>
               ))}
             </ol>
@@ -214,7 +213,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 <li>잘 바뀌지 않는 설정 표시 정보는 Next.js Data Cache에서 재사용했습니다.</li>
               </ul>
               <dl className="ax-summary-results">
-                <div><dt>{commonFrontend ? '설정 준비 시간' : '설정 반복 진입 중앙값'}</dt><dd>1.541초 → 0.675초</dd></div>
+                <div><dt>{commonDocuments ? '설정 준비 시간' : '설정 반복 진입 중앙값'}</dt><dd>1.541초 → 0.675초</dd></div>
                 {frontendFocus ? <div><dt>검사 단계 상단 이동</dt><dd>76.27px → 0px</dd></div> : <div><dt>원본 보호 관련 검사</dt><dd>58개 통과</dd></div>}
               </dl>
               <div className="ax-actions">
@@ -310,9 +309,9 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 <h4>같은 설정 정보를 기다리는 시간 단축</h4>
                 <dl className="ax-problem">
                   <div><dt>문제</dt><dd>설정을 열 때마다 같은 표시 정보를 다시 기다려야 했습니다.</dd></div>
-                  <div><dt>해결</dt><dd>잘 바뀌지 않는 정보를 로그인 뒤 준비하고, 설정을 다시 열 때 Next.js Data Cache에서 재사용했습니다. 같은 로컬 프로덕션 환경에서 반복 진입을 비교했습니다.</dd></div>
+                  <div><dt>해결</dt><dd>잘 바뀌지 않는 정보를 로그인 뒤 준비하고, 설정을 다시 열 때 Next.js Data Cache에서 재사용했습니다. {commonDocuments ? '설정 화면에 들어갈 때 걸리는 준비 시간을 개선 전후로 비교했습니다.' : '같은 로컬 프로덕션 환경에서 반복 진입을 비교했습니다.'}</dd></div>
                 </dl>
-                <p className="ax-result"><strong>1.541초 → 0.675초</strong> 중앙값 약 56.2% 감소</p>
+                <p className="ax-result"><strong>1.541초 → 0.675초</strong> {commonDocuments ? '설정 준비 시간' : '중앙값'} 약 56.2% 감소</p>
               </article>
               {mPlayground && <>
                 <article>
@@ -348,7 +347,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
         </section>}
 
         {frontendVariant && <section className="ax-wrap ax-section ax-feature-project" id="frontend-cases" aria-labelledby="frontend-cases-title">
-          <h2 id="frontend-cases-title">{commonFrontend ? '문제 해결 사례' : '프론트엔드 문제 해결'}</h2>
+          <h2 id="frontend-cases-title">프론트엔드 문제 해결</h2>
           <div className={`ax-proof-grid${frontendFocus ? ' ax-kmong-cases' : ''}`}>
             {caseStudies.map(({title, problem, change, check, metric, metricLabel}) => <article key={title}>
               <h3>{title}</h3>
@@ -444,7 +443,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
               <div><dt>스킬</dt><dd>요구 정리, 화면 설계, 파일 보호, 코드 검토와 테스트에 맞는 스킬을 골라 썼습니다.</dd></div>
             </dl>
             <p className="ax-workflow-result"><strong>Codex 훅으로 작업 상태 자동 수집</strong> 요청과 서브에이전트의 시작·종료 이벤트를 받아 작업실 화면에 표시했습니다. 에이전트별 진행과 완료 상태를 한눈에 확인할 수 있었습니다.</p>
-            {commonFrontend && <p className="ax-workflow-result"><strong>Orca로 여러 에이전트를 함께 운영</strong> 기능마다 별도 git worktree를 만들어 여러 에이전트가 같은 파일을 동시에 고치지 않게 했습니다. 구현 방식이 갈리는 기능은 같은 요청을 Codex와 Claude Code에 함께 맡기고, 두 결과의 코드와 실제 화면을 비교해 더 나은 쪽을 합쳤습니다. 변경 내용은 diff 화면에서 파일별로 검토했고, 에이전트 작업이 끝나면 알림을 받아 바로 결과를 확인한 뒤 다음 요청으로 넘어갔습니다.</p>}
+            {commonDocuments && <p className="ax-workflow-result"><strong>Orca로 여러 에이전트를 함께 운영</strong> 기능마다 별도 git worktree를 만들어 여러 에이전트가 같은 파일을 동시에 고치지 않게 했습니다. 구현 방식이 갈리는 기능은 같은 요청을 Codex와 Claude Code에 함께 맡기고, 두 결과의 코드와 실제 화면을 비교해 더 나은 쪽을 합쳤습니다. 변경 내용은 diff 화면에서 파일별로 검토했고, 에이전트 작업이 끝나면 알림을 받아 바로 결과를 확인한 뒤 다음 요청으로 넘어갔습니다.</p>}
             <div className="ax-codex-records">
               <h3>다음 작업에서도 같은 기준을 쓸 수 있게 기록했습니다</h3>
               <dl>
