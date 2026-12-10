@@ -172,7 +172,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
             <dl className="ax-hero-skills" aria-label="프로젝트에 사용한 기술과 도구">
               <div><dt>웹 구현</dt><dd>TypeScript, React, Next.js</dd></div>
               <div><dt>데이터와 배포</dt><dd>Prisma, PostgreSQL, Vercel</dd></div>
-              <div><dt>AI와 협업</dt><dd>Codex, OpenAI API</dd><dd>하네스, 서브에이전트, MCP, 스킬</dd></div>
+              <div><dt>AI와 협업</dt><dd>Codex, OpenAI API</dd><dd>하네스, 서브에이전트, MCP, 스킬{commonFrontend && ', Orca'}</dd></div>
               <div><dt>검증</dt><dd>Vitest, Playwright</dd></div>
             </dl>
           </div>
@@ -213,7 +213,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 <li>잘 바뀌지 않는 설정 표시 정보는 Next.js Data Cache에서 재사용했습니다.</li>
               </ul>
               <dl className="ax-summary-results">
-                <div><dt>설정 반복 진입 중앙값</dt><dd>1.541초 → 0.675초</dd></div>
+                <div><dt>{commonFrontend ? '설정 준비 시간' : '설정 반복 진입 중앙값'}</dt><dd>1.541초 → 0.675초</dd></div>
                 {frontendFocus ? <div><dt>검사 단계 상단 이동</dt><dd>76.27px → 0px</dd></div> : <div><dt>원본 보호 관련 검사</dt><dd>58개 통과</dd></div>}
               </dl>
               <div className="ax-actions">
@@ -443,6 +443,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
               <div><dt>스킬</dt><dd>요구 정리, 화면 설계, 파일 보호, 코드 검토와 테스트에 맞는 스킬을 골라 썼습니다.</dd></div>
             </dl>
             <p className="ax-workflow-result"><strong>Codex 훅으로 작업 상태 자동 수집</strong> 요청과 서브에이전트의 시작·종료 이벤트를 받아 작업실 화면에 표시했습니다. 에이전트별 진행과 완료 상태를 한눈에 확인할 수 있었습니다.</p>
+            {commonFrontend && <p className="ax-workflow-result"><strong>Orca로 여러 에이전트를 함께 운영</strong> 작업마다 별도 git worktree를 만들어 에이전트끼리 같은 파일을 건드리지 않게 했습니다. 구현 방식이 갈리는 기능은 같은 요청을 Codex와 Claude Code에 함께 맡겨 결과를 비교한 뒤 더 나은 쪽을 합쳤고, 변경 내용은 diff 화면에서 검토했습니다.</p>}
             <div className="ax-codex-records">
               <h3>다음 작업에서도 같은 기준을 쓸 수 있게 기록했습니다</h3>
               <dl>
