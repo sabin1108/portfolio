@@ -60,11 +60,23 @@ const frontendSteps = [
   {title: 'Codex 활용', description: '작업 기준을 문서에 남기고 코드와 실제 화면을 검증했습니다.', proof: 'Codex 작업 방식', href: '#workflow'},
 ];
 
+type FrontendCase = {
+  title: string;
+  problem: string;
+  change: string;
+  check: string;
+  metric?: string;
+  metricLabel?: string;
+};
+
+const commonFrontendCases = kmongCases.map(({commonVersion, ...item}) => ({...item, ...commonVersion}));
+
 export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPlayground?: boolean; frontendVariant?: 'common' | 'makeitall' | 'kmong'}) {
   const kmong = frontendVariant === 'kmong';
   const commonFrontend = frontendVariant === 'common';
   const frontendFocus = kmong || commonFrontend;
   const commonDocuments = commonFrontend || (!mPlayground && !frontendVariant);
+  const caseStudies: FrontendCase[] = commonFrontend ? commonFrontendCases : kmong ? kmongCases : makeItAllCases.frontend;
   const heroScreen = mPlayground || frontendVariant
     ? {file: 'moa-intro.png', title: 'MOA 소개 페이지 첫 화면', alt: 'MOA의 기능을 소개하는 페이지 첫 화면', width: 1366, height: 950}
     : {...demoScreens[0], title: 'MOA 정리안 검토 화면'};
@@ -323,13 +335,14 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
         {frontendVariant && <section className="ax-wrap ax-section ax-feature-project" id="frontend-cases" aria-labelledby="frontend-cases-title">
           <h2 id="frontend-cases-title">프론트엔드 문제 해결</h2>
           <div className={`ax-proof-grid${frontendFocus ? ' ax-kmong-cases' : ''}`}>
-            {(frontendFocus ? kmongCases : makeItAllCases.frontend).map(({title, problem, change, check}) => <article key={title}>
+            {caseStudies.map(({title, problem, change, check, metric, metricLabel}) => <article key={title}>
               <h3>{title}</h3>
               <dl className="ax-problem">
                 <div><dt>문제</dt><dd>{problem}</dd></div>
                 <div><dt>해결</dt><dd>{change}</dd></div>
                 <div><dt>{frontendFocus ? '검증' : '검증과 결과'}</dt><dd>{check}</dd></div>
               </dl>
+              {metric && <p className="ax-result"><strong>{metric}</strong> {metricLabel}</p>}
             </article>)}
           </div>
         </section>}
