@@ -443,7 +443,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
               <div><dt>스킬</dt><dd>요구 정리, 화면 설계, 파일 보호, 코드 검토와 테스트에 맞는 스킬을 골라 썼습니다.</dd></div>
             </dl>
             <p className="ax-workflow-result"><strong>Codex 훅으로 작업 상태 자동 수집</strong> 요청과 서브에이전트의 시작·종료 이벤트를 받아 작업실 화면에 표시했습니다. 에이전트별 진행과 완료 상태를 한눈에 확인할 수 있었습니다.</p>
-            {commonFrontend && <p className="ax-workflow-result"><strong>Orca로 여러 에이전트를 함께 운영</strong> 작업마다 별도 git worktree를 만들어 에이전트끼리 같은 파일을 건드리지 않게 했습니다. 구현 방식이 갈리는 기능은 같은 요청을 Codex와 Claude Code에 함께 맡겨 결과를 비교한 뒤 더 나은 쪽을 합쳤고, 변경 내용은 diff 화면에서 검토했습니다.</p>}
+            {commonFrontend && <p className="ax-workflow-result"><strong>Orca로 여러 에이전트를 함께 운영</strong> 기능마다 별도 git worktree를 만들어 여러 에이전트가 같은 파일을 동시에 고치지 않게 했습니다. 구현 방식이 갈리는 기능은 같은 요청을 Codex와 Claude Code에 함께 맡기고, 두 결과의 코드와 실제 화면을 비교해 더 나은 쪽을 합쳤습니다. 변경 내용은 diff 화면에서 파일별로 검토했고, 에이전트 작업이 끝나면 알림을 받아 바로 결과를 확인한 뒤 다음 요청으로 넘어갔습니다.</p>}
             <div className="ax-codex-records">
               <h3>다음 작업에서도 같은 기준을 쓸 수 있게 기록했습니다</h3>
               <dl>
