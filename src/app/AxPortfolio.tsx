@@ -70,6 +70,7 @@ type FrontendCase = {
   metricLabel?: string;
 };
 
+const commonFrontendSteps = frontendSteps.map(step => step.href === '#frontend-cases' ? {...step, proof: '문제 해결 사례'} : step);
 const commonFrontendCases = kmongCases.map(({commonVersion, ...item}) => ({...item, ...commonVersion}));
 
 export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPlayground?: boolean; frontendVariant?: 'common' | 'makeitall' | 'kmong'}) {
@@ -91,7 +92,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
     : frontendVariant ? '/documents/applications/makeitall/민사빈_메이킷올_포트폴리오.pdf' : pdf + '포트폴리오.pdf';
 
   useEffect(() => {
-    document.title = commonFrontend ? '프론트엔드 포트폴리오 | 민사빈' : kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendVariant ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
+    document.title = commonFrontend ? '개발자 포트폴리오 | 민사빈' : kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendVariant ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
     const controller = new AbortController();
     fetch('/documents/manifest.json', {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)
@@ -132,7 +133,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
           <div className="ax-wrap ax-hero">
             <div className="ax-intro">
               <div className="ax-hero-introduction">
-                <h1 id="ax-title">{frontendFocus ? 'Front-End ' : frontendVariant ? '' : 'AX '}<span>Developer</span></h1>
+                <h1 id="ax-title">{commonFrontend ? 'Software ' : frontendFocus ? 'Front-End ' : frontendVariant ? '' : 'AX '}<span>Developer</span></h1>
                 <div className="ax-hero-copy">
                   <p className="ax-hero-statement">{frontendFocus ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendVariant ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
                   {frontendFocus ? <>
@@ -182,7 +183,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
           <div className="ax-wrap ax-work-layout">
             <h2 id="ax-work-title">불편에서 개선까지</h2>
             <ol>
-              {(frontendFocus ? frontendSteps : mPlayground ? mPlaygroundSteps : workingSteps).map(step => (
+              {(commonFrontend ? commonFrontendSteps : frontendFocus ? frontendSteps : mPlayground ? mPlaygroundSteps : workingSteps).map(step => (
                 <li key={step.href}><h3>{step.title}</h3><p>{step.description}</p><a href={step.href}>{step.proof} <span aria-hidden="true">→</span></a></li>
               ))}
             </ol>
@@ -347,7 +348,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
         </section>}
 
         {frontendVariant && <section className="ax-wrap ax-section ax-feature-project" id="frontend-cases" aria-labelledby="frontend-cases-title">
-          <h2 id="frontend-cases-title">프론트엔드 문제 해결</h2>
+          <h2 id="frontend-cases-title">{commonFrontend ? '문제 해결 사례' : '프론트엔드 문제 해결'}</h2>
           <div className={`ax-proof-grid${frontendFocus ? ' ax-kmong-cases' : ''}`}>
             {caseStudies.map(({title, problem, change, check, metric, metricLabel}) => <article key={title}>
               <h3>{title}</h3>
