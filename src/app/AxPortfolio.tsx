@@ -133,7 +133,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
           <div className="ax-wrap ax-hero">
             <div className="ax-intro">
               <div className="ax-hero-introduction">
-                <h1 id="ax-title">{commonFrontend ? 'Software ' : frontendFocus ? 'Front-End ' : frontendVariant ? '' : 'AX '}<span>Developer</span></h1>
+                <h1 id="ax-title">{commonFrontend ? '' : frontendFocus ? 'Front-End ' : frontendVariant ? '' : 'AX '}<span>Developer</span></h1>
                 <div className="ax-hero-copy">
                   <p className="ax-hero-statement">{frontendFocus ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendVariant ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
                   {frontendFocus ? <>
