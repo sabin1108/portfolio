@@ -16,24 +16,9 @@ function figmaAssetResolver() {
   }
 }
 
-// Emits ax.html so /ax link previews get the AX title without running the SPA
-function axHtml() {
-  return {
-    name: 'ax-html',
-    enforce: 'post' as const,
-    generateBundle(_options, bundle) {
-      const index = bundle['index.html']
-      if (!index || index.type !== 'asset') return
-      const source = String(index.source).replaceAll('민사빈 | Front-End Developer', '민사빈 | AX Developer')
-      this.emitFile({type: 'asset', fileName: 'ax.html', source})
-    },
-  }
-}
-
 export default defineConfig({
   plugins: [
     figmaAssetResolver(),
-    axHtml(),
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them
     react(),
