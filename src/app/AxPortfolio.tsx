@@ -91,7 +91,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
     : frontendVariant ? '/documents/applications/makeitall/민사빈_메이킷올_포트폴리오.pdf' : pdf + '포트폴리오.pdf';
 
   useEffect(() => {
-    document.title = commonFrontend ? '프론트엔드 포트폴리오 | 민사빈' : kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendVariant ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX 포트폴리오';
+    document.title = commonFrontend ? '민사빈 | Front-End Developer' : kmong ? '크몽 프론트엔드 포트폴리오 | 민사빈' : frontendVariant ? '메이킷올 개발 포트폴리오 | 민사빈' : mPlayground ? '엠플레이그라운드 AX 포트폴리오 | 민사빈' : '민사빈 | AX Developer';
     const controller = new AbortController();
     fetch('/documents/manifest.json', {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)
