@@ -216,7 +216,7 @@ function Viewer({documents, company}: {documents: ViewerDocuments; company: Comp
 
   function selectTab(next: Tab) {
     if (!company || next === tab) return;
-    history.pushState(null, '', next === 'resume' ? company.route+'#resume' : company.route);
+    history.pushState(null, '', company.route + location.search + (next === 'resume' ? '#resume' : ''));
     setTab(next);
   }
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>) {
@@ -274,8 +274,7 @@ function Viewer({documents, company}: {documents: ViewerDocuments; company: Comp
 
 export default function App() {
   const [route] = useState(() => {
-    const pathname = window.location.pathname;
-    if (window.location.search) return null;
+    const pathname = window.location.pathname.replace(/(.)\/+$/, '$1');
     const application = Object.entries(applicationCompanies).find(([,company]) => company.path === pathname);
     if (application) {
       const [slug, {name}] = application;

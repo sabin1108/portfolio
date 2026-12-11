@@ -5,7 +5,7 @@ import './styles/index.css';
 
 const AxPortfolio = React.lazy(() => import('./app/AxPortfolio'));
 const CompanyAxPortfolio = React.lazy(() => import('./app/CompanyAxPortfolio'));
-const path = window.location.search ? '' : window.location.pathname;
+const path = window.location.pathname.replace(/(.)\/+$/, '$1');
 const inBody = path === '/InBody' || path === '/InBody/resume';
 const mPlayground = path === '/MPlayground';
 const frontendVariant = path === '/Frontend' ? 'common' : path === '/MakeItAll' ? 'makeitall' : path === '/Kmong' ? 'kmong' : undefined;
