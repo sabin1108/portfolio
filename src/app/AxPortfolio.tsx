@@ -134,7 +134,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
               <div className="ax-hero-introduction">
                 <h1 id="ax-title">{frontendFocus ? 'Front-End ' : frontendVariant ? '' : 'AX '}<span>Developer</span></h1>
                 <div className="ax-hero-copy">
-                  <p className="ax-hero-statement">{frontendFocus ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendVariant ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>반복되는 문서 작업은 AI에 맡기고,<br />사람은 확인하고 결정합니다.</>}</p>
+                  <p className="ax-hero-statement">{frontendFocus ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendVariant ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
                   {frontendFocus ? <>
                     {kmong && <p><strong>2027 크몽 개발 인턴 지원 · 프론트엔드</strong></p>}
                     <p>React와 Next.js로 문서를 찾고 정리하는 MOA를 만들었습니다. 폴더를 읽거나 요청을 취소해도 사용자가 하던 일을 이어갈 수 있게 화면 상태를 설계했습니다.</p>
@@ -172,7 +172,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
             <dl className="ax-hero-skills" aria-label="프로젝트에 사용한 기술과 도구">
               <div><dt>웹 구현</dt><dd>TypeScript, React, Next.js</dd></div>
               <div><dt>데이터와 배포</dt><dd>Prisma, PostgreSQL, Vercel</dd></div>
-              <div><dt>AI와 협업</dt><dd>Codex, OpenAI API</dd><dd>{commonDocuments ? 'AGENTS.md' : '하네스'}, 서브에이전트, MCP, 스킬{commonDocuments && ', Orca'}</dd></div>
+              <div><dt>AI와 협업</dt><dd>Codex, OpenAI API</dd><dd>하네스, 서브에이전트, MCP, 스킬{commonDocuments && ', Orca'}</dd></div>
               <div><dt>검증</dt><dd>Vitest, Playwright</dd></div>
             </dl>
           </div>
@@ -421,7 +421,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 </div>
                 <div className="ax-flow-node ax-flow-review">
                   <ScanSearch aria-hidden="true" />
-                  <h3>{commonDocuments ? '독립 검토' : '금붕어 독립 검토'}</h3>
+                  <h3>금붕어 독립 검토</h3>
                   <p>새 에이전트가 현재 코드와 테스트 확인</p>
                 </div>
                 <div className="ax-flow-node ax-flow-approval">
@@ -431,20 +431,18 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 </div>
                 <span className="ax-flow-return-label">수정이 필요하면 메인 에이전트에 다시 요청</span>
               </div>
-              <figcaption>{commonDocuments
-                ? '에이전트 작업 현황 화면을 만들 때는 담당 파일과 완료 기준을 정해 화면 구현과 테스트 준비를 병렬로 진행했습니다. MOA의 독립 검토에서는 구현 대화를 보지 않은 새 에이전트가 현재 코드와 테스트를 검토해 빠진 조건을 찾았습니다.'
-                : '작업 전시관에서는 담당 파일과 완료 기준을 정해 화면 구현과 테스트 준비를 병렬로 진행했습니다. MOA의 금붕어 검토에서는 구현 대화를 보지 않은 에이전트가 빠진 조건을 찾았습니다.'}</figcaption>
+              <figcaption>작업 전시관에서는 담당 파일과 완료 기준을 정해 화면 구현과 테스트 준비를 병렬로 진행했습니다. MOA의 금붕어 검토에서는 구현 대화를 보지 않은 에이전트가 빠진 조건을 찾았습니다.</figcaption>
             </figure>
             {frontendVariant && <div className="ax-decision-notes">
-              {makeItAllCases.codex.map(({title, text, commonText}) => <section key={title}><h3>{title}</h3><p>{commonFrontend && commonText || text}</p></section>)}
+              {makeItAllCases.codex.map(({title, text}) => <section key={title}><h3>{title}</h3><p>{text}</p></section>)}
             </div>}
             <dl className="ax-flow-tools">
-              <div><dt>{commonDocuments ? '작업 규칙(AGENTS.md)' : '하네스'}</dt><dd>{frontendVariant ? makeItAllCases.harness : 'AGENTS.md에 참고 자료와 검사 순서를 적고, 변경 뒤 Vitest와 Playwright로 확인했습니다.'}</dd></div>
+              <div><dt>하네스</dt><dd>{frontendVariant ? makeItAllCases.harness : 'AGENTS.md에 참고 자료와 검사 순서를 적고, 변경 뒤 Vitest와 Playwright로 확인했습니다.'}</dd></div>
               <div><dt>서브에이전트</dt><dd>구현과 테스트에 각각 작업 범위를 주고, 구현에 참여하지 않은 에이전트에게 별도 검토를 맡겼습니다.</dd></div>
               <div><dt>MCP</dt><dd>GitHub에서 모아 커밋의 검사 상태를 확인하고, Node REPL에서 포트폴리오 작업 결과를 확인했습니다.</dd></div>
               <div><dt>스킬</dt><dd>요구 정리, 화면 설계, 파일 보호, 코드 검토와 테스트에 맞는 스킬을 골라 썼습니다.</dd></div>
             </dl>
-            <p className="ax-workflow-result"><strong>Codex 훅으로 작업 상태 자동 수집</strong> 요청과 서브에이전트의 시작·종료 이벤트를 받아 {commonDocuments ? '에이전트 작업 현황 화면' : '작업실 화면'}에 표시했습니다. 에이전트별 진행과 완료 상태를 한눈에 확인할 수 있었습니다.</p>
+            <p className="ax-workflow-result"><strong>Codex 훅으로 작업 상태 자동 수집</strong> 요청과 서브에이전트의 시작·종료 이벤트를 받아 작업실 화면에 표시했습니다. 에이전트별 진행과 완료 상태를 한눈에 확인할 수 있었습니다.</p>
             {commonDocuments && <p className="ax-workflow-result"><strong>Orca로 여러 에이전트를 함께 운영</strong> 기능마다 별도 git worktree를 만들어 여러 에이전트가 같은 파일을 동시에 고치지 않게 했습니다. 구현 방식이 갈리는 기능은 같은 요청을 Codex와 Claude Code에 함께 맡기고, 두 결과의 코드와 실제 화면을 비교해 더 나은 쪽을 합쳤습니다. 변경 내용은 diff 화면에서 파일별로 검토했고, 에이전트 작업이 끝나면 알림을 받아 바로 결과를 확인한 뒤 다음 요청으로 넘어갔습니다.</p>}
             <div className="ax-codex-records">
               <h3>다음 작업에서도 같은 기준을 쓸 수 있게 기록했습니다</h3>
@@ -457,17 +455,15 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
             <section className="ax-skill-uses" aria-labelledby="ax-skill-uses-title">
               <h3 id="ax-skill-uses-title">스킬을 쓴 곳</h3>
               <dl>
-                {frontendVariant && !commonFrontend ? makeItAllCases.skills.map(({name, use}) => <div key={name}><dt>{name}</dt><dd>{use}</dd></div>) : <>
+                {frontendVariant ? makeItAllCases.skills.map(({name, use}) => <div key={name}><dt>{name}</dt><dd>{use}</dd></div>) : <>
                 <div><dt>기획</dt><dd>작업 기록 스킬로 요구사항과 수정 이력을 관리했습니다. 시안에 필요한 동작과 완료 기준을 적고 구현 전에 확인했습니다.</dd></div>
-                <div><dt>디자인</dt><dd>{commonDocuments ? '화면 디자인 검토 스킬을' : 'Design Taste와 Minimalist UI를'} 시안에 적용했습니다. 자료 목록과 본문의 공간을 나누고, 사용자가 눌러야 할 조작을 먼저 보이게 했습니다.</dd></div>
+                <div><dt>디자인</dt><dd>Design Taste와 Minimalist UI를 시안에 적용했습니다. 자료 목록과 본문의 공간을 나누고, 사용자가 눌러야 할 조작을 먼저 보이게 했습니다.</dd></div>
                 <div><dt>안전장치</dt><dd>파일 작업 스킬에는 사용자 승인, 충돌 확인, 원본 보호 기준을 뒀습니다. API 스킬에는 인증 확인과 입력 검증, 요청 취소 조건을 적었습니다.</dd></div>
-                <div><dt>검토와 테스트</dt><dd>{commonDocuments ? '독립 검토' : '금붕어 독립 검토'}로 놓친 조건을 찾았습니다. Vitest로 실패 조건을 재현하고 Playwright로 실제 화면을 조작해 확인했습니다. 수정 이유와 검사 결과는 기록에 남겼습니다.</dd></div>
+                <div><dt>검토와 테스트</dt><dd>금붕어 독립 검토로 놓친 조건을 찾았습니다. Vitest로 실패 조건을 재현하고 Playwright로 실제 화면을 조작해 확인했습니다. 수정 이유와 검사 결과는 기록에 남겼습니다.</dd></div>
                 </>}
               </dl>
             </section>
-            {commonDocuments
-              ? <p className="ax-workflow-result"><strong>화면 전환 검증</strong> 에이전트 작업 현황 화면을 약 20분 동안 18개 장면, 2,448회 전환해 브라우저 오류 0건을 확인했습니다.</p>
-              : <p className="ax-workflow-result"><strong>WORKROOM 화면 검증</strong> 약 20분 동안 18개 장면을 2,448회 전환해 브라우저 오류 0건을 확인했습니다.</p>}
+            <p className="ax-workflow-result"><strong>WORKROOM 화면 검증</strong> 약 20분 동안 18개 장면을 2,448회 전환해 브라우저 오류 0건을 확인했습니다.</p>
           </div>
         </section>
 
