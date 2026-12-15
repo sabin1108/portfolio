@@ -5,6 +5,7 @@ import './styles/index.css';
 
 const AxPortfolio = React.lazy(() => import('./app/AxPortfolio'));
 const CompanyAxPortfolio = React.lazy(() => import('./app/CompanyAxPortfolio'));
+const AxAutomationPortfolio = React.lazy(() => import('./app/AxAutomationPortfolio'));
 const path = window.location.pathname.replace(/(.)\/+$/, '$1');
 const inBody = path === '/InBody' || path === '/InBody/resume';
 const mPlayground = path === '/MPlayground';
@@ -15,7 +16,7 @@ const resumeOnly = path.endsWith('/resume') || (inBody && window.location.hash =
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <React.Suspense fallback={null}>
-      {path === '/ax' || mPlayground || frontendVariant ? <AxPortfolio mPlayground={mPlayground} frontendVariant={frontendVariant} /> : company ? <CompanyAxPortfolio company={company} resumeOnly={resumeOnly} /> : <App />}
+      {path === '/ax' || path.startsWith('/ax/') ? <AxAutomationPortfolio variant={path.split('/')[2]} /> : mPlayground || frontendVariant ? <AxPortfolio mPlayground={mPlayground} frontendVariant={frontendVariant} /> : company ? <CompanyAxPortfolio company={company} resumeOnly={resumeOnly} /> : <App />}
     </React.Suspense>
   </React.StrictMode>,
 );

@@ -1,0 +1,414 @@
+import {useEffect, useRef} from 'react';
+import {ArrowDown} from 'lucide-react';
+import {Calculator, Dots, Pair, RollNumber, ScrollDots, WorkScreen, useLoop} from './axbook-parts';
+import type {Scene, ScrollStep} from './axbook-parts';
+import '../styles/ax-book.css';
+
+const documents = '/documents/ax/';
+// ERP 사례는 작업을 마친 뒤 같은 형식으로 채워 켠다
+const SHOW_ERP = false;
+const contact = 'minsabin1108@gmail.com';
+
+/* ---------- 학습 기록 ---------- */
+
+const tilSteps: ScrollStep[] = [
+  {who: '규칙', off: 20, left: '9시간 10분', title: <>재료는 그날 폴더와<br />메모의 링크만 읽습니다</>,
+    text: '강의 PDF, 수업 메모, AI에게 한 질문, 실습 커밋을 다시 찾아 여는 일이 가장 먼저 빠졌습니다. 재료가 없는 날은 글을 만들지 않고 알림만 보냅니다.'},
+  {who: 'AI', off: 50, left: '4시간 10분', title: <>Codex가 정해진 형식으로<br />약 7분 만에 초안을 씁니다</>,
+    text: '키워드, 개념 정리, 용어, 회고까지 제가 쓰던 형식 그대로입니다. 같은 날짜 글이 이미 있으면 덮어쓰지 않고 멈춥니다.'},
+  {who: '규칙', off: 71, left: '40분', title: <>형식은 검사기가 확인하고<br />틀리면 다시 쓰게 합니다</>,
+    text: '예전에는 같은 실수를 제가 매번 읽으며 고쳤습니다. 지금은 위반이 있으면 AI가 한 번 다시 쓰고, 남은 문제만 알림에 적힙니다.'},
+  {who: '제가', off: 71, left: '35분 + 검토', title: <>공개는 제가 읽고<br />승인해야 합니다</>,
+    text: <>디스코드로 온 초안을 읽고 승인하면 Velog에 게시되고, 반려하면 기록만 남습니다. 6시간 안에 답이 없으면 게시하지 않습니다. <b>남은 점은 이 시간입니다.</b></>},
+];
+
+const tilScenes: Scene[] = [
+  {time: '18:05', label: '재료', body: <div className="axb-files">
+    <div>Spring_트랜잭션.pdf<small>날짜 폴더</small></div><div>JPA_연관관계.pdf<small>날짜 폴더</small></div>
+    <div>전파 속성 질문<small>메모의 Gemini 링크</small></div><div>주문 서비스 트랜잭션<small>메모의 GitHub 링크</small></div></div>},
+  {time: '18:06', label: '초안', body: <pre className="axb-pre">{`# LG CNS 7기 TIL 백엔드 21일차
+## 오늘의 학습 키워드
+### 키워드1: 트랜잭션 전파
+REQUIRED는 진행 중인 트랜잭션에 참여한다.
+아래는 커밋에서 가져온 코드다.`}</pre>},
+  {time: '18:11', label: '검사', body: <>
+    <pre className="axb-pre">REQUIRED는 진행 중인 트랜잭션에 참여한다.{'\n'}<span className="del">아래는 커밋에서 가져온 코드다.</span>{'\n'}<span className="add">- 전파 속성: 트랜잭션 경계를 정하는 규칙이다.</span></pre>
+    <ul className="axb-lint"><li>1차 · 금지 표현 1 · 풀이 칸 없음 1 · 끝맺음 1</li><li className="ok">다시 쓴 뒤 · 오류 0 · 경고 0</li></ul></>},
+  {time: '18:12', label: '승인', body: <div className="axb-msg"><span className="axb-av">T</span><div>
+    <p><b>TIL 백엔드 21일차</b> 초안이 준비됐습니다.</p><p className="soft">PDF 2 · 링크 2 · 검사 통과 · 7분</p>
+    <p className="axb-btns"><span className="yes">승인</span><span>반려</span></p></div></div>},
+  {time: '18:13', label: '게시', body: <div className="axb-done"><strong>Velog에 게시했습니다</strong><p>걸린 시간 · 검사 결과 · 승인 여부를 기록했습니다</p></div>},
+];
+
+/* ---------- 공고 브리핑 ---------- */
+
+const jobScenes: Scene[] = [
+  {time: '08:30', label: '검색', body: <ul className="axb-rows">
+    <li><b>A사</b> 업무자동화 담당 (n8n)<span>서울 성동 · 신입 · D-12</span></li>
+    <li><b>B사</b> AX 엔지니어<span>부산 · 신입 · D-15</span></li>
+    <li><b>C사</b> RPA 개발<span>서울 구로 · 경력 5년↑ · D-8</span></li>
+    <li><b>㈜D랩 (D LAB)</b> 업무 자동화 개발<span>경기 성남 · 신입 · D-11</span></li>
+    <li><b>E사</b> AI 업무 혁신 매니저<span>경기 판교 · 신입·경력 · D-20</span></li></ul>},
+  {time: '08:34', label: '규칙', body: <ul className="axb-rows">
+    <li><b>A사</b> 업무자동화 담당 (n8n)<span>통과</span></li>
+    <li className="out"><b>B사</b> AX 엔지니어<span className="tag">제외 · 지역</span></li>
+    <li className="out"><b>C사</b> RPA 개발<span className="tag">제외 · 경력</span></li>
+    <li className="out"><b>㈜D랩 (D LAB)</b> 업무 자동화 개발<span className="tag">제외 · 지원함 “(주)D랩”</span></li>
+    <li><b>E사</b> AI 업무 혁신 매니저<span>통과</span></li></ul>},
+  {time: '08:38', label: 'AI 평가', body: <ul className="axb-rows">
+    <li><b>A사</b> 업무자동화 담당<span className="tag good">91점</span><small>근거 · n8n 운영과 승인 흐름 설계 · 부족 · ERP 실무</small></li>
+    <li><b>E사</b> AI 업무 혁신 매니저<span className="tag good">84점</span><small>근거 · 반복 업무 분석과 사내 확산 · 부족 · 교육 운영</small></li></ul>},
+  {time: '08:39', label: '디스코드', body: <div className="axb-msg"><span className="axb-av">공</span><div>
+    <p><b>오늘의 공고</b> · AX 2건 · 프론트엔드 1건</p><p className="soft">스크랩한 공고 중 마감 3일 이내 1건</p>
+    <p className="soft">공고브리핑_12-09.md</p></div></div>},
+];
+
+/* ---------- AI 소식 ---------- */
+
+const aiScenes: Scene[] = [
+  {time: '09:00', label: '수집', body: <ul className="axb-rows">
+    <li><b>AI타임스</b> 국내 기업 AI 에이전트 도입 사례<code>…articleView.html?idxno=1041</code></li>
+    <li><b>AI타임스</b> 공공기관 생성형 AI 가이드 발표<code>…articleView.html?idxno=1042</code></li>
+    <li><b>GeekNews</b> 사내 문서 검색에 RAG 붙인 후기<code>…topic?id=3896&amp;utm_source=rss</code></li>
+    <li><b>Hacker News</b> 사내 문서 검색에 RAG 붙인 후기<code>…topic?id=3896&amp;ref=hn</code></li></ul>},
+  {time: '09:01', label: '중복 정리', body: <ul className="axb-rows">
+    <li><b>AI타임스</b> 국내 기업 AI 에이전트 도입 사례<code>…?idxno=1041</code></li>
+    <li><b>AI타임스</b> 공공기관 생성형 AI 가이드 발표<code>…?idxno=1042</code></li>
+    <li><b>GeekNews</b> 사내 문서 검색에 RAG 붙인 후기<code>…topic?id=3896</code></li>
+    <li className="out"><b>Hacker News</b> 같은 기사<span className="tag">중복 · 추적값만 달랐음</span></li></ul>},
+  {time: '09:03', label: '요약', body: <ul className="axb-sum">
+    <li><span className="tag good">업무 자동화·AX</span><b>국내 기업 AI 에이전트 도입 사례</b><p>도입 순서와 사람 검토 지점을 우리 흐름과 비교해 볼 수 있습니다.</p></li>
+    <li><span className="tag good">개발 도구·에이전트</span><b>사내 문서 검색에 RAG 붙인 후기</b><p>MOA의 근거 답변 방식과 같은 문제를 다룹니다.</p></li></ul>},
+  {time: '09:03', label: '#ai학습', body: <div className="axb-msg"><span className="axb-av">AI</span><div>
+    <p><b>오늘의 AI 소식 7개</b></p><p className="soft">업무 자동화·AX 2 · 개발 도구 3 · 모델 2</p><p className="soft">AI트렌드_12-09.md</p></div></div>},
+];
+
+/* ---------- 한 주 점판: 손으로 하던 한 주 → 자동화 뒤를 반복 ---------- */
+
+function WeekBoard() {
+  const ref = useRef<HTMLDivElement>(null);
+  const after = useLoop(ref);
+  const rows = [
+    {href: '#til', name: '학습 기록', sub: '평일 18:05 · 한 편 2~3시간', n: 75, keep: 4, keepTbd: false, before: '12시간 30분', now: '35분 + 검토'},
+    {href: '#jobs', name: '공고 브리핑', sub: '매일 08:30 · 하루 2~3시간 → 30분', n: 75, keep: 15, keepTbd: false, before: '12시간 30분', now: '2시간 30분'},
+    {href: '#ai', name: 'AI 소식', sub: '매일 09:00 · 하루 1시간 30분 → 10분', n: 45, keep: 5, keepTbd: false, before: '7시간 30분', now: '50분'},
+  ];
+  return (
+    <div ref={ref} className={'axb-board' + (after ? ' is-after' : '')}>
+      <div>
+        <p className="axb-phase" aria-live="polite"><span className={after ? '' : 'on'}>손으로 하던 한 주</span><span className={after ? 'on' : ''}>자동화 뒤 한 주</span></p>
+        {rows.map(row => <a key={row.href} className="axb-row" href={row.href}>
+          <h3>{row.name}<small>{row.sub}</small></h3>
+          <Dots n={row.n} keep={row.keep} keepTbd={row.keepTbd} off={after ? row.n - row.keep : 0} highlight={after} />
+          <p className="axb-row-meta">
+            <span><b className={after ? 'was' : ''}>{row.before}</b> → <b className={after ? 'me' : 'dim'}>{row.now}</b></span>
+            <span className="go">자세히 →</span>
+          </p>
+        </a>)}
+        <p className="axb-key"><span><i />손으로 쓰던 10분</span><span><i className="k" />지금도 제가 쓰는 10분</span><span><i className="g" />자동화가 가져간 10분</span></p>
+      </div>
+      <aside className="axb-result" aria-label="한 주에 손으로 쓰던 시간과 자동화 뒤 시간">
+        <h3>{after ? '자동화 뒤 한 주' : '손으로 하던 한 주'}</h3>
+        <p className="axb-big"><RollNumber value={after ? 3.9 : 32.5} final={3.9} decimals={1} /><small>시간</small></p>
+        <p className="axb-plus">평일 5일 기준 · 학습 기록 검토 시간은 아직 빠져 있습니다</p>
+        <div className="axb-cmp">
+          <div><span>손으로</span><i style={{width: '100%'}} /><span className="axb-num">32:30</span></div>
+          <div className="now"><span>자동화 뒤</span><i className="shrink" style={{width: after ? '12.1%' : '100%', opacity: after ? 1 : .25}} /><span className="axb-num">{after ? '3:55' : '—'}</span></div>
+        </div>
+        <dl className="axb-split">
+          <div><dt>학습 기록</dt><dd>12:30 → 0:35</dd></div>
+          <div><dt>공고 확인</dt><dd>12:30 → 2:30</dd></div>
+          <div><dt>AI 소식</dt><dd>7:30 → 0:50</dd></div>
+          <div className="total"><dt>한 주에 돌려받는 시간</dt><dd>약 28.6시간</dd></div>
+        </dl>
+      </aside>
+    </div>
+  );
+}
+
+/* ---------- MOA: 섞여 있는 받은 자료를 주제별로 ---------- */
+
+type MoaFile = {name: string; ext: string; to: string};
+const moaFiles: MoaFile[] = [
+  {name: '주간 회의_1203', ext: 'md', to: '회의록'}, {name: '12월 출시 일정', ext: 'xlsx', to: '일정'}, {name: '요구사항 정의서', ext: 'pdf', to: '기획'},
+  {name: '영수증_택시', ext: 'jpg', to: '정산'}, {name: '로고_최종', ext: 'png', to: '디자인'}, {name: '디자인 리뷰 회의록', ext: 'docx', to: '회의록'},
+  {name: '화면 설계_v3', ext: 'pptx', to: '기획'}, {name: 'QA 일정표', ext: 'xlsx', to: '일정'}, {name: '11월 비용 내역', ext: 'xlsx', to: '정산'},
+  {name: 'RAG 논문 요약', ext: 'pdf', to: '참고 자료'}, {name: '고객 인터뷰 메모', ext: 'md', to: '회의록'}, {name: '아이콘 세트', ext: 'svg', to: '디자인'},
+  {name: '새 문서 (3)', ext: 'docx', to: '확인 필요'}, {name: '사용자 여정', ext: 'md', to: '기획'}, {name: '스프린트 계획', ext: 'md', to: '일정'},
+  {name: '법인카드 사용 내역', ext: 'pdf', to: '정산'}, {name: '경쟁사 분석', ext: 'xlsx', to: '참고 자료'}, {name: '배포 회고', ext: 'md', to: '회의록'},
+  {name: '컬러 가이드', ext: 'pdf', to: '디자인'}, {name: '스캔_001', ext: 'pdf', to: '확인 필요'}, {name: '온보딩 시안', ext: 'png', to: '기획'},
+  {name: 'n8n 메모', ext: 'md', to: '참고 자료'},
+];
+const moaFolders = ['회의록', '일정', '기획', '정산', '디자인', '참고 자료', '확인 필요'];
+const FileChip = ({file}: {file: MoaFile}) => <span className="axb-file"><i data-ext={file.ext}>{file.ext}</i>{file.name}</span>;
+const moaTree = (open: boolean) => <ul className="axb-tree">
+  {moaFolders.map(folder => {
+    const files = moaFiles.filter(f => f.to === folder);
+    return <li key={folder} className={folder === '확인 필요' ? 'ask' : ''}>
+      <p><b>{folder}</b><span>{files.length}개</span></p>
+      {open && <div>{files.map(f => <FileChip key={f.name} file={f} />)}</div>}
+    </li>;
+  })}
+</ul>;
+
+const moaScenes: Scene[] = [
+  {time: '1', label: '받은 자료', body: <>
+    <p className="axb-moa-say">받은 자료 폴더에 <b>22개</b> 파일이 섞여 있습니다. 문서, 표, 발표 자료, 이미지, 스캔본까지 종류도 제각각입니다.</p>
+    <div className="axb-files-flat">{moaFiles.map(f => <FileChip key={f.name} file={f} />)}</div></>},
+  {time: '2', label: '요청', body: <div className="axb-moa-chat">
+    <p className="me">받은 자료를 주제별로 정리해 줘. 애매한 건 따로 모아 줘.</p>
+    <p className="ai"><b>MOA</b> 파일 이름과 본문을 읽고 7개 폴더로 나눈 정리안을 만들었습니다. 본문만으로 주제를 정하기 어려운 2개는 <b>확인 필요</b>에 따로 두었습니다. 파일은 아직 옮기지 않았습니다.</p></div>},
+  {time: '3', label: '정리안 검토', body: <>
+    <p className="axb-moa-say">옮기기 전에 바뀔 폴더 구조를 먼저 봅니다. 같은 이름이 있는 1개는 <b>복구 사본</b>을 먼저 보관합니다.</p>
+    {moaTree(false)}
+    <p className="axb-btns"><span className="yes">승인하고 정리</span><span>취소</span></p></>},
+  {time: '4', label: '정리 완료', body: <>{moaTree(true)}</>},
+];
+
+/* ---------- 회사별 판: 소개 문구와 "공고와 맞닿는 경험"만 바꾼다 ---------- */
+
+type Variant = {company: string; position: string; lead: string; fits: {need: string; have: string; href: string}[]; note?: string};
+const variants: Record<string, Variant> = {
+  netform: {
+    company: '넷폼', position: 'AI · 업무자동화(AX) 담당자',
+    lead: '반복 업무를 찾아 AI와 n8n으로 자동화하고, 매일 직접 운영하며 한 주 32.5시간을 3.9시간으로 줄였습니다.',
+    fits: [
+      {need: 'AI를 활용해 업무 자동화를 직접 만들어 본 경험', have: '학습 기록·공고 확인·AI 소식 자동화 3개를 n8n과 Codex로 만들어 매일 운영합니다', href: '#week'},
+      {need: '디자인 완성도 높은 웹·앱 구현', have: 'Next.js로 MOA를 기획·구현·배포했고, 이 포트폴리오도 React로 만들었습니다', href: '#moa'},
+      {need: 'API·웹훅 연동, 서비스 배포·운영', have: 'Discord 웹훅 승인, GitHub API, RSS를 연결하고 Docker·Vercel로 운영합니다', href: '#way'},
+    ],
+    note: '아래 작업물은 모두 개인 프로젝트로, 문제 정의부터 구현·운영까지 직접 했습니다. 사례마다 해결한 문제, 구현한 범위, 결과를 함께 적었습니다.',
+  },
+  winade: {
+    company: '윈에이드', position: 'AI 마케팅 테크 매니저',
+    lead: 'Claude Code와 Codex로 웹 서비스를 만들어 배포하고, 글 작성부터 게시까지 콘텐츠 흐름을 자동화해 매일 운영합니다.',
+    fits: [
+      {need: 'AI 개발 도구로 웹사이트 구축·배포', have: 'Next.js로 MOA를 만들어 Vercel에 배포했고, 이 포트폴리오도 React로 만들어 Vercel에 올렸습니다', href: '#moa'},
+      {need: '콘텐츠 생성 및 자동화', have: '강의 자료로 매일 글 초안을 쓰고 규칙 검사를 거쳐, 승인하면 Velog에 자동 게시합니다', href: '#til'},
+      {need: '외부 API 연동, n8n 업무 자동화', have: 'n8n으로 GitHub API·RSS·Discord 웹훅을 연결한 자동화 3개를 운영합니다', href: '#way'},
+    ],
+  },
+  cssharing: {
+    company: '씨에스쉐어링', position: 'AX본부 주니어 개발자',
+    lead: 'LLM으로 업무 자동화 파일럿을 직접 만들어 운영하고, AI 코딩 도구에 규칙과 검사를 붙여 개발 생산성을 높여 왔습니다.',
+    fits: [
+      {need: 'AI 적용 PoC, LLM API 업무 자동화 파일럿', have: 'Codex(LLM)를 JSON 스키마 출력으로 묶은 자동화 3개를 매일 운영하고, MOA에서 OpenAI API로 근거 기반 답변을 만들었습니다', href: '#week'},
+      {need: 'AI 코딩 어시스턴트 활용 개발', have: 'Codex·Claude Code에 하네스, 스킬, 서브에이전트, 독립 검토를 붙여 개발했습니다', href: '#way'},
+      {need: 'React·Java Spring, RDBMS', have: 'React·Next.js와 PostgreSQL(Prisma)로 MOA를 만들었고, LG CNS 과정에서 Spring Boot·JPA·Spring AI를 실습하고 있습니다', href: '#moa'},
+    ],
+  },
+};
+
+export default function AxAutomationPortfolio({variant}: {variant?: string}) {
+  const v = variant ? variants[variant] : undefined;
+  useEffect(() => { document.title = v ? `민사빈 | ${v.company} ${v.position}` : '민사빈 | AX Developer'; }, [v]);
+
+  return (
+    <div className="axb" id="top">
+      <a className="axb-skip" href="#main">본문으로 건너뛰기</a>
+      <header className="axb-bar">
+        <div className="axb-wrap">
+          <a className="axb-brand" href="#top">민사빈 · AX</a>
+          <nav aria-label="목차">
+            <a href="#week">한 주</a><a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
+          </nav>
+          <a className="axb-cta" href={documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
+        </div>
+      </header>
+
+      <main id="main">
+        {/* 소개 */}
+        <section className="axb-wrap axb-intro" id="about">
+          <div>
+            <p className="axb-role">{v ? `${v.company} · ${v.position} 지원` : 'AX Developer · 업무 자동화'}</p>
+            <h1>민사빈</h1>
+          </div>
+          <div className="axb-intro-copy">
+            <p className="axb-lead">{v ? v.lead : '매일 반복하던 일을 찾아 AI로 다시 짜고, 사람이 확인할 곳을 남겨 매일 돌아가게 만듭니다.'}</p>
+            <p>소프트웨어융합학과를 졸업하고 LG CNS AM Inspire Camp 7기에서 공부하고 있습니다. React와 Next.js로 자료를 정리해 주는 AI 서비스 MOA를 만들며 Codex에 작업 규칙과 완료 기준을 넘기는 방법을 익혔습니다.</p>
+            <p>지금은 수업 정리, 공고 확인, AI 소식 찾기를 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>
+          </div>
+          <dl className="axb-stack">
+            <div><dt>웹 개발</dt><dd>TypeScript, JavaScript, React, Next.js, Node.js</dd></div>
+            <div><dt>데이터·배포</dt><dd>Prisma, PostgreSQL, Docker, Vercel</dd></div>
+            <div><dt>업무 자동화</dt><dd>n8n, 브라우저 자동화, RSS·API 연동, Discord 웹훅</dd></div>
+            <div><dt>AI 활용</dt><dd>Codex, Claude Code, OpenAI API, 하네스, 서브에이전트, MCP, 스킬, 훅, Orca</dd></div>
+          </dl>
+          {v && <div className="axb-fit">
+            <h2>{v.position} 공고와 맞닿는 경험</h2>
+            <ol>{v.fits.map(fit => <li key={fit.need}><p className="need">{fit.need}</p><p className="have">{fit.have}</p><a href={fit.href}>사례 보기 →</a></li>)}</ol>
+            {v.note && <p className="axb-fit-note">{v.note}</p>}
+          </div>}
+        </section>
+
+        {/* 한 주 */}
+        <section className="axb-wrap axb-week" id="week">
+          <h2>점 하나가 10분입니다.<br />제 한 주는 이만큼이었습니다.</h2>
+          <p className="axb-sub">검은 점이 손으로 하던 한 주입니다. 잠시 뒤 자동화가 가져간 점이 꺼지고 제가 지금도 쓰는 시간만 남으며, 이 모습이 반복됩니다.</p>
+          <WeekBoard />
+        </section>
+
+        {/* 일하는 순서 */}
+        <section className="axb-wrap axb-order">
+          <h2>불편에서 운영까지</h2>
+          <ol>
+            <li><h3>불편 찾기</h3><p>매일 손으로 반복하던 일과 걸리는 시간을 적습니다. 건당 시간 × 횟수가 큰 일부터 바꿉니다.</p><a href="#til">학습 기록 주 12시간 30분 →</a></li>
+            <li><h3>역할 나누기</h3><p>확실한 조건은 규칙, 판단은 AI, 되돌리기 어려운 결정은 사람에게 둡니다.</p><a href="#jobs">공고 브리핑 →</a></li>
+            <li><h3>매일 돌리기</h3><p>작게 완성해 실제 일정에 올리고, PC가 꺼져 놓친 실행도 따라잡게 합니다.</p><a href="#way">운영 구조 →</a></li>
+            <li><h3>기록으로 고치기</h3><p>실행마다 시간과 오류를 남기고, 반복되는 문제는 검사와 테스트로 옮깁니다.</p><a href="#til-issues">규칙 검사기 →</a></li>
+          </ol>
+        </section>
+
+        {/* 학습 기록 */}
+        <section className="axb-case" id="til">
+          <div className="axb-wrap">
+            <header className="axb-case-head">
+              <div><h2>강의 자료를 매일<br />학습 기록으로</h2><p className="axb-state">운영 중 · 평일 18:05 · n8n · Codex · 규칙 검사기 · Discord · Velog</p></div>
+              <p>강의 PDF, 수업 메모, AI에게 한 질문, 실습 커밋을 다시 열어 한 편을 쓰는 데 <b>2~3시간</b>이 걸렸습니다. AI가 써도 <b>그날 배운 내용만 담긴 제 기록</b>이어야 해서, 재료는 규칙이 정하고 공개는 제가 결정하게 나눴습니다. 아래로 읽어 내려가면 단계마다 자동화가 가져간 시간이 꺼집니다.</p>
+            </header>
+            <ScrollDots total={75} keep={4} start="12시간 30분" steps={tilSteps} legend="점이 꺼지는 순서는 설명을 위한 것이고, 합계(한 주 12시간 30분 → 35분 + 검토)가 실제 기준입니다." />
+
+            <div className="axb-demo">
+              <div><h3>실제로 도는 모습</h3><p>평일 저녁 한 번의 실행을 장면으로 옮겼습니다. 화면에 보이는 동안 저절로 넘어가고, 단계를 누르면 그 장면을 볼 수 있습니다.</p></div>
+              <WorkScreen title="학습 기록 · 2026-12-09" scenes={tilScenes} />
+            </div>
+
+            <div className="axb-issues" id="til-issues">
+              <h3 className="axb-issues-title">만들며 부딪힌 문제</h3>
+              <Pair title="지시문에 적은 규칙이 지켜지지 않았습니다"
+                intro="형식 규칙을 AI 지시문(AGENTS.md)에 자세히 적었지만, 같은 실수가 글마다 다시 나와 제가 읽으며 고쳤습니다. 사람이 고치던 일을 검사로 옮겨야 자동화가 끝난다고 판단했습니다."
+                was={{title: '지시문에만 적기', cap: 'AGENTS.md에 규칙을 적고, 나온 초안을 제가 읽으며 찾았습니다.', body: <pre className="axb-pre">{'## 작성 규칙\n- 작성 과정을 드러내지 않는다\n- 용어 정리는 “~다”로 끝낸다\n- 프로그래머스 칸을 남긴다\n\n── 초안 ──\n'}<span className="bad">아래는 커밋에서 가져온 코드다.</span>{'\n- 전파 속성 '}<span className="bad">필요</span>{'\n'}<span className="bad">(프로그래머스 칸 없음)</span></pre>}}
+                now={{title: '규칙 검사기', cap: '검사기(til-lint)가 섹션 순서, 코드 블록 수, 금지 표현, 끝맺음, 소개글 형식을 봅니다. 위반이 있으면 AI가 한 번 다시 쓰고, 남은 문제만 알림에 적습니다. (출력 모양은 예시)',
+                  body: <pre className="axb-pre dark"><span className="dim">$ node tools/til-lint.mjs TIL_21.md</span>{'\n'}<span className="err">✗ 금지 표현</span>{'   “커밋에서 가져온”\n'}<span className="err">✗ 용어 끝맺음</span>{' “전파 속성 필요”\n'}<span className="err">✗ 섹션 누락</span>{'   ## 프로그래머스\n'}<span className="dim">→ 다시 쓰기 1회</span>{'\n'}<span className="ok">✓ 오류 0 · 경고 0</span></pre>,
+                  extra: <><div className="axb-posts" aria-label="지난 글 18편 검사 결과">{Array.from({length: 18}, (_, i) => <span key={i} className={i < 12 ? 'f' : 'p'}>{i + 14}</span>)}</div>
+                    <p className="axb-posts-cap"><span>지난 글 18편에 검사기를 돌린 결과 (일차)</span><b>위반 12편 → 이후 0건</b></p></>}} />
+              <Pair title="다른 날 자료가 섞였습니다"
+                intro="처음에는 파일 수정 시각으로 ‘오늘 자료’를 골랐습니다. 그런데 수정 시각은 강사가 파일을 올린 시각이라 다른 날 PDF가 들어왔습니다. 추측을 없애고 사람이 정한 범위만 읽게 했습니다."
+                was={{title: '수정 시각으로 추측', cap: '오늘 수정된 파일을 골랐습니다. (파일명은 예시)', body: <pre className="axb-pre">{'Spring_트랜잭션.pdf   12-09 13:02\nJPA_연관관계.pdf      12-09 15:40\n'}<span className="bad">{'Security_필터.pdf     12-09 09:11  ← 다른 날 강의'}</span>{'\n'}<span className="bad">{'Docker_기초.pdf       12-09 09:12  ← 다른 날 강의'}</span></pre>}}
+                now={{title: '날짜 폴더와 메모 링크만', cap: '그날 폴더가 비어 있으면 글을 만들지 않고 알림만 보냅니다. 같은 날짜 글이 이미 있으면 덮어쓰지 않습니다.',
+                  body: <pre className="axb-pre dark">{'LG_CNS_TIL/\n└─ 2026-12-09/\n   ├─ Spring_트랜잭션.pdf\n   └─ JPA_연관관계.pdf\nTIL.md '}<span className="dim">(그날 메모)</span>{'\n   ├─ Gemini 공유 링크\n   └─ GitHub 커밋 링크\n'}<span className="ok">✓ 재료 4개 · 다른 날짜 0개</span></pre>}} />
+            </div>
+          </div>
+        </section>
+
+        {/* 공고 브리핑 */}
+        <section className="axb-case" id="jobs">
+          <div className="axb-wrap">
+            <header className="axb-case-head">
+              <div><h2>사람인·잡코리아<br />아침 공고 브리핑</h2><p className="axb-state">운영 중 · 매일 08:30 · n8n · 브라우저 자동화 · Codex(JSON 스키마) · Discord</p></div>
+              <p>매일 두 사이트를 따로 검색해 지역·경력·마감·지원 여부를 거르고, 이력서와 맞는지 하나씩 읽었습니다. 적합도 판단을 AI에 통째로 맡기면 <b>왜 추천했는지 확인할 수 없어서</b>, 확실한 조건은 규칙으로 먼저 거르고 남은 공고의 직무 적합도만 AI에 묻습니다.</p>
+            </header>
+            <div className="axb-case-dots"><Dots n={75} keep={15} /><p>한 주 <b>12시간 30분</b> → <b className="me">2시간 30분</b> · 하루 2~3시간씩 공고를 보며 좋은 공고인지 확인하던 일이, 아침 브리핑을 읽는 30분으로 줄었습니다</p></div>
+            <div className="axb-demo">
+              <div><h3>실제로 도는 모습</h3><p>검색 결과가 규칙을 지나며 제외 사유가 붙고, 남은 공고만 AI가 점수와 근거, 부족한 점을 정해진 형식으로 답합니다.</p></div>
+              <WorkScreen title="공고 브리핑 · 2026-12-09" scenes={jobScenes} />
+            </div>
+            <div className="axb-issues">
+              <h3 className="axb-issues-title">만들며 부딪힌 문제</h3>
+              <Pair title="지원하지 않은 회사의 공고가 조용히 빠지고 있었습니다"
+                intro="결과 목록만 봐서는 보이지 않는 오류였습니다. 지원 이력 화면의 추천 공고 영역까지 읽어 지원하지 않은 회사가 제외됐고, 같은 회사도 표기가 달라 비교가 어긋났습니다."
+                was={{title: '화면 전체에서 회사명 읽기', cap: '지원 이력 페이지의 회사명을 모두 모아 그대로 비교했습니다.', body: <pre className="axb-pre">{'지원 이력  (주)예시랩\n'}<span className="bad">{'추천 영역  F사      ← 지원 안 함'}</span>{'\n\n공고       ㈜예시랩 (YESI LAB Co.,Ltd.)\n'}<span className="bad">{'비교       다른 회사로 판단'}</span></pre>}}
+                now={{title: '지원 행만, 표기를 맞춰서', cap: '실제 지원 행에서만 회사를 읽고, 법인 표기와 괄호를 지운 이름으로 비교합니다. 공고마다 제외 사유를 남겨 왜 빠졌는지 확인합니다.',
+                  body: <pre className="axb-pre dark">{'normCorp("㈜예시랩 (YESI LAB Co.,Ltd.)")\n'}<span className="ok">{'→ "예시랩"'}</span>{'\nnormCorp("(주)예시랩")\n'}<span className="ok">{'→ "예시랩"'}</span>{'\n\n'}<span className="dim">제외 사유</span>{'  지역 · 경력 · 마감 · 지원 · 중복'}</pre>}} />
+              <Pair title="PC가 꺼져 있으면 아침 브리핑이 사라졌습니다"
+                intro="n8n은 제 PC의 Docker에서 돕니다. 08:30에 PC가 꺼져 있으면 그날 브리핑이 없었고, 따라잡기를 넣자 로그인 직후 두 브리핑이 동시에 돌며 실행기가 뒤 요청을 거절하는 구조였습니다."
+                was={{title: '정해진 시각에만', cap: '예약 시각을 놓치면 그날은 끝이었습니다.', body: <pre className="axb-pre">{'08:30  공고 브리핑   '}<span className="bad">PC 꺼짐 → 없음</span>{'\n10:12  로그인\n10:12  공고 따라잡기  실행\n10:12  AI 따라잡기    '}<span className="bad">409 사용 중</span></pre>}}
+                now={{title: '로그인 때 따라잡고, 줄 세우기', cap: '로그인하면 놓친 브리핑을 보내고, 이미 보낸 날은 건너뜁니다. AI·브라우저 단계는 거절하지 않고 순서대로 처리합니다.',
+                  body: <pre className="axb-pre dark">{'10:12  로그인 → 따라잡기\n10:12  공고   '}<span className="ok">실행</span>{'\n10:21  AI     '}<span className="ok">앞 단계 끝나고 실행</span>{'\n내일   '}<span className="dim">오늘 이미 보냄 → 건너뜀</span></pre>}} />
+            </div>
+          </div>
+        </section>
+
+        {/* AI 소식 */}
+        <section className="axb-case" id="ai">
+          <div className="axb-wrap">
+            <header className="axb-case-head">
+              <div><h2>AI 소식<br />아침 브리핑</h2><p className="axb-state">운영 중 · 매일 09:00 · RSS 11곳 · Codex(JSON 스키마) · Discord</p></div>
+              <p>AX 업무에 쓸 새 모델과 도구 소식이 여러 사이트에 흩어져 있었습니다. 많이 모으기보다 <b>업무에 쓸 소식을 고르는 것</b>이 목표라 ‘업무 자동화·AX’ 분류를 따로 두고, 항목마다 왜 중요한지를 함께 받습니다.</p>
+            </header>
+            <div className="axb-case-dots"><Dots n={45} keep={5} /><p>한 주 <b>7시간 30분</b> → <b className="me">50분</b> · 하루 1시간 30분씩 찾아 읽던 소식을, 이제 아침 요약 10분으로 확인합니다</p></div>
+            <div className="axb-demo">
+              <div><h3>실제로 도는 모습</h3><p>11곳에서 모은 기사의 주소를 정리해 같은 기사만 합치고, Codex가 다섯 가지 분류로 요약해 #ai학습 채널로 보냅니다.</p></div>
+              <WorkScreen title="AI 소식 · 2026-12-09" scenes={aiScenes} />
+            </div>
+            <div className="axb-issues">
+              <h3 className="axb-issues-title">만들며 부딪힌 문제</h3>
+              <Pair title="서로 다른 기사가 하나로 합쳐졌습니다"
+                intro="오류로 보이지 않고 ‘오늘은 소식이 적다’처럼 보였습니다. 중복을 지우려고 주소의 쿼리를 모두 없애자, 기사 번호가 쿼리에 있는 사이트의 기사들이 하나로 합쳐졌습니다."
+                was={{title: '쿼리 전부 지우기', cap: '추적값을 없애려고 ? 뒤를 통째로 잘랐습니다.', body: <pre className="axb-pre">{'articleView.html?idxno=1041\narticleView.html?idxno=1042\n'}<span className="bad">{'→ articleView.html  (둘이 같은 기사로 합쳐짐)'}</span>{'\n\n'}<span className="bad">하루 후보 12건</span></pre>}}
+                now={{title: '추적값만 지우기', cap: 'utm, ref 같은 추적값만 지우고 기사 번호는 남기게 바꾸고 테스트로 고정했습니다.',
+                  body: <pre className="axb-pre dark">{'topic?id=3896&utm_source=rss\n'}<span className="ok">{'→ topic?id=3896'}</span>{'\narticleView.html?idxno=1041\n'}<span className="ok">{'→ 그대로'}</span>{'\n\n'}<span className="ok">하루 후보 40건</span></pre>}} />
+            </div>
+          </div>
+        </section>
+
+        {/* ERP 자리 */}
+        {SHOW_ERP && <section className="axb-wrap axb-next" id="erp">
+          <h2>수출 주문서를 ERP로</h2>
+          <p>주문서 추출 → 품목·거래처 대조 → ERP 등록 → 부서별 과제 배분 → 담당자 승인. 작업을 마치면 이 자리에 같은 형식으로 들어갑니다.</p>
+        </section>}
+
+        {/* 일하는 방식 */}
+        <section className="axb-case axb-way" id="way">
+          <div className="axb-wrap">
+            <header className="axb-case-head">
+              <div><h2>AI와 일하는 방식</h2><p className="axb-state">하네스 · 스킬 · 서브에이전트 · MCP · 훅 · Orca</p></div>
+              <p>AI에 일을 맡길 때는 <b>무엇을 지켜야 하는지 먼저 문서와 검사로</b> 남깁니다. 자동화 세 개와 MOA 개발에서 같은 방식을 썼습니다.</p>
+            </header>
+            <div className="axb-tools">
+              <article><h3>하네스 · AGENTS.md</h3><p>참고할 자료, 작성 규칙, 검사 순서를 적어 AI가 매번 같은 기준으로 일하게 합니다. 학습 기록은 재료 범위와 형식을, MOA는 요구사항·설계·테스트 전략을 연결했습니다.</p>
+                <pre className="axb-pre">{'## 재료 수집과 규칙 검사\n- make: manifest를 만들고 그 재료만 쓴다\n- 재료가 없으면 지어내지 않는다\n- 저장 뒤 til-lint 실행, 오류는 한 번 고쳐 쓴다'}</pre></article>
+              <article><h3>출력 스키마</h3><p>AI의 답을 정해진 JSON 형식으로만 받습니다. 날마다 답의 모양이 달라지지 않아 공고끼리 비교하고 그대로 디스코드에 보낼 수 있습니다.</p>
+                <pre className="axb-pre">{'{ "uid": "...", "score": 0~100,\n  "reasons": [최대 3개],\n  "gaps": [최대 2개],\n  "docs": "AX | 프론트엔드" }'}</pre></article>
+              <article><h3>실행기 · 토큰 · 줄 세우기</h3><p>n8n은 Docker에, Codex와 로그인된 브라우저가 필요한 작업은 PC의 실행기에 둡니다. 실행기는 PC 안에서만 열리고 토큰이 있어야 동작하며, AI·브라우저 단계는 하나씩 처리합니다.</p>
+                <pre className="axb-pre">{'n8n (Docker)\n  └ POST /run  X-Runner-Token\n      └ 실행기 127.0.0.1 → Codex · 브라우저 · API\n          └ 디스코드 승인 → 게시 · 기록'}</pre></article>
+              <article><h3>스킬 · 서브에이전트 · 독립 검토</h3><p>요구 정리, 화면 설계, 파일 보호, 코드 검토에 맞는 스킬을 골라 쓰고, 구현과 테스트를 서브에이전트에 나눠 맡깁니다. 구현 대화를 보지 않은 에이전트에게 따로 검토를 맡겨 빠진 조건을 찾았습니다.</p>
+                <ul className="axb-facts"><li><b>훅</b>에이전트 시작·종료 이벤트를 모아 작업실 화면에 표시 · 18개 장면 2,448회 전환 오류 0건</li><li><b>Orca</b>기능마다 git worktree를 나눠 Codex와 Claude Code 결과를 비교해 합침</li><li><b>MCP</b>GitHub에서 커밋 검사 상태 확인</li></ul></article>
+            </div>
+          </div>
+        </section>
+
+        {/* MOA */}
+        <section className="axb-case axb-moa" id="moa">
+          <div className="axb-wrap">
+            <header className="axb-case-head">
+              <div><h2>자료를 정리해 주는<br />AI 챗봇 MOA</h2><p className="axb-state">개인 프로젝트 · 기획·구현·배포 · Next.js · TypeScript · Better Auth · PostgreSQL · OpenAI API</p></div>
+              <p>흩어진 자료를 찾아 근거와 함께 답하고, AI가 제안한 폴더 정리안을 <b>사용자가 확인하고 승인해야</b> 파일을 옮기는 웹 서비스입니다. 요청 → 정리안 검토 → 승인 후 실행으로 나누고, 덮어쓸 때는 복구 사본을 먼저 보관합니다.</p>
+            </header>
+            <div className="axb-moa-body">
+              <dl className="axb-moa-facts">
+                <div><dt>AI 결과 검증</dt><dd>개발 문서 398개를 10개 업무 영역·38개 주제로 분류하며 <b>AI 제안 335개 중 27개</b>를 원문과 대조해 고쳤습니다.</dd></div>
+                <div><dt>원본 보호</dt><dd>다른 프로그램에서 바뀐 파일을 덮어쓰지 않도록 저장 직후 다시 읽어 비교 · <b>관련 검사 58개 통과</b></dd></div>
+                <div><dt>기다리는 시간</dt><dd>설정 정보를 Next.js Data Cache로 재사용 · <b>1.541초 → 0.675초</b></dd></div>
+              </dl>
+              <WorkScreen title="MOA · 받은 자료" note="가상 자료 · 저절로 재생" scenes={moaScenes} tall interval={3600} />
+            </div>
+          </div>
+        </section>
+
+        {/* 계산 */}
+        <section className="axb-wrap axb-team">
+          <div>
+            <h2>여러분 팀의 반복 업무도<br />같은 방법으로 셉니다</h2>
+            <p>무엇부터 자동화할지는 건당 시간과 한 주 횟수로 정했습니다. 값을 바꿔 팀에서 반복되는 일을 넣어 보세요.</p>
+          </div>
+          <Calculator />
+        </section>
+
+        <section className="axb-wrap axb-edu">
+          <h2>학습과 연구</h2>
+          <ul>
+            <li>한경국립대학교 소프트웨어융합학과 졸업 · 학점 3.87 / 4.5</li>
+            <li>LG CNS AM Inspire Camp 7기 교육 중 · 정보처리기사</li>
+            <li>생성형 AI 기반 포트폴리오 요약 플랫폼 · 대한전자공학회논문지 제1저자 · 특허 출원(공동)</li>
+            <li>BRIGHT MAKERS EXPO 2025 캡스톤디자인 경진대회 우수상</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer className="axb-foot" id="contact">
+        <div className="axb-wrap"><h2>연락처</h2><a href={'mailto:' + contact}>{contact}</a><a href="https://github.com/sabin1108" target="_blank" rel="noreferrer">github.com/sabin1108</a><a href="#top">위로 ↑</a></div>
+      </footer>
+    </div>
+  );
+}
