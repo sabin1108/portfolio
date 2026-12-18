@@ -340,7 +340,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           <div className="axb-wrap">
             <header className="axb-case-head">
               <div><h2>강의 자료를 매일<br />학습 기록으로</h2><p className="axb-state">운영 중 · 평일 18:05 · n8n · Codex · 규칙 검사기 · Discord · Velog</p></div>
-              <p>강의 PDF, 수업 메모, AI에게 한 질문, 실습 커밋을 다시 열어 한 편을 쓰는 데 <b>2~3시간</b>이 걸렸습니다. AI가 써도 <b>그날 배운 내용만 담긴 제 기록</b>이어야 해서, 재료는 규칙이 정하고 공개는 제가 결정하게 나눴습니다. 아래로 읽어 내려가면 단계마다 자동화가 가져간 시간이 꺼집니다.</p>
+              <p>하루 학습 노트(TIL)를 작성하는 데 강의 PDF, 수업 메모, AI에게 한 질문, 실습 커밋을 다시 열어 보느라 한 편에 <b>2~3시간</b>이 걸렸습니다. AI가 써도 <b>그날 배운 내용만 담긴 제 기록</b>이어야 해서, 재료는 규칙이 정하고 공개는 제가 결정하게 나눴습니다. 아래로 읽어 내려가면 단계마다 자동화가 가져간 시간이 꺼집니다.</p>
             </header>
             <ScrollDots total={75} keep={4} start="12시간 30분" steps={tilSteps} legend="점이 꺼지는 순서는 설명을 위한 것이고, 합계(한 주 12시간 30분 → 35분 + 검토)가 실제 기준입니다." />
 
