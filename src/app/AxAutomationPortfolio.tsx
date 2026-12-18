@@ -191,7 +191,7 @@ const whScenes: Scene[] = [
 
 /* ---------- 회사별 판: 소개 문구와 "공고와 맞닿는 경험"만 바꾼다 ---------- */
 
-type Variant = {company: string; position: string; lead: string; fits: {need: string; have: string; href: string}[]; note?: string; team?: boolean};
+type Variant = {company: string; position: string; lead: string; fits: {need: string; have: string; href: string}[]; note?: string; team?: boolean; hideFit?: boolean};
 const variants: Record<string, Variant> = {
   netform: {
     company: '넷폼', position: 'AI · 업무자동화(AX) 담당자',
@@ -212,6 +212,7 @@ const variants: Record<string, Variant> = {
       {need: 'AI 웹·SaaS 서비스 구축, 외부 API 연동', have: '팀 프로젝트 WorkHelper에서 RAG·Tool로 답하는 사내 도우미의 프론트를 맡았고, n8n으로 GitHub API·RSS·Discord 웹훅을 연결합니다', href: '#workhelper'},
     ],
     team: true,
+    hideFit: true,
   },
   idot: {
     company: '아이디오티', position: 'RPA & AI 자동화 엔지니어',
@@ -270,7 +271,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <div><dt>업무 자동화</dt><dd>n8n, 브라우저 자동화, RSS·API 연동, Discord 웹훅</dd></div>
             <div><dt>AI 활용</dt><dd>Codex, Claude Code, OpenAI API, 하네스, 서브에이전트, MCP, 스킬, 훅, Orca</dd></div>
           </dl>
-          {v && <div className="axb-fit">
+          {v && !v.hideFit && <div className="axb-fit">
             <h2>{v.position} 공고와 맞닿는 경험</h2>
             <ol>{v.fits.map(fit => <li key={fit.need}><p className="need">{fit.need}</p><p className="have">{fit.have}</p><a href={fit.href}>사례 보기 →</a></li>)}</ol>
             {v.note && <p className="axb-fit-note">{v.note}</p>}
@@ -288,7 +289,12 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         {v?.team && <section className="axb-case axb-moa" id="workhelper">
           <div className="axb-wrap">
             <header className="axb-case-head">
-              <div><h2>사내 업무 도우미<br />WorkHelper</h2><p className="axb-state">LG CNS 팀 프로젝트 · 7명 · React · Spring Boot · Spring AI(RAG·Tool) · PGvector · Railway</p></div>
+              <div><h2>사내 업무 도우미<br />WorkHelper</h2><p className="axb-state">LG CNS 팀 프로젝트 · 7명 · React · Spring Boot · Spring AI(RAG·Tool) · PGvector · Railway</p>
+                <p className="axb-links">
+                  <a className="primary" href="https://frontend-production-bf3c5a27.up.railway.app/demo" target="_blank" rel="noreferrer">데모 열기 ↗</a>
+                  <a href="https://github.com/AM07Mini2-Team3/AM07_mini2_team3" target="_blank" rel="noreferrer">GitHub ↗</a>
+                </p>
+                <p className="axb-links-note">데모는 시연용 직원 계정으로 바로 로그인됩니다</p></div>
               <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>프론트 기반과 공통 컴포넌트, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
             </header>
             <div className="axb-moa-body">
