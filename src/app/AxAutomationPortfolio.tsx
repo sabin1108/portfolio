@@ -297,26 +297,26 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 <p className="axb-links-note">데모는 시연용 직원 계정으로 바로 로그인됩니다</p></div>
               <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>프론트 기반과 공통 컴포넌트, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
             </header>
+            <div className="axb-case-dots"><Dots n={41} keep={8} /><p>1인 한 주 <b>410분</b> → <b className="me">75분</b> · 보고서·회의록·공지를 직접 쓰던 시간이, 메모를 넣고 AI 초안을 검토하는 시간으로 줄어듭니다. 5시간 35분, 약 82% 단축 (발표 자료의 가정 계산)</p></div>
             <div className="axb-moa-body">
               <dl className="axb-moa-facts">
-                <div><dt>기대 효과 (가정 계산)</dt><dd>1인 문서 작성(보고서·회의록·공지) 한 주 <b>410분 → 75분</b>, <b>5시간 35분 · 약 82% 단축</b>. 메모를 AI 초안으로 바꾸고 사람은 검토만 합니다.</dd></div>
-                <div><dt>AI 설계 (팀)</dt><dd>직원 ID는 로그인 토큰에서만 꺼내 <b>Tool은 본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
-                <div><dt>품질</dt><dd>API 테스트 <b>38개 항목 통과</b> · 화면 10개 × 폭 7개 <b>70개 조합 가로 넘침 0</b></dd></div>
+                <div><dt>AI 연동 (팀)</dt><dd>규정은 조항 단위로 나눠 <b>출처와 함께</b> 답하고, 직원 ID는 로그인 토큰에서만 꺼내 <b>Tool은 본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
+                <div><dt>API 테스트 자동화</dt><dd>API 38개 항목을 스크립트로 실행하고 결과 화면을 캡처해 문서에 붙입니다. 토큰·비밀번호·인증 코드는 가린 뒤 저장하고, 실제 값이 남아 있으면 저장을 멈춥니다. <b>38개 항목 통과</b></dd></div>
               </dl>
               <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
             </div>
             <div className="axb-issues">
-              <h3 className="axb-issues-title">제가 맡은 화면에서 부딪힌 문제</h3>
-              <Pair title="휴대폰에서 화면이 옆으로 밀렸습니다"
-                intro="표와 캘린더는 좁은 화면에서 안쪽만 가로로 스크롤되게 만들었는데, 휴대폰에서는 페이지 전체가 옆으로 밀렸습니다. 눈에 보이지 않는 화면 낭독기용 문구가 스크롤 영역 밖을 기준으로 놓인 것이 원인이었습니다."
-                was={{title: '눈에 안 보이는 문구가 밀어냄', cap: '폭 360·390px에서 페이지가 옆으로 움직였습니다.', body: <pre className="axb-pre">{'휴가 신청   390px  '}<span className="bad">+252px 넘침</span>{'\n승인 관리   360px  '}<span className="bad">+351px 넘침</span>{'\n'}<span className="bad">원인  sr-only 문구 · 기준 위치가 스크롤 밖</span></pre>}}
-                now={{title: '기준 위치를 고치고 70개 조합 자동 점검', cap: '스크롤 영역에 기준 위치를 주고, 좁은 칸에서는 덜 중요한 열을 숨겼습니다. 화면 10개를 폭 7개로 열어 넘침을 재는 점검 스크립트로 확인합니다.',
-                  body: <pre className="axb-pre dark">{'화면 10개 × 폭 360 ~ 1440 (7개)\n'}<span className="ok">{'페이지 넘침 0 / 70'}</span>{'\n'}<span className="dim">표·캘린더 안쪽 스크롤만 허용</span></pre>}} />
-              <Pair title="겹친 휴가가 제출된 뒤에야 막혔습니다"
-                intro="같은 기간 휴가가 두 번 승인되는 문제를 팀원이 서버에서 막았지만, 사용자는 제출하고 나서야 실패를 알았습니다. 서버와 같은 기준을 화면에도 두어 고르는 순간 알리게 했습니다."
-                was={{title: '제출 뒤 서버 오류', cap: '폼 위에 오류 문구만 떴습니다.', body: <pre className="axb-pre">{'신청  12.21 ~ 12.22\n'}<span className="bad">{'409 LEAVE_OVERLAP'}</span>{'\n'}<span className="bad">어느 휴가와 겹치는지 알 수 없음</span></pre>}}
-                now={{title: '고르는 순간 안내', cap: '내 승인·대기 휴가를 캘린더에 함께 보여 주고, 겹치거나 병가가 5일을 넘으면 제출 전에 알립니다. 서버가 409를 주면 기간 칸에 안내하고 캘린더를 다시 불러옵니다.',
-                  body: <pre className="axb-pre dark">{'12.21 ~ 12.22  '}<span className="err">이미 신청한 휴가와 겹쳐요</span>{'\n병가 8일       '}<span className="err">한 번에 5일까지예요</span>{'\n12.29 ~ 12.30  '}<span className="ok">신청 가능</span></pre>}} />
+              <h3 className="axb-issues-title">화면을 백엔드·AI와 연결하며 부딪힌 문제</h3>
+              <Pair title="AI 도우미가 규정을 하나도 찾지 못했습니다"
+                intro="로컬에서 백엔드와 화면을 함께 띄워 연동을 확인하던 중, 규정 질문을 해 보니 모두 ‘찾을 수 없습니다’로 답했습니다. 모델이나 프롬프트 문제처럼 보였지만, 실제로는 검색할 규정 문서가 벡터 DB에 한 건도 없었습니다."
+                was={{title: '빈 벡터 DB에 질문', cap: '규정 질문 5개가 모두 같은 답이었습니다.', body: <pre className="axb-pre">{'Q 경조금은 얼마인가요?\n'}<span className="bad">{'A 규정에서 찾을 수 없습니다'}</span>{'\n\nvector_store  '}<span className="bad">0 조각</span>{'\n'}<span className="bad">→ 근거가 없으니 AI가 거절</span></pre>}}
+                now={{title: '문서 적재 후 조항 단위로 다시 적재', cap: '관리자 문서 등록 API로 규정 3개를 넣어 질문 5개가 답을 찾는 것을 확인했습니다. 팀원이 조항 단위 분할로 바꾼 뒤에는 다시 적재해 질문마다 출처를 확인했습니다.',
+                  body: <pre className="axb-pre dark">{'POST /api/admin/documents  × 3\n취업규칙 22 · 비품관리 17 · 복리후생 20 조각\n'}<span className="ok">{'규정 질문 6개  출처와 함께 답'}</span>{'\n'}<span className="ok">{'규정 밖 질문   거절'}</span></pre>}} />
+              <Pair title="정렬 값으로 비밀번호 순서까지 정렬됐습니다"
+                intro="관리자 승인 화면에 정렬을 붙이며 목록 API를 직접 두드려 봤습니다. 잘못된 정렬 값은 500 오류였고, 엔티티의 아무 필드나 정렬에 쓸 수 있어 employee.password로도 200이 돌아왔습니다."
+                was={{title: '받은 값을 그대로 정렬', cap: '화면에 없는 필드도 정렬 기준이 됐습니다.', body: <pre className="axb-pre">{'GET /admin/leaves?sort=abc\n'}<span className="bad">{'→ 500'}</span>{'\nGET /admin/leaves?sort=employee.password\n'}<span className="bad">{'→ 200  (비밀번호 해시 순서로 정렬)'}</span></pre>}}
+                now={{title: '허용 필드만, 잘못된 값은 400', cap: '재현 요청과 함께 백엔드 담당에게 전달해, 허용한 필드만 받고 나머지는 400으로 막도록 고쳤습니다. 같은 날짜끼리는 id로 한 번 더 정렬해 순서가 흔들리지 않습니다.',
+                  body: <pre className="axb-pre dark">{'sort=abc                '}<span className="ok">400</span>{'\nsort=employee.password  '}<span className="ok">400</span>{'\nsort=startDate          '}<span className="ok">200 · 같은 날은 id 순</span></pre>}} />
             </div>
           </div>
         </section>}
