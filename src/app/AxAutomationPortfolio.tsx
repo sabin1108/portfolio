@@ -184,14 +184,10 @@ const whScenes: Scene[] = [
     <p className="me">회의록 · 12/17 배포 점검. 메일 발송 막힘 → Brevo로 변경. 다음 주 시연 리허설</p>
     <pre className="axb-pre">{'# 회의록\n일시     12/17\n참석자   '}<span className="bad">확인 필요</span>{'\n안건     배포 점검\n결정     인증 메일을 Brevo로 발송\n할 일    시연 리허설 (담당 '}<span className="bad">확인 필요</span>{')'}</pre>
     <p className="axb-moa-say">메모에 없는 내용은 지어내지 않고 <b>확인 필요</b>로 남깁니다. 사람이 검토·수정한 뒤 저장합니다</p></div>},
-  {time: '관리자', label: '규정 문서', body: <ul className="axb-rows">
-    <li><b>취업규칙</b> regulation<span>22 조각</span><small>AI 도우미가 근거로 쓰는 문서 · 관리자만 보임</small></li>
-    <li><b>비품관리규정</b> regulation<span>17 조각</span></li>
-    <li><b>복리후생</b> welfare<span>20 조각</span></li>
-    <li className="out"><b>복리후생 (2025)</b> welfare<span className="tag">삭제 · 다시 올리면 새 버전으로 등록</span></li></ul>},
-  {time: '승인', label: '관리자 승인', body: <div className="axb-msg"><span className="axb-av">관</span><div>
-    <p><b>휴가 승인</b> · 이서윤 12.29 ~ 12.30 (2일)</p><p className="soft">캘린더에서 같은 날 쉬는 사람 확인 · 승인과 연차 차감은 한 번에 처리</p>
-    <p className="axb-btns"><span className="yes">승인</span><span>반려 (사유 200자)</span></p></div></div>},
+  {time: '승인', label: '관리자 승인', body: <ul className="axb-rows">
+    <li><b>이서윤</b> 연차 12.29 ~ 12.30<span className="tag good">승인 · 연차 2일 차감</span><small>캘린더에서 같은 날 쉬는 사람 확인 · 승인과 차감은 한 번에</small></li>
+    <li className="out"><b>이서윤</b> 연차 12.30 ~ 12.31<span className="tag">409 · 승인된 휴가와 겹쳐요</span><small>캘린더에서 확인한 뒤 반려해 주세요</small></li>
+    <li><b>박현우</b> 비품 모니터 1대<span>반려 · 사유 200자</span></li></ul>},
 ];
 
 /* ---------- 회사별 판: 소개 문구와 "공고와 맞닿는 경험"만 바꾼다 ---------- */
@@ -267,7 +263,9 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>
           <div className="axb-intro-copy">
             <p className="axb-lead">{v ? v.lead : '매일 반복하던 일을 찾아 AI로 다시 짜고, 사람이 확인할 곳을 남겨 매일 돌아가게 만듭니다.'}</p>
-            <p>소프트웨어융합학과를 졸업하고 LG CNS AM Inspire Camp 7기에서 공부하고 있습니다. React와 Next.js로 자료를 정리해 주는 AI 서비스 MOA를 만들며 Codex에 작업 규칙과 완료 기준을 넘기는 방법을 익혔습니다.</p>
+            <p>소프트웨어융합학과를 졸업하고 LG CNS AM Inspire Camp 7기에서 공부하고 있습니다. {v?.team
+              ? '7명이 함께 만든 사내 업무 도우미 WorkHelper에서 React 프론트를 맡아, 규정을 출처와 함께 답하는 RAG·Tool AI와 Spring Boot 백엔드를 화면에 연결했습니다.'
+              : 'React와 Next.js로 자료를 정리해 주는 AI 서비스 MOA를 만들며 Codex에 작업 규칙과 완료 기준을 넘기는 방법을 익혔습니다.'}</p>
             <p>지금은 수업 정리, 공고 확인, AI 소식 찾기를 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>
           </div>
           <dl className="axb-stack">
@@ -328,11 +326,11 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 was={{title: '빈 벡터 DB에 질문', cap: '규정 질문 5개가 모두 같은 답이었습니다.', body: <pre className="axb-pre">{'Q 경조금은 얼마인가요?\n'}<span className="bad">{'A 규정에서 찾을 수 없습니다'}</span>{'\n\nvector_store  '}<span className="bad">0 조각</span>{'\n'}<span className="bad">→ 근거가 없으니 AI가 거절</span></pre>}}
                 now={{title: '문서 적재 후 조항 단위로 다시 적재', cap: '관리자 문서 등록 API로 규정 3개를 넣어 질문 5개가 답을 찾는 것을 확인했습니다. 팀원이 조항 단위 분할로 바꾼 뒤에는 다시 적재해 질문마다 출처를 확인했습니다.',
                   body: <pre className="axb-pre dark">{'POST /api/admin/documents  × 3\n취업규칙 22 · 비품관리 17 · 복리후생 20 조각\n'}<span className="ok">{'규정 질문 6개  출처와 함께 답'}</span>{'\n'}<span className="ok">{'규정 밖 질문   거절'}</span></pre>}} />
-              <Pair title="AI가 아는 규정을 관리자가 볼 수 없었습니다"
-                intro="규정 문서 등록(RAG 적재)이 업무 초안을 만드는 문서 자동화 화면 한쪽에 카드로만 있었습니다. 올리면 AI 답변이 바뀌는데, 지금 어떤 문서가 들어가 있는지 보거나 지울 방법이 없었고 백엔드에 목록 API도 없었습니다."
-                was={{title: '문서 자동화 화면 속 등록 카드', cap: '올리기만 있고, 확인과 삭제는 없었습니다.', body: <pre className="axb-pre">{'문서 자동화\n ├ 업무 메모 → 보고서·회의록·공지 초안\n └ 규정 문서 등록  '}<span className="bad">← AI 지식이 바뀌는 기능</span>{'\n\nGET /api/admin/documents  '}<span className="bad">없음</span>{'\n'}<span className="bad">무엇이 적재됐는지 모름 · 지울 수 없음</span></pre>}}
-                now={{title: '관리자 전용 규정 문서 화면', cap: '벡터 DB의 문서를 분류·파일별로 묶는 목록·삭제 API 명세를 써서 백엔드에 요청했고, 관리자 메뉴에 규정 문서 화면을 만들었습니다. 지운 문서를 다시 올릴 때 버전 값이 달라 409가 나던 문제도 연동하며 맞췄습니다.',
-                  body: <pre className="axb-pre dark">{'/admin/documents  '}<span className="dim">관리자만</span>{'\n GET    분류 · 파일 · 조각 수 · 버전\n DELETE ?collection&source&revision\n'}<span className="ok">{'등록 → 목록 갱신 → 삭제 → 다시 등록 통과'}</span>{'\n'}<span className="dim">문서 자동화 화면은 초안 작성만</span></pre>}} />
+              <Pair title="겹친 휴가가 둘 다 승인돼 연차가 두 번 빠졌습니다"
+                intro="관리자 승인 화면을 만들고 시연 데이터로 승인해 보니, 기간이 겹친 두 신청이 모두 승인되어 겹친 이틀이 연차에서 두 번 차감됐습니다. 신청할 때도, 승인할 때도 서버에 겹침 검사가 없었습니다."
+                was={{title: '겹쳐도 그대로 승인', cap: '실제로 쉬는 날은 5일인데 7일이 차감됐습니다.', body: <pre className="axb-pre">{'12.17 ~ 12.23  승인  5일\n12.21 ~ 12.22  승인  2일  '}<span className="bad">← 앞 휴가 안에 겹침</span>{'\n'}<span className="bad">{'사용 연차 7일 (실제 5일)'}</span></pre>}}
+                now={{title: '서버가 다시 검사하고, 화면이 이유를 알림', cap: '원인 위치와 재현 순서를 백엔드 담당에게 전달해, 신청·승인 때 서버가 겹침을 다시 검사하고 승인할 때 직원 데이터를 잠그게 했습니다. 승인 화면은 409를 받으면 어떤 휴가와 겹치는지 알리고 캘린더를 다시 불러옵니다.',
+                  body: <pre className="axb-pre dark">{'승인 12.21 ~ 12.22  '}<span className="err">409 LEAVE_OVERLAP</span>{'\n“이미 승인된 휴가와 기간이 겹쳐\n  승인할 수 없어요. 캘린더에서 확인해 주세요”\n'}<span className="ok">{'동시에 눌러도 한 번만 처리 · 차감 1회'}</span></pre>}} />
             </div>
           </div>
         </section>}
