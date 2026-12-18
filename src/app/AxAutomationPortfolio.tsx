@@ -240,6 +240,7 @@ const variants: Record<string, Variant> = {
 
 export default function AxAutomationPortfolio({variant}: {variant?: string}) {
   const v = variant ? variants[variant] : undefined;
+  const showTeam = !v || !!v.team;
   useEffect(() => { document.title = v ? `민사빈 | ${v.company} ${v.position}` : '민사빈 | AX Developer'; }, [v]);
 
   return (
@@ -249,7 +250,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         <div className="axb-wrap">
           <a className="axb-brand" href="#top">민사빈 · AX</a>
           <nav aria-label="목차">
-            <a href="#week">한 주</a>{v?.team && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
+            <a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
           </nav>
           <a className="axb-cta" href={documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -264,7 +265,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>
           <div className="axb-intro-copy">
             <p className="axb-lead">{v ? v.lead : '매일 반복하던 일을 찾아 AI로 다시 짜고, 사람이 확인할 곳을 남겨 매일 돌아가게 만듭니다.'}</p>
-            <p>소프트웨어융합학과를 졸업하고 LG CNS AM Inspire Camp 7기에서 공부하고 있습니다. {v?.team
+            <p>소프트웨어융합학과를 졸업하고 LG CNS AM Inspire Camp 7기에서 공부하고 있습니다. {showTeam
               ? '7명이 함께 만든 사내 업무 도우미 WorkHelper에서 React 프론트를 맡아, 규정을 출처와 함께 답하는 RAG·Tool AI와 Spring Boot 백엔드를 화면에 연결했습니다.'
               : 'React와 Next.js로 자료를 정리해 주는 AI 서비스 MOA를 만들며 Codex에 작업 규칙과 완료 기준을 넘기는 방법을 익혔습니다.'}</p>
             <p>지금은 수업 정리, 공고 확인, AI 소식 찾기를 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>
@@ -301,7 +302,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         </section>
 
         {/* WorkHelper (팀 프로젝트) */}
-        {v?.team && <section className="axb-case axb-moa" id="workhelper">
+        {showTeam && <section className="axb-case axb-moa" id="workhelper">
           <div className="axb-wrap">
             <header className="axb-case-head">
               <div><h2>사내 업무 도우미<br />WorkHelper</h2><p className="axb-state">LG CNS 팀 프로젝트 · 7명 · React · Spring Boot · Spring AI(RAG·Tool) · PGvector · Railway</p>
