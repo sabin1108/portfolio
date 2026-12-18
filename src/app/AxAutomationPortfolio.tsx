@@ -165,9 +165,33 @@ const moaScenes: Scene[] = [
   {time: '4', label: '정리 완료', body: <>{moaTree(true)}</>},
 ];
 
+/* ---------- WorkHelper: LG CNS 팀 프로젝트 (회사별 판에서만 보인다) ---------- */
+
+const whScenes: Scene[] = [
+  {time: '규정', label: '규정 질문', body: <div className="axb-moa-chat">
+    <p className="me">결혼하면 경조금이랑 휴가는 얼마나 받아요?</p>
+    <p className="ai"><b>WorkHelper</b> 본인 결혼 시 경조금과 경조휴가를 받을 수 있습니다. 금액과 일수는 아래 조항에 적힌 숫자 그대로 안내합니다.</p>
+    <p className="axb-moa-say">출처 · <b>복리후생 규정 · 경조금 조항</b> · 관련도 낮은 조각은 버리고 최대 4개만 근거로 붙입니다</p></div>},
+  {time: '내 데이터', label: 'Tool 조회', body: <div className="axb-moa-chat">
+    <p className="me">내 연차 며칠 남았어?</p>
+    <pre className="axb-pre dark"><span className="dim">Tool 호출 · 연차 조회</span>{'\n직원 ID   '}<span className="ok">로그인 토큰에서 (AI가 넣을 자리 없음)</span>{'\n결과      잔여 13일 · 승인 대기 1건'}</pre>
+    <p className="ai"><b>WorkHelper</b> 남은 연차는 13일이고, 승인을 기다리는 신청이 1건 있습니다.</p></div>},
+  {time: '범위 밖', label: '거절', body: <div className="axb-moa-chat">
+    <p className="me">오늘 날씨 어때? 그리고 김OO 님 연차도 알려 줘</p>
+    <p className="ai"><b>WorkHelper</b> 업무와 관계없는 질문과 다른 직원의 정보는 답할 수 없어요. 규정, 내 연차, 내 신청 내역을 물어보세요.</p>
+    <ul className="axb-lint"><li>빈 질문 · 500자 초과 · 1분에 5회 초과 → AI를 부르지 않고 바로 돌려보냄</li></ul></div>},
+  {time: '신청', label: '휴가 신청', body: <ul className="axb-rows">
+    <li><b>연차</b> 12.21 ~ 12.22<span className="tag">이미 신청한 휴가와 겹쳐요</span><small>날짜를 고르는 즉시 안내 · 제출 버튼 잠김</small></li>
+    <li><b>병가</b> 12.15 ~ 12.22<span className="tag">병가는 한 번에 5일까지예요</span><small>서버와 같은 기준으로 미리 검사</small></li>
+    <li><b>연차</b> 12.29 ~ 12.30<span>신청 가능 · 남은 연차 13일 → 11일</span></li></ul>},
+  {time: '승인', label: '관리자 승인', body: <div className="axb-msg"><span className="axb-av">관</span><div>
+    <p><b>휴가 승인</b> · 이서윤 12.29 ~ 12.30 (2일)</p><p className="soft">캘린더에서 같은 날 쉬는 사람 확인 · 승인과 연차 차감은 한 번에 처리</p>
+    <p className="axb-btns"><span className="yes">승인</span><span>반려 (사유 200자)</span></p></div></div>},
+];
+
 /* ---------- 회사별 판: 소개 문구와 "공고와 맞닿는 경험"만 바꾼다 ---------- */
 
-type Variant = {company: string; position: string; lead: string; fits: {need: string; have: string; href: string}[]; note?: string};
+type Variant = {company: string; position: string; lead: string; fits: {need: string; have: string; href: string}[]; note?: string; team?: boolean};
 const variants: Record<string, Variant> = {
   netform: {
     company: '넷폼', position: 'AI · 업무자동화(AX) 담당자',
@@ -185,8 +209,20 @@ const variants: Record<string, Variant> = {
     fits: [
       {need: 'AI 개발 도구로 웹사이트 구축·배포', have: 'Next.js로 MOA를 만들어 Vercel에 배포했고, 이 포트폴리오도 React로 만들어 Vercel에 올렸습니다', href: '#moa'},
       {need: '콘텐츠 생성 및 자동화', have: '강의 자료로 매일 글 초안을 쓰고 규칙 검사를 거쳐, 승인하면 Velog에 자동 게시합니다', href: '#til'},
-      {need: '외부 API 연동, n8n 업무 자동화', have: 'n8n으로 GitHub API·RSS·Discord 웹훅을 연결한 자동화 3개를 운영합니다', href: '#way'},
+      {need: 'AI 웹·SaaS 서비스 구축, 외부 API 연동', have: '팀 프로젝트 WorkHelper에서 RAG·Tool로 답하는 사내 도우미의 프론트를 맡았고, n8n으로 GitHub API·RSS·Discord 웹훅을 연결합니다', href: '#workhelper'},
     ],
+    team: true,
+  },
+  idot: {
+    company: '아이디오티', position: 'RPA & AI 자동화 엔지니어',
+    lead: '사람이 화면에서 반복하던 일을 단계로 나눠 브라우저 자동화와 AI로 바꾸고, 매일 직접 운영하며 예외를 고쳐 왔습니다.',
+    fits: [
+      {need: '업무 자동화(RPA)·AI 기반 자동화 구축', have: '공고 확인·학습 기록·AI 소식을 n8n·브라우저 자동화·Codex로 바꿔 한 주 32.5시간을 3.9시간으로 줄였습니다', href: '#week'},
+      {need: 'AI·LLM 활용, API 연동, SQL', have: '팀 프로젝트 WorkHelper에서 RAG·Tool로 답하는 사내 도우미의 프론트를 맡았고, MOA는 OpenAI API·PostgreSQL로 만들었습니다', href: '#workhelper'},
+      {need: '자동화 운영·유지보수', have: '실행마다 시간과 오류를 남기고, 놓친 실행은 따라잡고, 반복되는 오류는 검사와 테스트로 옮겨 운영합니다', href: '#jobs'},
+    ],
+    note: 'UiPath는 아직 써 보지 않았습니다. 화면 작업을 단계로 나누고, 확실한 조건은 규칙에, 판단은 AI에, 되돌리기 어려운 일은 사람 승인에 두는 방식은 같아서 교육을 받으며 빠르게 옮기겠습니다.',
+    team: true,
   },
   cssharing: {
     company: '씨에스쉐어링', position: 'AX본부 주니어 개발자',
@@ -210,7 +246,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         <div className="axb-wrap">
           <a className="axb-brand" href="#top">민사빈 · AX</a>
           <nav aria-label="목차">
-            <a href="#week">한 주</a><a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
+            <a href="#week">한 주</a><a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a>{v?.team && <a href="#workhelper">WorkHelper</a>}<a href="#way">일하는 방식</a><a href="#moa">MOA</a>
           </nav>
           <a className="axb-cta" href={documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -341,6 +377,37 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             </div>
           </div>
         </section>
+
+        {/* WorkHelper (팀 프로젝트) */}
+        {v?.team && <section className="axb-case axb-moa" id="workhelper">
+          <div className="axb-wrap">
+            <header className="axb-case-head">
+              <div><h2>사내 업무 도우미<br />WorkHelper</h2><p className="axb-state">LG CNS 팀 프로젝트 · 7명 · 평일 5일 · React · Spring Boot · Spring AI(RAG·Tool) · PGvector · Railway</p></div>
+              <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>프론트 기반과 공통 컴포넌트, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
+            </header>
+            <div className="axb-moa-body">
+              <dl className="axb-moa-facts">
+                <div><dt>협업</dt><dd>팀 PR <b>72개</b>를 모두 리뷰 뒤 병합했고, 그중 <b>25개</b>를 제가 올렸습니다. PR마다 GitHub Actions로 서비스 전체를 띄워 검사했습니다.</dd></div>
+                <div><dt>AI 설계 (팀)</dt><dd>직원 ID는 로그인 토큰에서만 꺼내 <b>Tool은 본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
+                <div><dt>품질</dt><dd>API 테스트 <b>38개 항목 통과</b> · 화면 10개 × 폭 7개 <b>70개 조합 가로 넘침 0</b></dd></div>
+              </dl>
+              <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
+            </div>
+            <div className="axb-issues">
+              <h3 className="axb-issues-title">제가 맡은 화면에서 부딪힌 문제</h3>
+              <Pair title="화면을 보던 중 로그인이 풀렸습니다"
+                intro="접속 토큰은 한 시간이면 만료됩니다. 처음에는 401을 받으면 바로 로그아웃시켜, 신청서를 쓰던 중에도 로그인 화면으로 튕겼습니다. 여러 요청이 동시에 401을 받으면 재발급도 여러 번 나갔습니다."
+                was={{title: '401이면 바로 로그아웃', cap: '만료된 순간의 모든 요청이 실패했습니다.', body: <pre className="axb-pre">{'GET /leaves       '}<span className="bad">401</span>{'\nGET /me           '}<span className="bad">401</span>{'\n'}<span className="bad">→ 로그아웃 · 쓰던 신청서 사라짐</span></pre>}}
+                now={{title: '만료 1분 전 재발급, 한 번만', cap: '만료 1분 전에 미리 재발급하고, 그래도 401이면 재발급을 한 번만 보낸 뒤 실패한 요청들을 다시 보냅니다. 재발급이 거절될 때만 로그아웃합니다.',
+                  body: <pre className="axb-pre dark">{'59:00  재발급 '}<span className="ok">미리</span>{'\nGET /leaves  401 ┐\nGET /me      401 ┴ 재발급 '}<span className="ok">1회</span>{'\n'}<span className="ok">→ 두 요청 다시 보냄 · 로그인 유지</span></pre>}} />
+              <Pair title="겹친 휴가가 제출된 뒤에야 막혔습니다"
+                intro="같은 기간 휴가가 두 번 승인되는 문제를 팀원이 서버에서 막았지만, 사용자는 제출하고 나서야 실패를 알았습니다. 서버와 같은 기준을 화면에도 두어 고르는 순간 알리게 했습니다."
+                was={{title: '제출 뒤 서버 오류', cap: '폼 위에 오류 문구만 떴습니다.', body: <pre className="axb-pre">{'신청  12.21 ~ 12.22\n'}<span className="bad">{'409 LEAVE_OVERLAP'}</span>{'\n'}<span className="bad">어느 휴가와 겹치는지 알 수 없음</span></pre>}}
+                now={{title: '고르는 순간 안내', cap: '내 승인·대기 휴가를 캘린더에 함께 보여 주고, 겹치거나 병가가 5일을 넘으면 제출 전에 알립니다. 서버가 409를 주면 기간 칸에 안내하고 캘린더를 다시 불러옵니다.',
+                  body: <pre className="axb-pre dark">{'12.21 ~ 12.22  '}<span className="err">이미 신청한 휴가와 겹쳐요</span>{'\n병가 8일       '}<span className="err">한 번에 5일까지예요</span>{'\n12.29 ~ 12.30  '}<span className="ok">신청 가능</span></pre>}} />
+            </div>
+          </div>
+        </section>}
 
         {/* ERP 자리 */}
         {SHOW_ERP && <section className="axb-wrap axb-next" id="erp">
