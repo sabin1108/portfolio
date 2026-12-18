@@ -180,10 +180,15 @@ const whScenes: Scene[] = [
     <p className="me">오늘 날씨 어때? 그리고 김OO 님 연차도 알려 줘</p>
     <p className="ai"><b>WorkHelper</b> 업무와 관계없는 질문과 다른 직원의 정보는 답할 수 없어요. 규정, 내 연차, 내 신청 내역을 물어보세요.</p>
     <ul className="axb-lint"><li>빈 질문 · 500자 초과 · 1분에 5회 초과 → AI를 부르지 않고 바로 돌려보냄</li></ul></div>},
-  {time: '신청', label: '휴가 신청', body: <ul className="axb-rows">
-    <li><b>연차</b> 12.21 ~ 12.22<span className="tag">이미 신청한 휴가와 겹쳐요</span><small>날짜를 고르는 즉시 안내 · 제출 버튼 잠김</small></li>
-    <li><b>병가</b> 12.15 ~ 12.22<span className="tag">병가는 한 번에 5일까지예요</span><small>서버와 같은 기준으로 미리 검사</small></li>
-    <li><b>연차</b> 12.29 ~ 12.30<span>신청 가능 · 남은 연차 13일 → 11일</span></li></ul>},
+  {time: '문서 초안', label: '문서 자동화', body: <div className="axb-moa-chat">
+    <p className="me">회의록 · 12/17 배포 점검. 메일 발송 막힘 → Brevo로 변경. 다음 주 시연 리허설</p>
+    <pre className="axb-pre">{'# 회의록\n일시     12/17\n참석자   '}<span className="bad">확인 필요</span>{'\n안건     배포 점검\n결정     인증 메일을 Brevo로 발송\n할 일    시연 리허설 (담당 '}<span className="bad">확인 필요</span>{')'}</pre>
+    <p className="axb-moa-say">메모에 없는 내용은 지어내지 않고 <b>확인 필요</b>로 남깁니다. 사람이 검토·수정한 뒤 저장합니다</p></div>},
+  {time: '관리자', label: '규정 문서', body: <ul className="axb-rows">
+    <li><b>취업규칙</b> regulation<span>22 조각</span><small>AI 도우미가 근거로 쓰는 문서 · 관리자만 보임</small></li>
+    <li><b>비품관리규정</b> regulation<span>17 조각</span></li>
+    <li><b>복리후생</b> welfare<span>20 조각</span></li>
+    <li className="out"><b>복리후생 (2025)</b> welfare<span className="tag">삭제 · 다시 올리면 새 버전으로 등록</span></li></ul>},
   {time: '승인', label: '관리자 승인', body: <div className="axb-msg"><span className="axb-av">관</span><div>
     <p><b>휴가 승인</b> · 이서윤 12.29 ~ 12.30 (2일)</p><p className="soft">캘린더에서 같은 날 쉬는 사람 확인 · 승인과 연차 차감은 한 번에 처리</p>
     <p className="axb-btns"><span className="yes">승인</span><span>반려 (사유 200자)</span></p></div></div>},
@@ -285,6 +290,17 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           <WeekBoard />
         </section>
 
+        {/* 일하는 순서 */}
+        <section className="axb-wrap axb-order">
+          <h2>불편에서 운영까지</h2>
+          <ol>
+            <li><h3>불편 찾기</h3><p>매일 손으로 반복하던 일과 걸리는 시간을 적습니다. 건당 시간 × 횟수가 큰 일부터 바꿉니다.</p><a href="#til">학습 기록 주 12시간 30분 →</a></li>
+            <li><h3>역할 나누기</h3><p>확실한 조건은 규칙, 판단은 AI, 되돌리기 어려운 결정은 사람에게 둡니다.</p><a href="#jobs">공고 브리핑 →</a></li>
+            <li><h3>매일 돌리기</h3><p>작게 완성해 실제 일정에 올리고, PC가 꺼져 놓친 실행도 따라잡게 합니다.</p><a href="#way">운영 구조 →</a></li>
+            <li><h3>기록으로 고치기</h3><p>실행마다 시간과 오류를 남기고, 반복되는 문제는 검사와 테스트로 옮깁니다.</p><a href="#til-issues">규칙 검사기 →</a></li>
+          </ol>
+        </section>
+
         {/* WorkHelper (팀 프로젝트) */}
         {v?.team && <section className="axb-case axb-moa" id="workhelper">
           <div className="axb-wrap">
@@ -312,25 +328,14 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 was={{title: '빈 벡터 DB에 질문', cap: '규정 질문 5개가 모두 같은 답이었습니다.', body: <pre className="axb-pre">{'Q 경조금은 얼마인가요?\n'}<span className="bad">{'A 규정에서 찾을 수 없습니다'}</span>{'\n\nvector_store  '}<span className="bad">0 조각</span>{'\n'}<span className="bad">→ 근거가 없으니 AI가 거절</span></pre>}}
                 now={{title: '문서 적재 후 조항 단위로 다시 적재', cap: '관리자 문서 등록 API로 규정 3개를 넣어 질문 5개가 답을 찾는 것을 확인했습니다. 팀원이 조항 단위 분할로 바꾼 뒤에는 다시 적재해 질문마다 출처를 확인했습니다.',
                   body: <pre className="axb-pre dark">{'POST /api/admin/documents  × 3\n취업규칙 22 · 비품관리 17 · 복리후생 20 조각\n'}<span className="ok">{'규정 질문 6개  출처와 함께 답'}</span>{'\n'}<span className="ok">{'규정 밖 질문   거절'}</span></pre>}} />
-              <Pair title="정렬 값으로 비밀번호 순서까지 정렬됐습니다"
-                intro="관리자 승인 화면에 정렬을 붙이며 목록 API를 직접 두드려 봤습니다. 잘못된 정렬 값은 500 오류였고, 엔티티의 아무 필드나 정렬에 쓸 수 있어 employee.password로도 200이 돌아왔습니다."
-                was={{title: '받은 값을 그대로 정렬', cap: '화면에 없는 필드도 정렬 기준이 됐습니다.', body: <pre className="axb-pre">{'GET /admin/leaves?sort=abc\n'}<span className="bad">{'→ 500'}</span>{'\nGET /admin/leaves?sort=employee.password\n'}<span className="bad">{'→ 200  (비밀번호 해시 순서로 정렬)'}</span></pre>}}
-                now={{title: '허용 필드만, 잘못된 값은 400', cap: '재현 요청과 함께 백엔드 담당에게 전달해, 허용한 필드만 받고 나머지는 400으로 막도록 고쳤습니다. 같은 날짜끼리는 id로 한 번 더 정렬해 순서가 흔들리지 않습니다.',
-                  body: <pre className="axb-pre dark">{'sort=abc                '}<span className="ok">400</span>{'\nsort=employee.password  '}<span className="ok">400</span>{'\nsort=startDate          '}<span className="ok">200 · 같은 날은 id 순</span></pre>}} />
+              <Pair title="AI가 아는 규정을 관리자가 볼 수 없었습니다"
+                intro="규정 문서 등록(RAG 적재)이 업무 초안을 만드는 문서 자동화 화면 한쪽에 카드로만 있었습니다. 올리면 AI 답변이 바뀌는데, 지금 어떤 문서가 들어가 있는지 보거나 지울 방법이 없었고 백엔드에 목록 API도 없었습니다."
+                was={{title: '문서 자동화 화면 속 등록 카드', cap: '올리기만 있고, 확인과 삭제는 없었습니다.', body: <pre className="axb-pre">{'문서 자동화\n ├ 업무 메모 → 보고서·회의록·공지 초안\n └ 규정 문서 등록  '}<span className="bad">← AI 지식이 바뀌는 기능</span>{'\n\nGET /api/admin/documents  '}<span className="bad">없음</span>{'\n'}<span className="bad">무엇이 적재됐는지 모름 · 지울 수 없음</span></pre>}}
+                now={{title: '관리자 전용 규정 문서 화면', cap: '벡터 DB의 문서를 분류·파일별로 묶는 목록·삭제 API 명세를 써서 백엔드에 요청했고, 관리자 메뉴에 규정 문서 화면을 만들었습니다. 지운 문서를 다시 올릴 때 버전 값이 달라 409가 나던 문제도 연동하며 맞췄습니다.',
+                  body: <pre className="axb-pre dark">{'/admin/documents  '}<span className="dim">관리자만</span>{'\n GET    분류 · 파일 · 조각 수 · 버전\n DELETE ?collection&source&revision\n'}<span className="ok">{'등록 → 목록 갱신 → 삭제 → 다시 등록 통과'}</span>{'\n'}<span className="dim">문서 자동화 화면은 초안 작성만</span></pre>}} />
             </div>
           </div>
         </section>}
-
-        {/* 일하는 순서 */}
-        <section className="axb-wrap axb-order">
-          <h2>불편에서 운영까지</h2>
-          <ol>
-            <li><h3>불편 찾기</h3><p>매일 손으로 반복하던 일과 걸리는 시간을 적습니다. 건당 시간 × 횟수가 큰 일부터 바꿉니다.</p><a href="#til">학습 기록 주 12시간 30분 →</a></li>
-            <li><h3>역할 나누기</h3><p>확실한 조건은 규칙, 판단은 AI, 되돌리기 어려운 결정은 사람에게 둡니다.</p><a href="#jobs">공고 브리핑 →</a></li>
-            <li><h3>매일 돌리기</h3><p>작게 완성해 실제 일정에 올리고, PC가 꺼져 놓친 실행도 따라잡게 합니다.</p><a href="#way">운영 구조 →</a></li>
-            <li><h3>기록으로 고치기</h3><p>실행마다 시간과 오류를 남기고, 반복되는 문제는 검사와 테스트로 옮깁니다.</p><a href="#til-issues">규칙 검사기 →</a></li>
-          </ol>
-        </section>
 
         {/* 학습 기록 */}
         <section className="axb-case" id="til">
