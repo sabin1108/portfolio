@@ -246,7 +246,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         <div className="axb-wrap">
           <a className="axb-brand" href="#top">민사빈 · AX</a>
           <nav aria-label="목차">
-            <a href="#week">한 주</a><a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a>{v?.team && <a href="#workhelper">WorkHelper</a>}<a href="#way">일하는 방식</a><a href="#moa">MOA</a>
+            {v?.team && <a href="#workhelper">WorkHelper</a>}<a href="#week">한 주</a><a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
           </nav>
           <a className="axb-cta" href={documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -276,6 +276,37 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             {v.note && <p className="axb-fit-note">{v.note}</p>}
           </div>}
         </section>
+
+        {/* WorkHelper (팀 프로젝트) */}
+        {v?.team && <section className="axb-case axb-moa" id="workhelper">
+          <div className="axb-wrap">
+            <header className="axb-case-head">
+              <div><h2>사내 업무 도우미<br />WorkHelper</h2><p className="axb-state">LG CNS 팀 프로젝트 · 7명 · React · Spring Boot · Spring AI(RAG·Tool) · PGvector · Railway</p></div>
+              <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>프론트 기반과 공통 컴포넌트, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
+            </header>
+            <div className="axb-moa-body">
+              <dl className="axb-moa-facts">
+                <div><dt>기대 효과 (가정 계산)</dt><dd>1인 문서 작성(보고서·회의록·공지) 한 주 <b>410분 → 75분</b>, <b>5시간 35분 · 약 82% 단축</b>. 메모를 AI 초안으로 바꾸고 사람은 검토만 합니다.</dd></div>
+                <div><dt>AI 설계 (팀)</dt><dd>직원 ID는 로그인 토큰에서만 꺼내 <b>Tool은 본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
+                <div><dt>품질</dt><dd>API 테스트 <b>38개 항목 통과</b> · 화면 10개 × 폭 7개 <b>70개 조합 가로 넘침 0</b></dd></div>
+              </dl>
+              <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
+            </div>
+            <div className="axb-issues">
+              <h3 className="axb-issues-title">제가 맡은 화면에서 부딪힌 문제</h3>
+              <Pair title="화면을 보던 중 로그인이 풀렸습니다"
+                intro="접속 토큰은 한 시간이면 만료됩니다. 처음에는 401을 받으면 바로 로그아웃시켜, 신청서를 쓰던 중에도 로그인 화면으로 튕겼습니다. 여러 요청이 동시에 401을 받으면 재발급도 여러 번 나갔습니다."
+                was={{title: '401이면 바로 로그아웃', cap: '만료된 순간의 모든 요청이 실패했습니다.', body: <pre className="axb-pre">{'GET /leaves       '}<span className="bad">401</span>{'\nGET /me           '}<span className="bad">401</span>{'\n'}<span className="bad">→ 로그아웃 · 쓰던 신청서 사라짐</span></pre>}}
+                now={{title: '만료 1분 전 재발급, 한 번만', cap: '만료 1분 전에 미리 재발급하고, 그래도 401이면 재발급을 한 번만 보낸 뒤 실패한 요청들을 다시 보냅니다. 재발급이 거절될 때만 로그아웃합니다.',
+                  body: <pre className="axb-pre dark">{'59:00  재발급 '}<span className="ok">미리</span>{'\nGET /leaves  401 ┐\nGET /me      401 ┴ 재발급 '}<span className="ok">1회</span>{'\n'}<span className="ok">→ 두 요청 다시 보냄 · 로그인 유지</span></pre>}} />
+              <Pair title="겹친 휴가가 제출된 뒤에야 막혔습니다"
+                intro="같은 기간 휴가가 두 번 승인되는 문제를 팀원이 서버에서 막았지만, 사용자는 제출하고 나서야 실패를 알았습니다. 서버와 같은 기준을 화면에도 두어 고르는 순간 알리게 했습니다."
+                was={{title: '제출 뒤 서버 오류', cap: '폼 위에 오류 문구만 떴습니다.', body: <pre className="axb-pre">{'신청  12.21 ~ 12.22\n'}<span className="bad">{'409 LEAVE_OVERLAP'}</span>{'\n'}<span className="bad">어느 휴가와 겹치는지 알 수 없음</span></pre>}}
+                now={{title: '고르는 순간 안내', cap: '내 승인·대기 휴가를 캘린더에 함께 보여 주고, 겹치거나 병가가 5일을 넘으면 제출 전에 알립니다. 서버가 409를 주면 기간 칸에 안내하고 캘린더를 다시 불러옵니다.',
+                  body: <pre className="axb-pre dark">{'12.21 ~ 12.22  '}<span className="err">이미 신청한 휴가와 겹쳐요</span>{'\n병가 8일       '}<span className="err">한 번에 5일까지예요</span>{'\n12.29 ~ 12.30  '}<span className="ok">신청 가능</span></pre>}} />
+            </div>
+          </div>
+        </section>}
 
         {/* 한 주 */}
         <section className="axb-wrap axb-week" id="week">
@@ -377,37 +408,6 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             </div>
           </div>
         </section>
-
-        {/* WorkHelper (팀 프로젝트) */}
-        {v?.team && <section className="axb-case axb-moa" id="workhelper">
-          <div className="axb-wrap">
-            <header className="axb-case-head">
-              <div><h2>사내 업무 도우미<br />WorkHelper</h2><p className="axb-state">LG CNS 팀 프로젝트 · 7명 · 평일 5일 · React · Spring Boot · Spring AI(RAG·Tool) · PGvector · Railway</p></div>
-              <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>프론트 기반과 공통 컴포넌트, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
-            </header>
-            <div className="axb-moa-body">
-              <dl className="axb-moa-facts">
-                <div><dt>협업</dt><dd>팀 PR <b>72개</b>를 모두 리뷰 뒤 병합했고, 그중 <b>25개</b>를 제가 올렸습니다. PR마다 GitHub Actions로 서비스 전체를 띄워 검사했습니다.</dd></div>
-                <div><dt>AI 설계 (팀)</dt><dd>직원 ID는 로그인 토큰에서만 꺼내 <b>Tool은 본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
-                <div><dt>품질</dt><dd>API 테스트 <b>38개 항목 통과</b> · 화면 10개 × 폭 7개 <b>70개 조합 가로 넘침 0</b></dd></div>
-              </dl>
-              <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
-            </div>
-            <div className="axb-issues">
-              <h3 className="axb-issues-title">제가 맡은 화면에서 부딪힌 문제</h3>
-              <Pair title="화면을 보던 중 로그인이 풀렸습니다"
-                intro="접속 토큰은 한 시간이면 만료됩니다. 처음에는 401을 받으면 바로 로그아웃시켜, 신청서를 쓰던 중에도 로그인 화면으로 튕겼습니다. 여러 요청이 동시에 401을 받으면 재발급도 여러 번 나갔습니다."
-                was={{title: '401이면 바로 로그아웃', cap: '만료된 순간의 모든 요청이 실패했습니다.', body: <pre className="axb-pre">{'GET /leaves       '}<span className="bad">401</span>{'\nGET /me           '}<span className="bad">401</span>{'\n'}<span className="bad">→ 로그아웃 · 쓰던 신청서 사라짐</span></pre>}}
-                now={{title: '만료 1분 전 재발급, 한 번만', cap: '만료 1분 전에 미리 재발급하고, 그래도 401이면 재발급을 한 번만 보낸 뒤 실패한 요청들을 다시 보냅니다. 재발급이 거절될 때만 로그아웃합니다.',
-                  body: <pre className="axb-pre dark">{'59:00  재발급 '}<span className="ok">미리</span>{'\nGET /leaves  401 ┐\nGET /me      401 ┴ 재발급 '}<span className="ok">1회</span>{'\n'}<span className="ok">→ 두 요청 다시 보냄 · 로그인 유지</span></pre>}} />
-              <Pair title="겹친 휴가가 제출된 뒤에야 막혔습니다"
-                intro="같은 기간 휴가가 두 번 승인되는 문제를 팀원이 서버에서 막았지만, 사용자는 제출하고 나서야 실패를 알았습니다. 서버와 같은 기준을 화면에도 두어 고르는 순간 알리게 했습니다."
-                was={{title: '제출 뒤 서버 오류', cap: '폼 위에 오류 문구만 떴습니다.', body: <pre className="axb-pre">{'신청  12.21 ~ 12.22\n'}<span className="bad">{'409 LEAVE_OVERLAP'}</span>{'\n'}<span className="bad">어느 휴가와 겹치는지 알 수 없음</span></pre>}}
-                now={{title: '고르는 순간 안내', cap: '내 승인·대기 휴가를 캘린더에 함께 보여 주고, 겹치거나 병가가 5일을 넘으면 제출 전에 알립니다. 서버가 409를 주면 기간 칸에 안내하고 캘린더를 다시 불러옵니다.',
-                  body: <pre className="axb-pre dark">{'12.21 ~ 12.22  '}<span className="err">이미 신청한 휴가와 겹쳐요</span>{'\n병가 8일       '}<span className="err">한 번에 5일까지예요</span>{'\n12.29 ~ 12.30  '}<span className="ok">신청 가능</span></pre>}} />
-            </div>
-          </div>
-        </section>}
 
         {/* ERP 자리 */}
         {SHOW_ERP && <section className="axb-wrap axb-next" id="erp">
