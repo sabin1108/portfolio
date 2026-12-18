@@ -315,7 +315,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <div className="axb-case-dots"><Dots n={41} keep={8} /><p>1인 한 주 <b>410분</b> → <b className="me">75분</b> · 보고서·회의록·공지를 직접 쓰던 시간이, 메모를 넣고 AI 초안을 검토하는 시간으로 줄어듭니다. 5시간 35분, 약 82% 단축 (발표 자료의 가정 계산)</p></div>
             <div className="axb-moa-body">
               <dl className="axb-moa-facts">
-                <div><dt>AI 연동 (팀)</dt><dd>규정은 조항 단위로 나눠 <b>출처와 함께</b> 답하고, 직원 ID는 로그인 토큰에서만 꺼내 <b>Tool은 본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
+                <div><dt>AI 연동 (팀)</dt><dd>규정은 RAG로 답합니다. 기본 분할기 대신 <b>조항·FAQ 질문 단위로 나누는 분할기</b>를 만들어 조각마다 '장 › 조' 제목을 붙였고, 규정·복리후생 문서만 검색(상위 4개·유사도 0.3 이상)해 <b>출처와 함께</b> 답합니다. 같은 문서를 다시 올리면 이전 조각을 지우고 바꿔 넣습니다. 내 연차·휴가·비품 현황은 Tool 3개가 답하고, 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
                 <div><dt>API 테스트 자동화</dt><dd>API 38개 항목을 스크립트로 실행하고 결과 화면을 캡처해 문서에 붙입니다. 토큰·비밀번호·인증 코드는 가린 뒤 저장하고, 실제 값이 남아 있으면 저장을 멈춥니다. <b>38개 항목 통과</b></dd></div>
               </dl>
               <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
