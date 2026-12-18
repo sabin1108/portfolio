@@ -246,7 +246,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         <div className="axb-wrap">
           <a className="axb-brand" href="#top">민사빈 · AX</a>
           <nav aria-label="목차">
-            {v?.team && <a href="#workhelper">WorkHelper</a>}<a href="#week">한 주</a><a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
+            <a href="#week">한 주</a>{v?.team && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
           </nav>
           <a className="axb-cta" href={documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -277,6 +277,13 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>}
         </section>
 
+        {/* 한 주 */}
+        <section className="axb-wrap axb-week" id="week">
+          <h2>점 하나가 10분입니다.<br />제 한 주는 이만큼이었습니다.</h2>
+          <p className="axb-sub">검은 점이 손으로 하던 한 주입니다. 잠시 뒤 자동화가 가져간 점이 꺼지고 제가 지금도 쓰는 시간만 남으며, 이 모습이 반복됩니다.</p>
+          <WeekBoard />
+        </section>
+
         {/* WorkHelper (팀 프로젝트) */}
         {v?.team && <section className="axb-case axb-moa" id="workhelper">
           <div className="axb-wrap">
@@ -294,11 +301,11 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             </div>
             <div className="axb-issues">
               <h3 className="axb-issues-title">제가 맡은 화면에서 부딪힌 문제</h3>
-              <Pair title="화면을 보던 중 로그인이 풀렸습니다"
-                intro="접속 토큰은 한 시간이면 만료됩니다. 처음에는 401을 받으면 바로 로그아웃시켜, 신청서를 쓰던 중에도 로그인 화면으로 튕겼습니다. 여러 요청이 동시에 401을 받으면 재발급도 여러 번 나갔습니다."
-                was={{title: '401이면 바로 로그아웃', cap: '만료된 순간의 모든 요청이 실패했습니다.', body: <pre className="axb-pre">{'GET /leaves       '}<span className="bad">401</span>{'\nGET /me           '}<span className="bad">401</span>{'\n'}<span className="bad">→ 로그아웃 · 쓰던 신청서 사라짐</span></pre>}}
-                now={{title: '만료 1분 전 재발급, 한 번만', cap: '만료 1분 전에 미리 재발급하고, 그래도 401이면 재발급을 한 번만 보낸 뒤 실패한 요청들을 다시 보냅니다. 재발급이 거절될 때만 로그아웃합니다.',
-                  body: <pre className="axb-pre dark">{'59:00  재발급 '}<span className="ok">미리</span>{'\nGET /leaves  401 ┐\nGET /me      401 ┴ 재발급 '}<span className="ok">1회</span>{'\n'}<span className="ok">→ 두 요청 다시 보냄 · 로그인 유지</span></pre>}} />
+              <Pair title="휴대폰에서 화면이 옆으로 밀렸습니다"
+                intro="표와 캘린더는 좁은 화면에서 안쪽만 가로로 스크롤되게 만들었는데, 휴대폰에서는 페이지 전체가 옆으로 밀렸습니다. 눈에 보이지 않는 화면 낭독기용 문구가 스크롤 영역 밖을 기준으로 놓인 것이 원인이었습니다."
+                was={{title: '눈에 안 보이는 문구가 밀어냄', cap: '폭 360·390px에서 페이지가 옆으로 움직였습니다.', body: <pre className="axb-pre">{'휴가 신청   390px  '}<span className="bad">+252px 넘침</span>{'\n승인 관리   360px  '}<span className="bad">+351px 넘침</span>{'\n'}<span className="bad">원인  sr-only 문구 · 기준 위치가 스크롤 밖</span></pre>}}
+                now={{title: '기준 위치를 고치고 70개 조합 자동 점검', cap: '스크롤 영역에 기준 위치를 주고, 좁은 칸에서는 덜 중요한 열을 숨겼습니다. 화면 10개를 폭 7개로 열어 넘침을 재는 점검 스크립트로 확인합니다.',
+                  body: <pre className="axb-pre dark">{'화면 10개 × 폭 360 ~ 1440 (7개)\n'}<span className="ok">{'페이지 넘침 0 / 70'}</span>{'\n'}<span className="dim">표·캘린더 안쪽 스크롤만 허용</span></pre>}} />
               <Pair title="겹친 휴가가 제출된 뒤에야 막혔습니다"
                 intro="같은 기간 휴가가 두 번 승인되는 문제를 팀원이 서버에서 막았지만, 사용자는 제출하고 나서야 실패를 알았습니다. 서버와 같은 기준을 화면에도 두어 고르는 순간 알리게 했습니다."
                 was={{title: '제출 뒤 서버 오류', cap: '폼 위에 오류 문구만 떴습니다.', body: <pre className="axb-pre">{'신청  12.21 ~ 12.22\n'}<span className="bad">{'409 LEAVE_OVERLAP'}</span>{'\n'}<span className="bad">어느 휴가와 겹치는지 알 수 없음</span></pre>}}
@@ -307,13 +314,6 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             </div>
           </div>
         </section>}
-
-        {/* 한 주 */}
-        <section className="axb-wrap axb-week" id="week">
-          <h2>점 하나가 10분입니다.<br />제 한 주는 이만큼이었습니다.</h2>
-          <p className="axb-sub">검은 점이 손으로 하던 한 주입니다. 잠시 뒤 자동화가 가져간 점이 꺼지고 제가 지금도 쓰는 시간만 남으며, 이 모습이 반복됩니다.</p>
-          <WeekBoard />
-        </section>
 
         {/* 일하는 순서 */}
         <section className="axb-wrap axb-order">
