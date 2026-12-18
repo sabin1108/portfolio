@@ -225,6 +225,7 @@ const variants: Record<string, Variant> = {
     ],
     note: 'UiPath는 아직 써 보지 않았습니다. 화면 작업을 단계로 나누고, 확실한 조건은 규칙에, 판단은 AI에, 되돌리기 어려운 일은 사람 승인에 두는 방식은 같아서 교육을 받으며 빠르게 옮기겠습니다.',
     team: true,
+    hideFit: true,
   },
   cssharing: {
     company: '씨에스쉐어링', position: 'AX본부 주니어 개발자',
