@@ -115,7 +115,9 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
           <a className="ax-brand" href="#top">민사빈</a>
           <nav aria-label="목차">
             <a href="#about">소개</a>
-            <a href="#moa">프로젝트</a>
+            {kmong && <a href="#workhelper">WorkHelper</a>}
+            {kmong && <a href="#automation">자동화</a>}
+            <a href="#moa">{kmong ? 'MOA' : '프로젝트'}</a>
             {frontendVariant && <a href="#frontend-cases">문제 해결</a>}
             {commonDocuments && !commonFrontend && <a href="#document-classification">AI 적용</a>}
             <a href="#workflow">AI 작업 방식</a>
@@ -137,6 +139,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                   <p className="ax-hero-statement">{frontendFocus ? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</> : frontendVariant ? <>기획을 실제로 쓸 수 있는<br />서비스로 만듭니다.</> : <>AI가 발전하는 만큼,<br />일하는 환경도 개선합니다.</>}</p>
                   {frontendFocus ? <>
                     {kmong && <p><strong>2027 크몽 개발 인턴 지원 · 프론트엔드</strong></p>}
+                    {kmong && <p>7명이 만든 사내 업무 도우미 WorkHelper에서 React 프론트를 맡아 Spring Boot 백엔드와 RAG·Tool AI를 화면에 연결했습니다. 매일 하던 일은 Codex·n8n·규칙 검사기로 자동화해 한 주 32.5시간을 약 3.9시간으로 줄였습니다.</p>}
                     <p>React와 Next.js로 문서를 찾고 정리하는 MOA를 만들었습니다. 폴더를 읽거나 요청을 취소해도 사용자가 하던 일을 이어갈 수 있게 화면 상태를 설계했습니다.</p>
                     <p>Codex에 시안과 완료 기준을 전달하고, 변경을 합친 뒤 테스트와 실제 화면에서 결과를 확인했습니다.</p>
                   </> : frontendVariant ? <>
@@ -161,6 +164,8 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
             </div>
             <div className="ax-hero-shortcuts">
               <nav id="project-index" aria-label="프로젝트 바로가기">
+                {kmong && <a className="ax-action" href="#workhelper">WorkHelper</a>}
+                {kmong && <a className="ax-action" href="#automation">자동화</a>}
                 <a className="ax-action" href="#moa">MOA</a>
                 <a className="ax-action" href="#campus">학교 정보 챗봇</a>
               </nav>
@@ -171,8 +176,8 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
             </div>
             <dl className="ax-hero-skills" aria-label="프로젝트에 사용한 기술과 도구">
               <div><dt>웹 구현</dt><dd>TypeScript, React, Next.js</dd></div>
-              <div><dt>데이터와 배포</dt><dd>Prisma, PostgreSQL, Vercel</dd></div>
-              <div><dt>AI와 협업</dt><dd>Codex, OpenAI API</dd><dd>하네스, 서브에이전트, MCP, 스킬{commonDocuments && ', Orca'}</dd></div>
+              <div><dt>데이터와 배포</dt><dd>{kmong ? 'Spring Boot·JPA(팀), Prisma, PostgreSQL, Railway, Vercel' : 'Prisma, PostgreSQL, Vercel'}</dd></div>
+              <div><dt>AI와 협업</dt><dd>{kmong ? 'Claude Code, Codex, n8n, OpenAI API' : 'Codex, OpenAI API'}</dd><dd>하네스, 서브에이전트, MCP, 스킬{commonDocuments && ', Orca'}</dd></div>
               <div><dt>검증</dt><dd>Vitest, Playwright</dd></div>
             </dl>
           </div>
@@ -188,6 +193,118 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
             </ol>
           </div>
         </section>
+
+        {kmong && <section className="ax-wrap ax-section ax-feature-project" id="workhelper" aria-labelledby="ax-wh-title">
+          <div className="ax-section-heading">
+            <div>
+              <h2 id="ax-wh-title">사내 업무 도우미<br className="ax-mobile-break" /> WorkHelper</h2>
+            </div>
+            <div className="ax-actions">
+              <a className="ax-action ax-action-solid" href="https://frontend-production-bf3c5a27.up.railway.app/demo" target="_blank" rel="noreferrer">데모 열기 <ArrowUpRight size={14} aria-hidden="true" /></a>
+              <a className="ax-action" href="https://github.com/AM07Mini2-Team3/AM07_mini2_team3" target="_blank" rel="noreferrer">팀 GitHub</a>
+            </div>
+          </div>
+          <p className="ax-lead">LG CNS AM Inspire Camp에서 7명이 만든 사내 업무 도우미입니다. 직원은 휴가·비품을 신청하고, 관리자는 승인하며, 회사 규정은 AI에게 물어봅니다. 저는 React 프론트를 맡아 Spring Boot 백엔드와 RAG·Tool AI를 화면에 연결했습니다. 데모는 시연용 직원 계정으로 바로 로그인됩니다.</p>
+
+          <div className="ax-case-main">
+            <div className="ax-case-text">
+              <h3>프론트 기반부터 관리자 화면까지 맡았습니다</h3>
+              <ul className="ax-project-summary">
+                <li>React·Vite·Tailwind 기초 환경과 공통 컴포넌트, 알약 메뉴·헤더·모바일 메뉴 공통 레이아웃을 설계했습니다.</li>
+                <li>로그인·이메일 인증 3단계 계정 등록, Refresh Token 재발급과 서버 로그아웃을 화면에 연결했습니다.</li>
+                <li>휴가 신청(내 휴가 캘린더, 병가 5일·기간 겹침 사전 안내), 비품 신청, 공지 목록·상세·작성 화면을 만들었습니다.</li>
+                <li>관리자 승인 화면(휴가 캘린더, 승인·반려, 정렬)과 RAG에 넣는 규정 문서 목록·삭제 화면을 만들었습니다.</li>
+              </ul>
+              <dl className="ax-summary-results">
+                <div><dt>팀 PR 72개 중 제가 올린 PR</dt><dd>25개 · 모두 리뷰 뒤 병합</dd></div>
+                <div><dt>API 테스트 자동화</dt><dd>38개 항목 통과</dd></div>
+              </dl>
+            </div>
+            <button className="ax-image-button" type="button" aria-label="WorkHelper 휴가 신청 화면 크게 보기" onClick={() => setZoom({src: media + 'workhelper-leaves.png', alt: 'WorkHelper 휴가 신청 폼과 내 휴가 캘린더'})}>
+              <img src={media + 'workhelper-leaves.png'} alt="WorkHelper 휴가 신청 폼과 내 휴가 캘린더" width={1366} height={950} loading="lazy" />
+            </button>
+          </div>
+
+          <h3 className="ax-subhead">화면을 백엔드·AI와 연결하며 부딪힌 문제</h3>
+          <div className="ax-proof-grid ax-kmong-cases">
+            <article>
+              <h3>AI 도우미가 규정을 하나도 찾지 못했습니다</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>화면과 백엔드를 함께 띄워 확인하던 중, 규정 질문에 모두 “찾을 수 없음”이 돌아왔습니다. 프롬프트 문제처럼 보였습니다.</dd></div>
+                <div><dt>해결</dt><dd>요청과 응답, 벡터 DB를 차례로 따라가 보니 규정 문서가 한 건도 없었습니다. 문서 등록 API로 규정 3개를 적재했고, 팀원이 문서를 조항·FAQ 질문 단위로 나누고 조각마다 ‘장 › 조’ 제목을 붙이는 분할기를 만든 뒤 다시 적재했습니다.</dd></div>
+                <div><dt>검증</dt><dd>규정 질문 6개가 모두 출처와 함께 답하고, 규정 밖 질문은 거절하는 것을 확인했습니다. 규정은 RAG(규정·복리후생 문서만, 상위 4개·유사도 0.3 이상), 내 연차·신청 현황은 Tool 3개가 답합니다.</dd></div>
+              </dl>
+              <p className="ax-result"><strong>6 / 6</strong> 규정 질문 출처 포함 답변</p>
+            </article>
+            <article>
+              <h3>겹친 휴가가 둘 다 승인돼 연차가 두 번 빠졌습니다</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>승인 화면을 시연 데이터로 확인하다가, 12/17~23(5일)과 12/21~22(2일)이 모두 승인돼 실제로 쉬는 날은 5일인데 연차가 7일 빠지는 것을 발견했습니다.</dd></div>
+                <div><dt>해결</dt><dd>재현 순서와 데이터를 정리해 백엔드 담당 팀원에게 전달했고, 서버가 신청·승인 때 겹침을 다시 검사하고 승인할 때 직원 데이터를 잠그도록 고쳤습니다.</dd></div>
+                <div><dt>화면</dt><dd>날짜를 고르는 즉시 겹침과 병가 5일 초과를 알리고, 승인 중 409를 받으면 어떤 휴가와 겹치는지 안내한 뒤 캘린더를 다시 불러옵니다.</dd></div>
+              </dl>
+            </article>
+            <article>
+              <h3>API 38개를 매번 손으로 확인했습니다</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>API 38개 항목을 하나씩 실행하고 결과 화면을 캡처해 테스트 문서에 붙여야 했습니다.</dd></div>
+                <div><dt>해결</dt><dd>실행 → 결과 정리 → 화면 캡처를 스크립트로 묶었습니다. 토큰·비밀번호·인증 코드는 가린 뒤 저장하고, 실제 값이 남아 있으면 저장을 멈춥니다.</dd></div>
+                <div><dt>검증</dt><dd>38개 항목 결과와 캡처가 문서에 자동으로 붙고, 가림 처리 누락이 없는지 저장 전에 검사합니다.</dd></div>
+              </dl>
+              <p className="ax-result"><strong>38 / 38</strong> API 항목 통과</p>
+            </article>
+            <article>
+              <h3>보여 줄 때마다 계정 준비가 필요했습니다</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>화면을 보여 주려면 계정 등록과 이메일 인증, 로그인을 먼저 거쳐야 했습니다.</dd></div>
+                <div><dt>해결</dt><dd>/demo 링크로 들어오면 시연용 직원 계정으로 바로 로그인되게 했습니다. 관리자 전용 발표 화면(/present)도 같은 앱 안에 만들었습니다.</dd></div>
+                <div><dt>검증</dt><dd>배포 주소에서 /demo가 시연 직원의 홈으로 바로 이동하는 것을 확인했습니다.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>}
+
+        {kmong && <section className="ax-wrap ax-section ax-feature-project" id="automation" aria-labelledby="ax-auto-title">
+          <div className="ax-section-heading">
+            <div>
+              <h2 id="ax-auto-title">반복되는 일은<br className="ax-mobile-break" /> skill과 workflow로</h2>
+            </div>
+            <div className="ax-actions">
+              <a className="ax-action" href="/ax" target="_blank" rel="noreferrer">자동화 자세히 보기 <ArrowUpRight size={14} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <p className="ax-lead">매일 직접 하던 일을 n8n·Codex·규칙 검사기로 바꿔 운영하고 있습니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다. AI가 같은 실수를 반복하면 결과물만 고치지 않고 규칙과 검사기를 고칩니다.</p>
+          <dl className="ax-summary-results">
+            <div><dt>세 가지 자동화 합계</dt><dd>한 주 32.5시간 → 약 3.9시간</dd></div>
+            <div><dt>운영</dt><dd>평일 매일 · 개인 사용 중</dd></div>
+          </dl>
+          <div className="ax-proof-grid ax-kmong-cases">
+            <article>
+              <h3>학습 노트(TIL) 작성</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>강의 PDF, 수업 메모, AI 대화, 실습 커밋을 다시 열어 보느라 한 편에 2~3시간이 걸렸고, 지시문에 적은 규칙을 AI가 자주 어겼습니다.</dd></div>
+                <div><dt>해결</dt><dd>재료는 그날 폴더와 메모 링크만 읽게 규칙으로 정하고, Codex가 초안을 씁니다. 지시문에만 있던 규칙은 Node.js 규칙 검사기로 옮겨, 위반이 있으면 AI가 다시 쓰게 했습니다. Velog 게시는 제가 승인해야 합니다.</dd></div>
+              </dl>
+              <p className="ax-result"><strong>12.5시간 → 35분</strong> 한 주 · 규칙 위반 글 18편 중 12편 → 0건</p>
+            </article>
+            <article>
+              <h3>채용 공고 아침 브리핑</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>두 사이트를 따로 검색해 지역·경력·마감·지원 여부를 거르느라 하루 2~3시간이 들었고, 처음엔 지원하지 않은 회사의 공고가 조용히 빠졌습니다.</dd></div>
+                <div><dt>해결</dt><dd>브라우저 자동화로 수집하고 확실한 조건은 규칙으로 먼저 거른 뒤, 남은 공고만 AI가 JSON 스키마로 정리합니다. 공고마다 제외 사유를 남기고, 실제 지원 이력의 회사 이름 표기를 맞춰 비교했습니다.</dd></div>
+              </dl>
+              <p className="ax-result"><strong>12.5시간 → 2.5시간</strong> 한 주</p>
+            </article>
+            <article>
+              <h3>AI 소식 아침 요약</h3>
+              <dl className="ax-problem">
+                <div><dt>문제</dt><dd>RSS 11곳의 중복을 지우다 주소의 쿼리를 모두 없애, 서로 다른 기사가 하나로 합쳐졌습니다.</dd></div>
+                <div><dt>해결</dt><dd>기사 번호까지 지우던 추정을 빼고, 합쳐지면 안 되는 주소를 테스트로 남겨 고정했습니다.</dd></div>
+              </dl>
+              <p className="ax-result"><strong>하루 후보 12 → 40건</strong> 복구 · 한 주 7.5시간 → 50분</p>
+            </article>
+          </div>
+        </section>}
 
         <section className="ax-wrap ax-section ax-feature-project" id="moa" aria-labelledby="ax-moa-title">
           <div className="ax-section-heading">
