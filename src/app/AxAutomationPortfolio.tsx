@@ -192,8 +192,17 @@ const whScenes: Scene[] = [
 
 /* ---------- 회사별 판: 소개 문구와 "공고와 맞닿는 경험"만 바꾼다 ---------- */
 
-type Variant = {company: string; position: string; lead: string; fits: {need: string; have: string; href: string}[]; note?: string; team?: boolean; hideFit?: boolean};
+type Variant = {company: string; position: string; lead: string; fits: {need: string; have: string; href: string}[]; note?: string; team?: boolean; hideFit?: boolean; dev?: boolean; resume?: string};
 const variants: Record<string, Variant> = {
+  kmong: {
+    company: '크몽', position: '2027 개발 인턴 · 프론트엔드',
+    lead: 'React 화면을 Spring Boot 백엔드·AI와 연결하고, AI 에이전트와 만든 결과는 테스트와 실제 데이터로 직접 검증합니다.',
+    fits: [],
+    team: true,
+    hideFit: true,
+    dev: true,
+    resume: '/documents/applications/kmong/민사빈_크몽_이력서.pdf',
+  },
   netform: {
     company: '넷폼', position: 'AI · 업무자동화(AX) 담당자',
     lead: '반복 업무를 찾아 AI와 n8n으로 자동화하고, 매일 직접 운영하며 한 주 32.5시간을 3.9시간으로 줄였습니다.',
@@ -241,18 +250,58 @@ const variants: Record<string, Variant> = {
 export default function AxAutomationPortfolio({variant}: {variant?: string}) {
   const v = variant ? variants[variant] : undefined;
   const showTeam = !v || !!v.team;
+  const dev = !!v?.dev;
   useEffect(() => { document.title = v ? `민사빈 | ${v.company} ${v.position}` : '민사빈 | AX Developer'; }, [v]);
+
+  const moaSection = (
+    <section className="axb-case axb-moa" id="moa">
+      <div className="axb-wrap">
+        <header className="axb-case-head">
+          <div><h2>자료를 정리해 주는<br />AI 챗봇 MOA</h2><p className="axb-state">개인 프로젝트 · 기획·구현·배포 · Next.js · TypeScript · IndexedDB · Better Auth · PostgreSQL · OpenAI API</p>
+            {dev && <p className="axb-links"><a href="https://github.com/sabin1108/file_moa" target="_blank" rel="noreferrer">GitHub ↗</a></p>}</div>
+          <p>흩어진 자료를 찾아 근거와 함께 답하고, AI가 제안한 폴더 정리안을 <b>사용자가 확인하고 승인해야</b> 파일을 옮기는 웹 서비스입니다. 요청 → 정리안 검토 → 승인 후 실행으로 나누고, 덮어쓸 때는 복구 사본을 먼저 보관합니다.{dev && ' 단계는 URL에, 입력과 계획은 IndexedDB에 남겨 새로고침 뒤에도 이어 갑니다.'}</p>
+        </header>
+        <div className="axb-moa-body">
+          {dev ? <dl className="axb-moa-facts">
+            <div><dt>기다리는 시간</dt><dd>설정 표시 정보는 Next.js Data Cache, 같은 PDF 본문은 IndexedDB에서 재사용 · 설정 준비 <b>1.541초 → 0.675초</b>, 24쪽 PDF 본문 처리 <b>103.75ms → 1.25ms</b></dd></div>
+            <div><dt>비동기 처리</dt><dd>취소한 요청의 늦은 응답이 완료 화면을 띄우던 문제 · 화면 반영과 저장 직전에 <b>지금 요청인지·취소됐는지</b> 다시 확인</dd></div>
+            <div><dt>AI 결과 검증</dt><dd>개발 문서 398개를 10개 영역·38개 주제로 나누며 AI 제안을 원문과 대조 · <b>335개 중 27개</b> 오분류를 고침</dd></div>
+          </dl> : <dl className="axb-moa-facts">
+            <div><dt>AI 결과 검증</dt><dd>개발 문서 398개를 10개 업무 영역·38개 주제로 분류하며 <b>AI 제안 335개 중 27개</b>를 원문과 대조해 고쳤습니다.</dd></div>
+            <div><dt>원본 보호</dt><dd>다른 프로그램에서 바뀐 파일을 덮어쓰지 않도록 저장 직후 다시 읽어 비교 · <b>관련 검사 58개 통과</b></dd></div>
+            <div><dt>기다리는 시간</dt><dd>설정 정보를 Next.js Data Cache로 재사용 · <b>1.541초 → 0.675초</b></dd></div>
+          </dl>}
+          <WorkScreen title="MOA · 받은 자료" note="가상 자료 · 저절로 재생" scenes={moaScenes} tall interval={3600} />
+        </div>
+        {dev && <div className="axb-issues">
+          <h3 className="axb-issues-title">만들며 부딪힌 문제</h3>
+          <Pair title="같은 설정과 PDF를 매번 다시 읽었습니다"
+            intro="채팅을 열 때마다 설정 표시 정보를 다시 불러오고, 같은 PDF도 질문할 때마다 본문을 다시 추출했습니다. 바뀌지 않는 값을 매번 새로 만들고 있었습니다."
+            was={{title: '요청마다 새로 준비', cap: '반복 측정 중앙값입니다.', body: <pre className="axb-pre">{'설정 준비        '}<span className="bad">1.541초</span>{'\n24쪽 PDF 본문    '}<span className="bad">103.75ms</span>{'\n'}<span className="bad">→ 같은 값을 매번 다시 계산</span></pre>}}
+            now={{title: '바뀌지 않는 값은 재사용', cap: '설정 표시 정보는 Next.js Data Cache에 두고, 원본과 추출 조건이 같은 PDF 본문은 IndexedDB에서 꺼냅니다. 원본이 바뀌면 다시 추출합니다.',
+              body: <pre className="axb-pre dark">{'설정 준비        '}<span className="ok">0.675초</span>{'\n24쪽 PDF 본문    '}<span className="ok">1.25ms</span>{'\n'}<span className="dim">원본·추출 조건이 같을 때만 재사용</span></pre>}} />
+          <Pair title="취소한 요청의 늦은 응답이 완료 화면을 띄웠습니다"
+            intro="요청을 취소했는데, 이미 출발한 응답이 늦게 도착해 완료 화면으로 바뀌었습니다. 중단 요청만으로는 이미 받은 응답을 막지 못했습니다."
+            was={{title: '응답이 오면 그대로 반영', cap: '취소 뒤에도 늦은 결과가 화면과 저장에 들어갔습니다.', body: <pre className="axb-pre">{'요청 A  시작\n요청 A  취소\n'}<span className="bad">{'응답 A  도착 → 완료 화면'}</span></pre>}}
+            now={{title: '반영·저장 직전에 다시 확인', cap: 'AbortController로 중단을 요청하고, 화면 반영과 저장 직전에 지금 요청인지와 취소 여부를 다시 확인합니다. 저장 전후 취소를 각각 재현해 확인했습니다.',
+              body: <pre className="axb-pre dark">{'응답 A  도착\n'}<span className="dim">{'현재 요청? 아니오 · 취소됨? 예'}</span>{'\n'}<span className="ok">{'→ 반영하지 않음'}</span>{'\n'}<span className="ok">{'이미 끝난 정상 저장은 유지'}</span></pre>}} />
+        </div>}
+      </div>
+    </section>
+  );
 
   return (
     <div className="axb" id="top">
       <a className="axb-skip" href="#main">본문으로 건너뛰기</a>
       <header className="axb-bar">
         <div className="axb-wrap">
-          <a className="axb-brand" href="#top">민사빈 · AX</a>
-          <nav aria-label="목차">
+          <a className="axb-brand" href="#top">{dev ? '민사빈 · Front-End' : '민사빈 · AX'}</a>
+          {dev ? <nav aria-label="목차">
+            <a href="#workhelper">WorkHelper</a><a href="#moa">MOA</a><a href="#way">AI와 개발</a><a href="#automation">자동화</a><a href="#contact">연락처</a>
+          </nav> : <nav aria-label="목차">
             <a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
-          </nav>
-          <a className="axb-cta" href={documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
+          </nav>}
+          <a className="axb-cta" href={v?.resume ?? documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
       </header>
 
@@ -268,14 +317,21 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <p>소프트웨어융합학과를 졸업하고 LG CNS AM Inspire Camp 7기에서 공부하고 있습니다. {showTeam
               ? '7명이 함께 만든 사내 업무 도우미 WorkHelper에서 React 프론트를 맡아, 규정을 출처와 함께 답하는 RAG·Tool AI와 Spring Boot 백엔드를 화면에 연결했습니다.'
               : 'React와 Next.js로 자료를 정리해 주는 AI 서비스 MOA를 만들며 Codex에 작업 규칙과 완료 기준을 넘기는 방법을 익혔습니다.'}</p>
-            <p>지금은 수업 정리, 공고 확인, AI 소식 찾기를 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>
+            {dev
+              ? <p>문제가 생기면 먼저 같은 조건으로 재현하고, 요청·응답과 데이터를 따라가 원인을 찾습니다. 고친 뒤에는 같은 조건으로 다시 재서 확인하고, 반복되는 확인과 일은 스크립트·규칙·skill로 남겨 다음에도 쓰게 합니다.</p>
+              : <p>지금은 수업 정리, 공고 확인, AI 소식 찾기를 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>}
           </div>
-          <dl className="axb-stack">
+          {dev ? <dl className="axb-stack">
+            <div><dt>프론트엔드</dt><dd>TypeScript, React, Next.js, Tailwind, URL 상태, 컴포넌트·훅 설계</dd></div>
+            <div><dt>백엔드·데이터</dt><dd>Spring Boot·JPA(팀·교육), PostgreSQL, Prisma, MariaDB, PGvector</dd></div>
+            <div><dt>AI</dt><dd>Spring AI(RAG·Tool), OpenAI API, Claude Code, Codex, MCP, 스킬, 훅</dd></div>
+            <div><dt>검증·자동화</dt><dd>Vitest, Playwright, GitHub Actions, n8n, 규칙 검사기</dd></div>
+          </dl> : <dl className="axb-stack">
             <div><dt>웹 개발</dt><dd>TypeScript, JavaScript, React, Next.js, Node.js</dd></div>
             <div><dt>데이터·배포</dt><dd>Prisma, PostgreSQL, Docker, Vercel</dd></div>
             <div><dt>업무 자동화</dt><dd>n8n, 브라우저 자동화, RSS·API 연동, Discord 웹훅</dd></div>
             <div><dt>AI 활용</dt><dd>Codex, Claude Code, OpenAI API, 하네스, 서브에이전트, MCP, 스킬, 훅, Orca</dd></div>
-          </dl>
+          </dl>}
           {v && !v.hideFit && <div className="axb-fit">
             <h2>{v.position} 공고와 맞닿는 경험</h2>
             <ol>{v.fits.map(fit => <li key={fit.need}><p className="need">{fit.need}</p><p className="have">{fit.have}</p><a href={fit.href}>사례 보기 →</a></li>)}</ol>
@@ -283,15 +339,26 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>}
         </section>
 
+        {/* 개발판: 문제를 푸는 순서 */}
+        {dev && <section className="axb-wrap axb-order">
+          <h2>문제를 이렇게 풉니다</h2>
+          <ol>
+            <li><h3>같은 조건으로 재현</h3><p>“가끔 이상하다”로 두지 않고, 어떤 데이터와 순서에서 생기는지 다시 일으킵니다.</p><a href="#workhelper">겹친 휴가 이중 차감 →</a></li>
+            <li><h3>요청·응답·데이터 추적</h3><p>화면에서 시작해 API 응답과 DB까지 따라가 어디서 어긋나는지 찾습니다.</p><a href="#workhelper">비어 있던 RAG →</a></li>
+            <li><h3>고치고 다시 재기</h3><p>고친 뒤 같은 조건으로 다시 재서 숫자로 확인합니다. 감으로 끝내지 않습니다.</p><a href="#moa">MOA 1.541초 → 0.675초 →</a></li>
+            <li><h3>스크립트·규칙으로 남기기</h3><p>반복되는 확인은 스크립트로, AI가 반복하는 실수는 규칙과 검사기로 옮깁니다.</p><a href="#automation">skill과 workflow →</a></li>
+          </ol>
+        </section>}
+
         {/* 한 주 */}
-        <section className="axb-wrap axb-week" id="week">
+        {!dev && <section className="axb-wrap axb-week" id="week">
           <h2>점 하나가 10분입니다.<br />제 한 주는 이만큼이었습니다.</h2>
           <p className="axb-sub">검은 점이 손으로 하던 한 주입니다. 잠시 뒤 자동화가 가져간 점이 꺼지고 제가 지금도 쓰는 시간만 남으며, 이 모습이 반복됩니다.</p>
           <WeekBoard />
-        </section>
+        </section>}
 
         {/* 일하는 순서 */}
-        <section className="axb-wrap axb-order">
+        {!dev && <section className="axb-wrap axb-order">
           <h2>불편에서 운영까지</h2>
           <ol>
             <li><h3>불편 찾기</h3><p>매일 손으로 반복하던 일과 걸리는 시간을 적습니다. 건당 시간 × 횟수가 큰 일부터 바꿉니다.</p><a href="#til">학습 기록 주 12시간 30분 →</a></li>
@@ -299,7 +366,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <li><h3>매일 돌리기</h3><p>작게 완성해 실제 일정에 올리고, PC가 꺼져 놓친 실행도 따라잡게 합니다.</p><a href="#way">운영 구조 →</a></li>
             <li><h3>기록으로 고치기</h3><p>실행마다 시간과 오류를 남기고, 반복되는 문제는 검사와 테스트로 옮깁니다.</p><a href="#til-issues">규칙 검사기 →</a></li>
           </ol>
-        </section>
+        </section>}
 
         {/* WorkHelper (팀 프로젝트) */}
         {showTeam && <section className="axb-case axb-moa" id="workhelper">
@@ -315,10 +382,15 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             </header>
             <div className="axb-case-dots"><Dots n={41} keep={8} /><p>1인 한 주 <b>410분</b> → <b className="me">75분</b> · 보고서·회의록·공지를 직접 쓰던 시간이, 메모를 넣고 AI 초안을 검토하는 시간으로 줄어듭니다. 5시간 35분, 약 82% 단축 (발표 자료의 가정 계산)</p></div>
             <div className="axb-moa-body">
-              <dl className="axb-moa-facts">
+              {dev ? <dl className="axb-moa-facts">
+                <div><dt>RAG · 규정 답변</dt><dd>규정·복리후생 문서를 조항·FAQ 단위로 나눠 검색(상위 4개·유사도 0.3 이상) · “찾을 수 없음”만 하던 AI가 <b>조항 출처를 붙여 답하고</b>, 규정 밖 질문은 거절</dd></div>
+                <div><dt>Tool · 내 데이터</dt><dd>내 연차·휴가·비품 현황은 Tool 3개가 DB에서 조회 · 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 답변</dd></div>
+                <div><dt>백엔드 연동</dt><dd>겹친 휴가가 둘 다 승인되던 문제를 서버 재검사·데이터 잠금으로 막고, 화면은 409를 받아 이유를 안내 · 실제 5일 휴가에 <b>7일 차감 → 5일</b></dd></div>
+                <div><dt>문서 자동화 (팀)</dt><dd>업무 메모로 보고서·회의록·공지 초안을 만들고 사람이 검토해 저장 · 1인 한 주 <b>410분 → 75분</b> (발표 자료의 가정 계산)</dd></div>
+              </dl> : <dl className="axb-moa-facts">
                 <div><dt>AI 연동 (팀)</dt><dd>규정은 RAG로 답합니다. 기본 분할기 대신 <b>조항·FAQ 질문 단위로 나누는 분할기</b>를 만들어 조각마다 '장 › 조' 제목을 붙였고, 규정·복리후생 문서만 검색(상위 4개·유사도 0.3 이상)해 <b>출처와 함께</b> 답합니다. 같은 문서를 다시 올리면 이전 조각을 지우고 바꿔 넣습니다. 내 연차·휴가·비품 현황은 Tool 3개가 답하고, 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
                 <div><dt>API 테스트 자동화</dt><dd>API 38개 항목을 스크립트로 실행하고 결과 화면을 캡처해 문서에 붙입니다. 토큰·비밀번호·인증 코드는 가린 뒤 저장하고, 실제 값이 남아 있으면 저장을 멈춥니다. <b>38개 항목 통과</b></dd></div>
-              </dl>
+              </dl>}
               <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
             </div>
             <div className="axb-issues">
@@ -327,17 +399,19 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 intro="로컬에서 백엔드와 화면을 함께 띄워 연동을 확인하던 중, 규정 질문을 해 보니 모두 ‘찾을 수 없습니다’로 답했습니다. 모델이나 프롬프트 문제처럼 보였지만, 실제로는 검색할 규정 문서가 벡터 DB에 한 건도 없었습니다."
                 was={{title: '빈 벡터 DB에 질문', cap: '규정 질문 5개가 모두 같은 답이었습니다.', body: <pre className="axb-pre">{'Q 경조금은 얼마인가요?\n'}<span className="bad">{'A 규정에서 찾을 수 없습니다'}</span>{'\n\nvector_store  '}<span className="bad">0 조각</span>{'\n'}<span className="bad">→ 근거가 없으니 AI가 거절</span></pre>}}
                 now={{title: '문서 적재 후 조항 단위로 다시 적재', cap: '관리자 문서 등록 API로 규정 3개를 넣어 질문 5개가 답을 찾는 것을 확인했습니다. 팀원이 조항 단위 분할로 바꾼 뒤에는 다시 적재해 질문마다 출처를 확인했습니다.',
-                  body: <pre className="axb-pre dark">{'POST /api/admin/documents  × 3\n취업규칙 22 · 비품관리 17 · 복리후생 20 조각\n'}<span className="ok">{'규정 질문 6개  출처와 함께 답'}</span>{'\n'}<span className="ok">{'규정 밖 질문   거절'}</span></pre>}} />
+                  body: <pre className="axb-pre dark">{'POST /api/admin/documents  × 3\n취업규칙 22 · 비품관리 17 · 복리후생 20 조각\n'}<span className="ok">{'규정 질문    조항 출처와 함께 답'}</span>{'\n'}<span className="ok">{'규정 밖 질문   거절'}</span></pre>}} />
               <Pair title="겹친 휴가가 둘 다 승인돼 연차가 두 번 빠졌습니다"
                 intro="관리자 승인 화면을 만들고 시연 데이터로 승인해 보니, 기간이 겹친 두 신청이 모두 승인되어 겹친 이틀이 연차에서 두 번 차감됐습니다. 신청할 때도, 승인할 때도 서버에 겹침 검사가 없었습니다."
                 was={{title: '겹쳐도 그대로 승인', cap: '실제로 쉬는 날은 5일인데 7일이 차감됐습니다.', body: <pre className="axb-pre">{'12.17 ~ 12.23  승인  5일\n12.21 ~ 12.22  승인  2일  '}<span className="bad">← 앞 휴가 안에 겹침</span>{'\n'}<span className="bad">{'사용 연차 7일 (실제 5일)'}</span></pre>}}
                 now={{title: '서버가 다시 검사하고, 화면이 이유를 알림', cap: '원인 위치와 재현 순서를 백엔드 담당에게 전달해, 신청·승인 때 서버가 겹침을 다시 검사하고 승인할 때 직원 데이터를 잠그게 했습니다. 승인 화면은 409를 받으면 어떤 휴가와 겹치는지 알리고 캘린더를 다시 불러옵니다.',
-                  body: <pre className="axb-pre dark">{'승인 12.21 ~ 12.22  '}<span className="err">409 LEAVE_OVERLAP</span>{'\n“이미 승인된 휴가와 기간이 겹쳐\n  승인할 수 없어요. 캘린더에서 확인해 주세요”\n'}<span className="ok">{'동시에 눌러도 한 번만 처리 · 차감 1회'}</span></pre>}} />
-            </div>
+                  body: <pre className="axb-pre dark">{'승인 12.21 ~ 12.22  '}<span className="err">409 LEAVE_OVERLAP</span>{'\n“이미 승인된 휴가와 기간이 겹쳐\n  승인할 수 없어요. 캘린더에서 확인해 주세요”\n'}<span className="ok">{'동시에 눌러도 한 번만 처리 · 차감 1회'}</span></pre>}} />            </div>
           </div>
         </section>}
 
-        {/* 학습 기록 */}
+        {dev && moaSection}
+
+        {/* 학습 기록 · 공고 · AI 소식 (개발판은 아래 자동화 요약으로 대신) */}
+        {!dev && <>
         <section className="axb-case" id="til">
           <div className="axb-wrap">
             <header className="axb-case-head">
@@ -420,6 +494,8 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>
         </section>
 
+        </>}
+
         {/* ERP 자리 */}
         {SHOW_ERP && <section className="axb-wrap axb-next" id="erp">
           <h2>수출 주문서를 ERP로</h2>
@@ -430,8 +506,10 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         <section className="axb-case axb-way" id="way">
           <div className="axb-wrap">
             <header className="axb-case-head">
-              <div><h2>AI와 일하는 방식</h2><p className="axb-state">하네스 · 스킬 · 서브에이전트 · MCP · 훅 · Orca</p></div>
-              <p>AI에 일을 맡길 때는 <b>무엇을 지켜야 하는지 먼저 문서와 검사로</b> 남깁니다. 자동화 세 개와 MOA 개발에서 같은 방식을 썼습니다.</p>
+              <div><h2>{dev ? <>AI 에이전트와<br />개발하는 방식</> : 'AI와 일하는 방식'}</h2><p className="axb-state">하네스 · 스킬 · 서브에이전트 · MCP · 훅 · Orca</p></div>
+              <p>{dev
+                ? <>Claude Code·Codex로 구현할 때는 <b>완료 기준을 먼저 문서와 검사로</b> 남기고, 결과는 다른 에이전트의 검토와 테스트, 원문 대조로 제가 직접 확인합니다.</>
+                : <>AI에 일을 맡길 때는 <b>무엇을 지켜야 하는지 먼저 문서와 검사로</b> 남깁니다. 자동화 세 개와 MOA 개발에서 같은 방식을 썼습니다.</>}</p>
             </header>
             <div className="axb-tools">
               <article><h3>하네스 · AGENTS.md</h3><p>참고할 자료, 작성 규칙, 검사 순서를 적어 AI가 매번 같은 기준으로 일하게 합니다. 학습 기록은 재료 범위와 형식을, MOA는 요구사항·설계·테스트 전략을 연결했습니다.</p>
@@ -446,32 +524,36 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>
         </section>
 
-        {/* MOA */}
-        <section className="axb-case axb-moa" id="moa">
+        {!dev && moaSection}
+
+        {/* 개발판: 자동화 요약 */}
+        {dev && <section className="axb-case axb-way" id="automation">
           <div className="axb-wrap">
             <header className="axb-case-head">
-              <div><h2>자료를 정리해 주는<br />AI 챗봇 MOA</h2><p className="axb-state">개인 프로젝트 · 기획·구현·배포 · Next.js · TypeScript · Better Auth · PostgreSQL · OpenAI API</p></div>
-              <p>흩어진 자료를 찾아 근거와 함께 답하고, AI가 제안한 폴더 정리안을 <b>사용자가 확인하고 승인해야</b> 파일을 옮기는 웹 서비스입니다. 요청 → 정리안 검토 → 승인 후 실행으로 나누고, 덮어쓸 때는 복구 사본을 먼저 보관합니다.</p>
+              <div><h2>반복되는 일은<br />skill과 workflow로</h2><p className="axb-state">매일 운영 중 · n8n(Docker) · PC 실행기 · Codex · 규칙 검사기 · Discord</p></div>
+              <p>제가 매일 하던 일 세 개를 자동화해 지금도 씁니다. 확실한 조건은 코드와 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다. AI가 반복하는 실수는 지시문을 늘리지 않고 <b>검사기와 테스트로</b> 옮겼습니다.</p>
             </header>
-            <div className="axb-moa-body">
-              <dl className="axb-moa-facts">
-                <div><dt>AI 결과 검증</dt><dd>개발 문서 398개를 10개 업무 영역·38개 주제로 분류하며 <b>AI 제안 335개 중 27개</b>를 원문과 대조해 고쳤습니다.</dd></div>
-                <div><dt>원본 보호</dt><dd>다른 프로그램에서 바뀐 파일을 덮어쓰지 않도록 저장 직후 다시 읽어 비교 · <b>관련 검사 58개 통과</b></dd></div>
-                <div><dt>기다리는 시간</dt><dd>설정 정보를 Next.js Data Cache로 재사용 · <b>1.541초 → 0.675초</b></dd></div>
-              </dl>
-              <WorkScreen title="MOA · 받은 자료" note="가상 자료 · 저절로 재생" scenes={moaScenes} tall interval={3600} />
+            <div className="axb-case-dots"><Dots n={195} keep={24} /><p>한 주 <b>32시간 30분</b> → <b className="me">3시간 55분</b> · 학습 기록, 공고 확인, AI 소식 정리를 손으로 하던 시간과 지금 확인에 쓰는 시간입니다</p></div>
+            <div className="axb-tools">
+              <article><h3>학습 기록 · 규칙 검사기</h3><p>재료는 그날 폴더와 메모 링크만 읽게 하고 Codex가 초안을 씁니다. 지시문에만 있던 형식 규칙을 Node.js 검사기로 옮겨, 위반하면 AI가 다시 쓰고 Velog 게시는 제가 승인합니다.</p>
+                <ul className="axb-facts"><li><b>시간</b>한 주 12시간 30분 → 35분</li><li><b>품질</b>지난 글 18편 중 규칙 위반 12편 → 이후 0건</li></ul></article>
+              <article><h3>공고 브리핑 · JSON 스키마</h3><p>브라우저 자동화로 모은 공고를 지역·경력·마감·지원 여부 규칙으로 먼저 거르고, 남은 공고만 AI가 정해진 JSON 형식으로 평가합니다. 공고마다 제외 사유를 남깁니다.</p>
+                <ul className="axb-facts"><li><b>시간</b>한 주 12시간 30분 → 2시간 30분</li><li><b>추적</b>조용히 빠지던 공고를 제외 사유로 찾아 회사명 비교를 고침</li></ul></article>
+              <article><h3>AI 소식 · 테스트로 고정</h3><p>RSS 11곳을 모아 주소의 추적값만 지우는 중복 제거를 테스트로 고정하고, Codex가 분류·요약해 Discord로 보냅니다. PC가 꺼져 놓친 실행은 로그인 때 따라잡습니다.</p>
+                <ul className="axb-facts"><li><b>시간</b>한 주 7시간 30분 → 50분</li><li><b>복구</b>잘못 합쳐지던 기사 · 하루 후보 12건 → 40건</li></ul></article>
             </div>
+            <p className="axb-links"><a href="/ax">운영 과정 자세히 보기 (AX 포트폴리오) →</a></p>
           </div>
-        </section>
+        </section>}
 
         {/* 계산 */}
-        <section className="axb-wrap axb-team">
+        {!dev && <section className="axb-wrap axb-team">
           <div>
             <h2>여러분 팀의 반복 업무도<br />같은 방법으로 셉니다</h2>
             <p>무엇부터 자동화할지는 건당 시간과 한 주 횟수로 정했습니다. 값을 바꿔 팀에서 반복되는 일을 넣어 보세요.</p>
           </div>
           <Calculator />
-        </section>
+        </section>}
 
         <section className="axb-wrap axb-edu">
           <h2>학습과 연구</h2>
@@ -480,6 +562,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <li>LG CNS AM Inspire Camp 7기 교육 중 · 정보처리기사</li>
             <li>생성형 AI 기반 포트폴리오 요약 플랫폼 · 대한전자공학회논문지 제1저자 · 특허 출원(공동)</li>
             <li>BRIGHT MAKERS EXPO 2025 캡스톤디자인 경진대회 우수상</li>
+            {dev && <li>Velog에 학습 노트 평일 매일 게시 · WorkHelper 발표 자료 제작</li>}
           </ul>
         </section>
       </main>
