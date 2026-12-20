@@ -343,7 +343,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         {dev && <section className="axb-wrap axb-order">
           <h2>문제를 이렇게 풉니다</h2>
           <ol>
-            <li><h3>같은 조건으로 재현</h3><p>“가끔 이상하다”로 두지 않고, 어떤 데이터와 순서에서 생기는지 다시 일으킵니다.</p><a href="#workhelper">겹친 휴가 이중 차감 →</a></li>
+            <li><h3>같은 조건으로 재현</h3><p>“가끔 이상하다”로 두지 않고, 어떤 데이터와 순서에서 생기는지 다시 일으킵니다.</p><a href="#workhelper">다른 직원 명의로 재전송 →</a></li>
             <li><h3>요청·응답·데이터 추적</h3><p>화면에서 시작해 API 응답과 DB까지 따라가 어디서 어긋나는지 찾습니다.</p><a href="#workhelper">비어 있던 RAG →</a></li>
             <li><h3>고치고 다시 재기</h3><p>고친 뒤 같은 조건으로 다시 재서 숫자로 확인합니다. 감으로 끝내지 않습니다.</p><a href="#moa">MOA 1.541초 → 0.675초 →</a></li>
             <li><h3>스크립트·규칙으로 남기기</h3><p>반복되는 확인은 스크립트로, AI가 반복하는 실수는 규칙과 검사기로 옮깁니다.</p><a href="#automation">skill과 workflow →</a></li>
@@ -385,7 +385,8 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
               {dev ? <dl className="axb-moa-facts">
                 <div><dt>RAG · 규정 답변</dt><dd>규정·복리후생 문서를 조항·FAQ 단위로 나눠 검색(상위 4개·유사도 0.3 이상) · “찾을 수 없음”만 하던 AI가 <b>조항 출처를 붙여 답하고</b>, 규정 밖 질문은 거절</dd></div>
                 <div><dt>Tool · 내 데이터</dt><dd>내 연차·휴가·비품 현황은 Tool 3개가 DB에서 조회 · 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 답변</dd></div>
-                <div><dt>백엔드 연동</dt><dd>겹친 휴가가 둘 다 승인되던 문제를 서버 재검사·데이터 잠금으로 막고, 화면은 409를 받아 이유를 안내 · 실제 5일 휴가에 <b>7일 차감 → 5일</b></dd></div>
+                <div><dt>인증 · 토큰 재발급</dt><dd>401 → Refresh Token 재발급 → 재전송을 만들고, 로그인 세션 ID로 <b>이전 직원의 요청이 다음 직원 토큰으로 재전송되지 않게</b> 막음 (CodeRabbit Major 대응)</dd></div>
+                <div><dt>관리자 달력</dt><dd>기간을 하루씩 펼치던 집계를 보이는 날짜·구간 비교로 바꿔, 9999년까지의 병가 1건이 만들던 <b>약 291만 개 날짜 항목</b>을 없앰 (CodeRabbit 보안 Major 대응)</dd></div>
                 <div><dt>문서 자동화 (팀)</dt><dd>업무 메모로 보고서·회의록·공지 초안을 만들고 사람이 검토해 저장 · 1인 한 주 <b>410분 → 75분</b> (발표 자료의 가정 계산)</dd></div>
               </dl> : <dl className="axb-moa-facts">
                 <div><dt>AI 연동 (팀)</dt><dd>규정은 RAG로 답합니다. 기본 분할기 대신 <b>조항·FAQ 질문 단위로 나누는 분할기</b>를 만들어 조각마다 '장 › 조' 제목을 붙였고, 규정·복리후생 문서만 검색(상위 4개·유사도 0.3 이상)해 <b>출처와 함께</b> 답합니다. 같은 문서를 다시 올리면 이전 조각을 지우고 바꿔 넣습니다. 내 연차·휴가·비품 현황은 Tool 3개가 답하고, 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
@@ -400,11 +401,16 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 was={{title: '빈 벡터 DB에 질문', cap: '규정 질문 5개가 모두 같은 답이었습니다.', body: <pre className="axb-pre">{'Q 경조금은 얼마인가요?\n'}<span className="bad">{'A 규정에서 찾을 수 없습니다'}</span>{'\n\nvector_store  '}<span className="bad">0 조각</span>{'\n'}<span className="bad">→ 근거가 없으니 AI가 거절</span></pre>}}
                 now={{title: '문서 적재 후 조항 단위로 다시 적재', cap: '관리자 문서 등록 API로 규정 3개를 넣어 질문 5개가 답을 찾는 것을 확인했습니다. 팀원이 조항 단위 분할로 바꾼 뒤에는 다시 적재해 질문마다 출처를 확인했습니다.',
                   body: <pre className="axb-pre dark">{'POST /api/admin/documents  × 3\n취업규칙 22 · 비품관리 17 · 복리후생 20 조각\n'}<span className="ok">{'규정 질문    조항 출처와 함께 답'}</span>{'\n'}<span className="ok">{'규정 밖 질문   거절'}</span></pre>}} />
-              <Pair title="겹친 휴가가 둘 다 승인돼 연차가 두 번 빠졌습니다"
-                intro="관리자 승인 화면을 만들고 시연 데이터로 승인해 보니, 기간이 겹친 두 신청이 모두 승인되어 겹친 이틀이 연차에서 두 번 차감됐습니다. 신청할 때도, 승인할 때도 서버에 겹침 검사가 없었습니다."
-                was={{title: '겹쳐도 그대로 승인', cap: '실제로 쉬는 날은 5일인데 7일이 차감됐습니다.', body: <pre className="axb-pre">{'12.17 ~ 12.23  승인  5일\n12.21 ~ 12.22  승인  2일  '}<span className="bad">← 앞 휴가 안에 겹침</span>{'\n'}<span className="bad">{'사용 연차 7일 (실제 5일)'}</span></pre>}}
-                now={{title: '서버가 다시 검사하고, 화면이 이유를 알림', cap: '원인 위치와 재현 순서를 백엔드 담당에게 전달해, 신청·승인 때 서버가 겹침을 다시 검사하고 승인할 때 직원 데이터를 잠그게 했습니다. 승인 화면은 409를 받으면 어떤 휴가와 겹치는지 알리고 캘린더를 다시 불러옵니다.',
-                  body: <pre className="axb-pre dark">{'승인 12.21 ~ 12.22  '}<span className="err">409 LEAVE_OVERLAP</span>{'\n“이미 승인된 휴가와 기간이 겹쳐\n  승인할 수 없어요. 캘린더에서 확인해 주세요”\n'}<span className="ok">{'동시에 눌러도 한 번만 처리 · 차감 1회'}</span></pre>}} />            </div>
+              <Pair title="이전 직원의 휴가 신청이 다음 직원 명의로 저장될 수 있었습니다"
+                intro="토큰이 만료되면 401을 받고 Refresh Token으로 재발급한 뒤 요청을 다시 보내는 흐름을 만들었습니다. CodeRabbit 리뷰(Major)가 실패 경로를 짚었습니다. 401이 늦게 오는 사이 A가 로그아웃하고 B가 로그인하면, A의 신청에 B의 토큰이 붙어 다시 나갑니다. 늦게 온 재발급 응답이 로그아웃을 되돌리기도 했습니다."
+                was={{title: '토큰이 바뀌었으면 재전송', cap: '토큰이 다르다는 것만으로 같은 세션에서 갱신됐다고 판단했습니다.', body: <pre className="axb-pre">{'A  휴가 신청 → 401 (늦게 도착)\nA  로그아웃\nB  로그인\n'}<span className="bad">{'A의 신청 + B의 토큰 → 재전송'}</span>{'\n'}<span className="bad">{'→ B 명의로 저장될 수 있음'}</span></pre>}}
+                now={{title: '로그인 세션 ID로 세 번 확인', cap: '로그인마다 세션 ID(crypto 16바이트)를 만들고 요청에 기록합니다. 재발급 응답을 저장할 때, 401 뒤 재전송할 때, 토큰을 붙이기 직전에 같은 세션인지 다시 봅니다. 실제 백엔드로 응답 전 로그아웃과 같은 세션 재발급을 각각 확인했습니다. (세션 값은 예시)',
+                  body: <pre className="axb-pre dark">{'요청 sessionId  a1f…  지금 세션  9c2…\n'}<span className="err">SESSION_CHANGED</span>{'\n'}<span className="ok">{'재발급 0회 · 네트워크 요청 0회'}</span>{'\n'}<span className="ok">{'같은 세션 재발급 → 재전송 그대로'}</span></pre>}} />
+              <Pair title="병가 신청 하나로 관리자 승인 화면이 멈출 수 있었습니다"
+                intro="관리자 승인 화면의 휴가 달력은 신청 기간을 하루씩 펼쳐 날짜별 인원을 셌습니다. CodeRabbit 보안 리뷰(Major, CWE-400)가 짚은 대로, 종료일 상한이 없던 병가를 9999-12-31까지 신청하면 관리자 브라우저가 이 기간을 모두 펼쳐야 했습니다."
+                was={{title: '기간을 하루씩 펼쳐 집계', cap: '렌더링마다, 대기 행마다 다시 계산했습니다.', body: <pre className="axb-pre">{'병가 2027-01-01 ~ 9999-12-31\n'}<span className="bad">{'날짜 항목 약 291만 개 생성'}</span>{'\n'}<span className="bad">{'→ 관리자 화면이 멈출 수 있음'}</span></pre>}}
+                now={{title: '보이는 날짜만, 구간끼리 비교', cap: '달력 집계는 화면에 보이는 날짜 구간으로 자르고, 같은 날 인원은 날짜를 펼치지 않고 구간끼리 비교합니다. 병가 기간은 백엔드의 최대 5일 기준과 같게 신청 폼에서도 막았습니다.',
+                  body: <pre className="axb-pre dark">{'집계 범위  화면에 보이는 한 달\n겹침 계산  구간 비교 (펼치지 않음)\n'}<span className="ok">{'종료일이 아무리 멀어도 바로 계산'}</span>{'\n'}<span className="ok">{'병가 6일 이상 → 신청 전 안내'}</span></pre>}} />            </div>
           </div>
         </section>}
 
