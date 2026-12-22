@@ -1,0 +1,17 @@
+<section class="module-page" data-title="ERP · 증빙부터 발주 검토까지">
+  <header class="axb-case-head"><div><h2>엑셀 기반 ERP<br>자재관리 프로그램</h2><p class="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 따른 발주 검토본과 오류 점검표를 만듭니다.</p></header>
+  <div class="axb-moa-body module-overview"><dl class="axb-moa-facts"><div><dt>문제</dt><dd>같은 수치를 옮겨 적으며 품목과 수량이 틀어지고, 발주 계산을 다시 확인해야 했습니다.</dd></div><div><dt>본인 구현</dt><dd>AI와 함께 엑셀 대조·계산, 사진 확인, 결과·사용자료 보관, 업체별 검토본 생성, 웹 화면과 실행파일 배포를 구현했습니다.</dd></div><div><dt>결과</dt><dd>재고 반영·발주 검토용 엑셀 생성을 자동화하고 미등록·불일치 항목과 계산 차이를 점검표에 남깁니다.</dd></div><div><dt>사용 환경</dt><dd>PC 한 대에서 사용하는 로컬 프로그램입니다. 재고 저장은 데스크톱 Excel, 사진 판독은 Windows 한국어 OCR을 사용합니다.</dd></div></dl><figure class="module-figure"><img src="/media/ax-projects/erp-input-example.png" alt="자재관리의 기준 파일 선택과 증빙 등록 화면"><figcaption>실제 프로그램 UI · 파일·수량은 포트폴리오용 가상 데이터</figcaption></figure></div>
+  <div class="axb-tools module-three"><article><h3>입력</h3><p>재고·처방 엑셀과 거래명세서·출고증·환입증을 선택합니다. 사진은 판독 초안을 원본과 대조한 뒤 저장합니다.</p></article><article><h3>대조·계산</h3><p>관리 시트에서 코드와 품명을 확인하고 날짜별 수량과 기준일 재고, 생산계획·처방량을 대조합니다.</p></article><article><h3>결과·가이드</h3><p>업체별 발주 검토본과 점검표, 사용 자료를 실행별로 보관합니다. 처음 쓰는 담당자를 위한 사용법을 작성했습니다.</p></article></div>
+  <p class="module-note">개발 결과를 정리한 사례입니다. 회사 PC 실사용과 실제 업무 절감 시간은 아직 검증하지 않았습니다.</p>
+</section>
+<section class="module-page" data-title="ERP · 거래처별 품명과 코드의 신뢰성">
+  <header class="axb-case-head"><div><h2>입력 자동화 다음은<br>품목 연결의 신뢰성</h2><p class="axb-state">거래처별 ERP · 코드·품명 대조 · 오류 사유 기록</p></div><p>거래처는 각각 다른 ERP를 씁니다. 같은 자재도 코드와 품명이 다르고, 그 값이 찍힌 명세서가 사진이나 파일로 들어옵니다. 모든 별칭을 목록으로 만들면 그 목록을 정확히 유지하는 일도 새로운 오류 지점이 됩니다.</p></header>
+  <section class="axb-pair-block"><h4>코드 하나를 먼저 믿으면 다른 품목에 수량이 들어갈 수 있습니다</h4><p class="axb-pair-intro">현재는 회사가 정한 양식과 관리 시트를 기준으로 두 식별값을 각각 대조합니다. 한쪽만 맞는 경우도 유일한 행인지 확인하고 기록을 남깁니다.</p><div class="axb-pair"><div class="was"><h5>발견한 문제 · 식별값 충돌</h5><p class="cap">아래 코드·품명은 가상 예시입니다.</p><pre class="axb-pre">명세서 코드 A-01 → 관리 12행
+명세서 품명 자재 B → 관리 27행
+두 값이 다른 행을 가리킴
+→ 코드만 먼저 믿으면 오반영 가능</pre></div><div class="now"><h5>현재 기준 · 일치 근거와 보류 사유</h5><p class="cap">둘 다 조회되면 공통 후보가 한 행이어야 합니다.</p><pre class="axb-pre dark">코드만 또는 품명만 일치 + 후보 1행
+→ 반영 · 단일 항목 일치 기록
+둘 다 검색 + 공통 후보 1행 → 반영
+충돌 · 복수 후보 · 미등록 → 보류</pre></div></div></section>
+  <div class="axb-moa-body module-overview"><figure class="module-figure"><img src="/media/ax-projects/erp-result-example.png" alt="미반영 증빙과 발주 결과 파일을 보여주는 화면"><figcaption>실제 UI에 가상 결과를 표시한 예시 · 실측 처리 건수가 아닙니다.</figcaption></figure><dl class="axb-moa-facts"><div><dt>사람이 점검할 부분</dt><dd>사진 판독값과 원본을 대조하고, 단일 항목 일치 기록과 미반영 사유, 발주량 계산근거를 확인합니다.</dd></div><div><dt>다음 과제</dt><dd>거래처별 다른 명칭·코드를 믿고 연결하는 방법은 아직 찾고 있습니다. 지정 양식 밖 자료의 범용 매칭은 해결 과제로 남아 있습니다.</dd></div></dl></div>
+</section>

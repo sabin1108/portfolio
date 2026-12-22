@@ -3,10 +3,13 @@ import {ArrowDown} from 'lucide-react';
 import {Calculator, Dots, Pair, RollNumber, ScrollDots, WorkScreen, useLoop} from './axbook-parts';
 import type {Scene, ScrollStep} from './axbook-parts';
 import '../styles/ax-book.css';
+import '../styles/ax-projects.css';
+import erpContent from './erp.html?raw';
+import workhelperDetails from './workhelper-details.html?raw';
 
 const documents = '/documents/ax/';
 // ERP 사례는 작업을 마친 뒤 같은 형식으로 채워 켠다
-const SHOW_ERP = false;
+const SHOW_ERP = true;
 const contact = 'minsabin1108@gmail.com';
 
 /* ---------- 학습 기록 ---------- */
@@ -205,7 +208,10 @@ const variants: Record<string, Variant> = {
   },
   netform: {
     company: '넷폼', position: 'AI · 업무자동화(AX) 담당자',
-    lead: '반복 업무를 찾아 AI와 n8n으로 자동화하고, 매일 직접 운영하며 한 주 32.5시간을 3.9시간으로 줄였습니다.',
+    lead: '엑셀 재고·발주와 사내 업무 화면을 만들고, 반복 작업을 n8n으로 연결해 운영합니다.',
+    team: true,
+    hideFit: true,
+    resume: '/documents/applications/netform/민사빈_넷폼_이력서.pdf',
     fits: [
       {need: 'AI를 활용해 업무 자동화를 직접 만들어 본 경험', have: '학습 기록·공고 확인·AI 소식 자동화 3개를 n8n과 Codex로 만들어 매일 운영합니다', href: '#week'},
       {need: '디자인 완성도 높은 웹·앱 구현', have: 'Next.js로 MOA를 기획·구현·배포했고, 이 포트폴리오도 React로 만들었습니다', href: '#moa'},
@@ -249,7 +255,8 @@ const variants: Record<string, Variant> = {
 
 export default function AxAutomationPortfolio({variant}: {variant?: string}) {
   const v = variant ? variants[variant] : undefined;
-  const showTeam = !v || !!v.team;
+  const netform = variant === 'netform';
+  const showTeam = !v || !!v.team || netform;
   const dev = !!v?.dev;
   useEffect(() => { document.title = v ? `민사빈 | ${v.company} ${v.position}` : '민사빈 | AX Developer'; }, [v]);
 
@@ -299,7 +306,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           {dev ? <nav aria-label="목차">
             <a href="#workhelper">WorkHelper</a><a href="#moa">MOA</a><a href="#way">AI와 개발</a><a href="#automation">자동화</a><a href="#contact">연락처</a>
           </nav> : <nav aria-label="목차">
-            <a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a><a href="#jobs">공고</a><a href="#ai">AI 소식</a><a href="#way">일하는 방식</a><a href="#moa">MOA</a>
+            {(!v || netform) && <a href="#erp">ERP</a>}{!netform && <a href="#week">한 주</a>}{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!netform && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
           </nav>}
           <a className="axb-cta" href={v?.resume ?? documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -309,7 +316,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         {/* 소개 */}
         <section className="axb-wrap axb-intro" id="about">
           <div>
-            <p className="axb-role">{v ? `${v.company} · ${v.position} 지원` : 'AX Developer · 업무 자동화'}</p>
+            <p className="axb-role">AX Developer · 업무 자동화</p>
             <h1>민사빈</h1>
           </div>
           <div className="axb-intro-copy">
@@ -319,7 +326,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
               : 'React와 Next.js로 자료를 정리해 주는 AI 서비스 MOA를 만들며 Codex에 작업 규칙과 완료 기준을 넘기는 방법을 익혔습니다.'}</p>
             {dev
               ? <p>문제가 생기면 먼저 같은 조건으로 재현하고, 요청·응답과 데이터를 따라가 원인을 찾습니다. 고친 뒤에는 같은 조건으로 다시 재서 확인하고, 반복되는 확인과 일은 스크립트·규칙·skill로 남겨 다음에도 쓰게 합니다.</p>
-              : <p>지금은 수업 정리, 공고 확인, AI 소식 찾기를 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>}
+              : <p>엑셀 업무를 프로그램으로 옮기고, 사내 신청·조회 화면을 팀 API에 연결했습니다. 수업 정리는 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>}
           </div>
           {dev ? <dl className="axb-stack">
             <div><dt>프론트엔드</dt><dd>TypeScript, React, Next.js, Tailwind, URL 상태, 컴포넌트·훅 설계</dd></div>
@@ -332,7 +339,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <div><dt>업무 자동화</dt><dd>n8n, 브라우저 자동화, RSS·API 연동, Discord 웹훅</dd></div>
             <div><dt>AI 활용</dt><dd>Codex, Claude Code, OpenAI API, 하네스, 서브에이전트, MCP, 스킬, 훅, Orca</dd></div>
           </dl>}
-          {v && !v.hideFit && <div className="axb-fit">
+          {v && !v.hideFit && !netform && <div className="axb-fit">
             <h2>{v.position} 공고와 맞닿는 경험</h2>
             <ol>{v.fits.map(fit => <li key={fit.need}><p className="need">{fit.need}</p><p className="have">{fit.have}</p><a href={fit.href}>사례 보기 →</a></li>)}</ol>
             {v.note && <p className="axb-fit-note">{v.note}</p>}
@@ -351,14 +358,14 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         </section>}
 
         {/* 한 주 */}
-        {!dev && <section className="axb-wrap axb-week" id="week">
+        {!dev && !netform && <section className="axb-wrap axb-week" id="week">
           <h2>점 하나가 10분입니다.<br />제 한 주는 이만큼이었습니다.</h2>
           <p className="axb-sub">검은 점이 손으로 하던 한 주입니다. 잠시 뒤 자동화가 가져간 점이 꺼지고 제가 지금도 쓰는 시간만 남으며, 이 모습이 반복됩니다.</p>
           <WeekBoard />
         </section>}
 
         {/* 일하는 순서 */}
-        {!dev && <section className="axb-wrap axb-order">
+        {!dev && !netform && <section className="axb-wrap axb-order">
           <h2>불편에서 운영까지</h2>
           <ol>
             <li><h3>불편 찾기</h3><p>매일 손으로 반복하던 일과 걸리는 시간을 적습니다. 건당 시간 × 횟수가 큰 일부터 바꿉니다.</p><a href="#til">학습 기록 주 12시간 30분 →</a></li>
@@ -367,6 +374,8 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <li><h3>기록으로 고치기</h3><p>실행마다 시간과 오류를 남기고, 반복되는 문제는 검사와 테스트로 옮깁니다.</p><a href="#til-issues">규칙 검사기 →</a></li>
           </ol>
         </section>}
+
+        {SHOW_ERP && (!v || netform) && <section className="axb-case" id="erp"><div className="axb-wrap ax-project-content" dangerouslySetInnerHTML={{__html: erpContent}} /></section>}
 
         {/* WorkHelper (팀 프로젝트) */}
         {showTeam && <section className="axb-case axb-moa" id="workhelper">
@@ -383,17 +392,18 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <div className="axb-case-dots"><Dots n={41} keep={8} /><p>1인 한 주 <b>410분</b> → <b className="me">75분</b> · 보고서·회의록·공지를 직접 쓰던 시간이, 메모를 넣고 AI 초안을 검토하는 시간으로 줄어듭니다. 5시간 35분, 약 82% 단축 (발표 자료의 가정 계산)</p></div>
             <div className="axb-moa-body">
               {dev ? <dl className="axb-moa-facts">
-                <div><dt>RAG · 규정 답변</dt><dd>규정·복리후생 문서를 조항·FAQ 단위로 나눠 검색(상위 4개·유사도 0.3 이상) · “찾을 수 없음”만 하던 AI가 <b>조항 출처를 붙여 답하고</b>, 규정 밖 질문은 거절</dd></div>
+                <div><dt>RAG · 규정 답변</dt><dd>규정·복리후생 문서를 조항·FAQ 단위로 나눠 검색(상위 4개·유사도 0.35 이상) · “찾을 수 없음”만 하던 AI가 <b>조항 출처를 붙여 답하고</b>, 규정 밖 질문은 거절</dd></div>
                 <div><dt>Tool · 내 데이터</dt><dd>내 연차·휴가·비품 현황은 Tool 3개가 DB에서 조회 · 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 답변</dd></div>
                 <div><dt>인증 · 토큰 재발급</dt><dd>401 → Refresh Token 재발급 → 재전송을 만들고, 로그인 세션 ID로 <b>이전 직원의 요청이 다음 직원 토큰으로 재전송되지 않게</b> 막음 (CodeRabbit Major 대응)</dd></div>
                 <div><dt>관리자 달력</dt><dd>기간을 하루씩 펼치던 집계를 보이는 날짜·구간 비교로 바꿔, 9999년까지의 병가 1건이 만들던 <b>약 291만 개 날짜 항목</b>을 없앰 (CodeRabbit 보안 Major 대응)</dd></div>
                 <div><dt>문서 자동화 (팀)</dt><dd>업무 메모로 보고서·회의록·공지 초안을 만들고 사람이 검토해 저장 · 1인 한 주 <b>410분 → 75분</b> (발표 자료의 가정 계산)</dd></div>
               </dl> : <dl className="axb-moa-facts">
-                <div><dt>AI 연동 (팀)</dt><dd>규정은 RAG로 답합니다. 기본 분할기 대신 <b>조항·FAQ 질문 단위로 나누는 분할기</b>를 만들어 조각마다 '장 › 조' 제목을 붙였고, 규정·복리후생 문서만 검색(상위 4개·유사도 0.3 이상)해 <b>출처와 함께</b> 답합니다. 같은 문서를 다시 올리면 이전 조각을 지우고 바꿔 넣습니다. 내 연차·휴가·비품 현황은 Tool 3개가 답하고, 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
+                <div><dt>AI 연동 (팀)</dt><dd>규정은 RAG로 답합니다. 기본 분할기 대신 <b>조항·FAQ 질문 단위로 나누는 분할기</b>를 만들어 조각마다 '장 › 조' 제목을 붙였고, 규정·복리후생 문서만 검색(상위 4개·유사도 0.35 이상)해 <b>출처와 함께</b> 답합니다. 같은 문서를 다시 올리면 이전 조각을 지우고 바꿔 넣습니다. 내 연차·휴가·비품 현황은 Tool 3개가 답하고, 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
                 <div><dt>API 테스트 자동화</dt><dd>API 38개 항목을 스크립트로 실행하고 결과 화면을 캡처해 문서에 붙입니다. 토큰·비밀번호·인증 코드는 가린 뒤 저장하고, 실제 값이 남아 있으면 저장을 멈춥니다. <b>38개 항목 통과</b></dd></div>
               </dl>}
               <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
             </div>
+            <div className="ax-project-content" dangerouslySetInnerHTML={{__html: workhelperDetails}} />
             <div className="axb-issues">
               <h3 className="axb-issues-title">화면을 백엔드·AI와 연결하며 부딪힌 문제</h3>
               <Pair title="AI 도우미가 규정을 하나도 찾지 못했습니다"
@@ -450,7 +460,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         </section>
 
         {/* 공고 브리핑 */}
-        <section className="axb-case" id="jobs">
+        {!netform && <section className="axb-case" id="jobs">
           <div className="axb-wrap">
             <header className="axb-case-head">
               <div><h2>사람인·잡코리아<br />아침 공고 브리핑</h2><p className="axb-state">운영 중 · 매일 08:30 · n8n · 브라우저 자동화 · Codex(JSON 스키마) · Discord</p></div>
@@ -475,10 +485,10 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                   body: <pre className="axb-pre dark">{'10:12  로그인 → 따라잡기\n10:12  공고   '}<span className="ok">실행</span>{'\n10:21  AI     '}<span className="ok">앞 단계 끝나고 실행</span>{'\n내일   '}<span className="dim">오늘 이미 보냄 → 건너뜀</span></pre>}} />
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* AI 소식 */}
-        <section className="axb-case" id="ai">
+        {!netform && <section className="axb-case" id="ai">
           <div className="axb-wrap">
             <header className="axb-case-head">
               <div><h2>AI 소식<br />아침 브리핑</h2><p className="axb-state">운영 중 · 매일 09:00 · RSS 11곳 · Codex(JSON 스키마) · Discord</p></div>
@@ -498,15 +508,9 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                   body: <pre className="axb-pre dark">{'topic?id=3896&utm_source=rss\n'}<span className="ok">{'→ topic?id=3896'}</span>{'\narticleView.html?idxno=1041\n'}<span className="ok">{'→ 그대로'}</span>{'\n\n'}<span className="ok">하루 후보 40건</span></pre>}} />
             </div>
           </div>
-        </section>
+        </section>}
 
         </>}
-
-        {/* ERP 자리 */}
-        {SHOW_ERP && <section className="axb-wrap axb-next" id="erp">
-          <h2>수출 주문서를 ERP로</h2>
-          <p>주문서 추출 → 품목·거래처 대조 → ERP 등록 → 부서별 과제 배분 → 담당자 승인. 작업을 마치면 이 자리에 같은 형식으로 들어갑니다.</p>
-        </section>}
 
         {/* 일하는 방식 */}
         <section className="axb-case axb-way" id="way">
@@ -515,10 +519,10 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
               <div><h2>{dev ? <>AI 에이전트와<br />개발하는 방식</> : 'AI와 일하는 방식'}</h2><p className="axb-state">하네스 · 스킬 · 서브에이전트 · MCP · 훅 · Orca</p></div>
               <p>{dev
                 ? <>Claude Code·Codex로 구현할 때는 <b>완료 기준을 먼저 문서와 검사로</b> 남기고, 결과는 다른 에이전트의 검토와 테스트, 원문 대조로 제가 직접 확인합니다.</>
-                : <>AI에 일을 맡길 때는 <b>무엇을 지켜야 하는지 먼저 문서와 검사로</b> 남깁니다. 자동화 세 개와 MOA 개발에서 같은 방식을 썼습니다.</>}</p>
+                : <>AI에 일을 맡길 때는 <b>무엇을 지켜야 하는지 먼저 문서와 검사로</b> 남깁니다. ERP·WorkHelper·자동화 개발에서 같은 방식을 썼습니다.</>}</p>
             </header>
             <div className="axb-tools">
-              <article><h3>하네스 · AGENTS.md</h3><p>참고할 자료, 작성 규칙, 검사 순서를 적어 AI가 매번 같은 기준으로 일하게 합니다. 학습 기록은 재료 범위와 형식을, MOA는 요구사항·설계·테스트 전략을 연결했습니다.</p>
+              <article><h3>하네스 · AGENTS.md</h3><p>참고할 자료, 작성 규칙, 검사 순서를 적어 AI가 매번 같은 기준으로 일하게 합니다. 학습 기록은 재료 범위와 형식을, ERP는 재고·발주 계산과 확인 규칙을 연결했습니다.</p>
                 <pre className="axb-pre">{'## 재료 수집과 규칙 검사\n- make: manifest를 만들고 그 재료만 쓴다\n- 재료가 없으면 지어내지 않는다\n- 저장 뒤 til-lint 실행, 오류는 한 번 고쳐 쓴다'}</pre></article>
               <article><h3>출력 스키마</h3><p>AI의 답을 정해진 JSON 형식으로만 받습니다. 날마다 답의 모양이 달라지지 않아 공고끼리 비교하고 그대로 디스코드에 보낼 수 있습니다.</p>
                 <pre className="axb-pre">{'{ "uid": "...", "score": 0~100,\n  "reasons": [최대 3개],\n  "gaps": [최대 2개],\n  "docs": "AX | 프론트엔드" }'}</pre></article>
@@ -530,7 +534,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>
         </section>
 
-        {!dev && moaSection}
+        {!dev && !netform && moaSection}
 
         {/* 개발판: 자동화 요약 */}
         {dev && <section className="axb-case axb-way" id="automation">
@@ -553,7 +557,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         </section>}
 
         {/* 계산 */}
-        {!dev && <section className="axb-wrap axb-team">
+        {!dev && !netform && <section className="axb-wrap axb-team">
           <div>
             <h2>여러분 팀의 반복 업무도<br />같은 방법으로 셉니다</h2>
             <p>무엇부터 자동화할지는 건당 시간과 한 주 횟수로 정했습니다. 값을 바꿔 팀에서 반복되는 일을 넣어 보세요.</p>
