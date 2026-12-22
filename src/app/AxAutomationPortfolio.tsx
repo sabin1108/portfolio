@@ -429,6 +429,18 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
               </dl>}
               <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
             </div>
+            {netform && (
+              <section id="workhelper-tests" className="ax-project-content" aria-labelledby="wh-tests-title">
+                <h3 id="wh-tests-title" className="axb-issues-title">RAG·Tool 연동 검증</h3>
+                <p className="module-note">제가 관리자 API로 누락된 규정 문서 3개를 등록하자 이전에 답을 찾지 못한 질문 5개에 모두 답변이 나왔습니다. 아래는 팀이 별도로 진행한 연동 테스트 결과입니다.</p>
+                <div className="axb-tools module-three">
+                  <article><h3>API 요청 6건 모두 성공</h3><p>팀의 로컬 테스트에서 질문 6개에 대한 응답과 서버 로그를 대조했습니다. 평균 응답 시간은 4.42초였습니다.</p></article>
+                  <article><h3>Tool 호출 5회 모두 성공</h3><p>잔여 연차, 최근 휴가 신청, 비품 신청을 조회했습니다. 다른 직원의 연봉을 묻자 Tool을 호출하지 않고 답변을 거절했습니다.</p></article>
+                  <article><h3>답변 6개 중 5개 통과</h3><p>나머지 1개는 부분 통과였습니다. 휴가 시작일을 알려주지 않았는데도 신청 마감일을 수요일로 단정했습니다.</p></article>
+                </div>
+                <p className="module-note">팀 테스트 기준 · 2026년 12월 18일 로컬 환경 · AI 모듈 연동 명세서 8.2</p>
+              </section>
+            )}
             <div className="ax-project-content" dangerouslySetInnerHTML={{__html: workhelperDetails}} />
             <div className="axb-issues">
               <h3 className="axb-issues-title">화면을 백엔드·AI와 연결하며 부딪힌 문제</h3>
