@@ -401,7 +401,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 <Dots n={9} keep={1} />
                 <p>수작업 <b>60~90분</b> → 검토 포함 <b className="me">약 10분</b> · <span style={{whiteSpace: 'nowrap'}}>1회 <b>약 50~80분 절약</b> (약 83~89% 단축)</span></p>
               </div>
-              <p className="module-note">거래처에서 받은 파일이 많을 때, 15년 경력의 담당자가 같은 분량을 처리하는 데 걸린 대략적인 시간입니다. 자동화 후에는 원본과 점검표를 대조하는 일이 남았습니다. (점 1개당 10분, 수작업 90분 기준)</p>
+              <p className="module-note">거래처에서 받은 파일이 많을 때, 15년 경력의 담당자가 같은 분량을 처리하는 데 걸린 시간입니다. 자동화 후에는 원본과 점검표를 대조하는 일이 남았습니다. (점 1개당 10분, 수작업 90분 기준)</p>
               <div dangerouslySetInnerHTML={{__html: erpContent}} />
             </div>
           </section>
@@ -419,26 +419,30 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 <p className="axb-links-note">시연용 직원 계정으로 바로 로그인됩니다. 데모에서는 AI 답변이 일시적으로 제한될 수 있습니다.</p></div>
               <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>프론트 기반과 공통 컴포넌트, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
             </header>
-            <div className="axb-case-dots"><Dots n={41} keep={8} /><p>1인 한 주 <b>410분</b> → <b className="me">75분</b> · 보고서·회의록·공지를 직접 쓰던 시간이, 메모를 넣고 AI 초안을 검토하는 시간으로 줄어듭니다. 5시간 35분, 약 82% 단축 (발표 자료의 가정 계산)</p></div>
+            <div className="axb-case-dots">
+              <div className="axb-dots" aria-hidden="true">{Array.from({length: 8}, (_, i) => <i key={i} className="keep" />)}</div>
+              <p>팀 채팅 평가 <b className="me">8/8 통과</b> · 규정 답변과 출처 5건, 답변 거절 2건, 업무 외 질문 안내 1건</p>
+            </div>
             <div className="axb-moa-body">
               {dev ? <dl className="axb-moa-facts">
                 <div><dt>RAG · 규정 답변</dt><dd>규정·복리후생 문서를 조항·FAQ 단위로 나눠 검색(상위 4개·유사도 0.35 이상) · “찾을 수 없음”만 하던 AI가 <b>조항 출처를 붙여 답하고</b>, 규정 밖 질문은 거절</dd></div>
                 <div><dt>Tool · 내 데이터</dt><dd>내 연차·휴가·비품 현황은 Tool 3개가 DB에서 조회 · 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 답변</dd></div>
                 <div><dt>인증 · 토큰 재발급</dt><dd>401 → Refresh Token 재발급 → 재전송을 만들고, 로그인 세션 ID로 <b>이전 직원의 요청이 다음 직원 토큰으로 재전송되지 않게</b> 막음 (CodeRabbit Major 대응)</dd></div>
                 <div><dt>관리자 달력</dt><dd>기간을 하루씩 펼치던 집계를 보이는 날짜·구간 비교로 바꿔, 9999년까지의 병가 1건이 만들던 <b>약 291만 개 날짜 항목</b>을 없앰 (CodeRabbit 보안 Major 대응)</dd></div>
-                <div><dt>문서 자동화 (팀)</dt><dd>업무 메모로 보고서·회의록·공지 초안을 만들고 사람이 검토해 저장 · 1인 한 주 <b>410분 → 75분</b> (발표 자료의 가정 계산)</dd></div>
+                <div><dt>문서 자동화 (팀)</dt><dd>업무 메모로 보고서·회의록·공지 초안을 만들고 사람이 검토해 저장</dd></div>
               </dl> : <dl className="axb-moa-facts">
-                <div><dt>AI 연동 (팀)</dt><dd>규정은 RAG로 답합니다. 기본 분할기 대신 <b>조항·FAQ 질문 단위로 나누는 분할기</b>를 만들어 조각마다 '장 › 조' 제목을 붙였고, 규정·복리후생 문서만 검색(상위 4개·유사도 0.35 이상)해 <b>출처와 함께</b> 답합니다. 같은 문서를 다시 올리면 이전 조각을 지우고 바꿔 넣습니다. 내 연차·휴가·비품 현황은 Tool 3개가 답하고, 직원 ID는 로그인 토큰에서만 꺼내 <b>본인 데이터만</b> 조회합니다. 빈 질문·500자 초과·1분 5회 초과는 AI를 부르기 전에 막습니다.</dd></div>
+                <div><dt>화면 개발 · 7인 팀</dt><dd>팀은 <b>컴포넌트 67개로 화면 13개</b>를 구성했습니다. 저는 공통 컴포넌트와 로그인, 신청, 관리자 승인 화면을 맡았습니다.</dd></div>
+                <div><dt>AI 연동 · 팀</dt><dd>규정 질문에는 관련 조항과 출처를 보여줍니다. 연차와 휴가·비품 신청 내역은 로그인한 직원의 정보만 조회합니다.</dd></div>
                 <div><dt>API 테스트 자동화</dt><dd>API 38개 항목을 스크립트로 실행하고 결과 화면을 캡처해 문서에 붙입니다. 토큰·비밀번호·인증 코드는 가린 뒤 저장하고, 실제 값이 남아 있으면 저장을 멈춥니다. <b>38개 항목 통과</b></dd></div>
               </dl>}
               <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
             </div>
-            {focused && (
+            {(!v || focused) && (
               <section id="workhelper-tests" className="ax-project-content" aria-labelledby="wh-tests-title">
                 <h3 id="wh-tests-title" className="axb-issues-title">RAG·Tool 연동 검증</h3>
-                <p className="module-note">제가 관리자 API로 누락된 규정 문서 3개를 등록하자 이전에 답을 찾지 못한 질문 5개에 모두 답변이 나왔습니다. 아래는 팀이 별도로 진행한 연동 테스트 결과입니다.</p>
+                <p className="module-note">채팅 평가 8문항과 별도로, 팀은 질문 6개에 대한 답변과 서버 로그를 대조해 규정 검색과 개인별 업무 조회가 어떻게 실행됐는지 확인했습니다.</p>
                 <div className="axb-tools module-three">
-                  <article><h3>API 요청 6건 모두 성공</h3><p>팀의 로컬 테스트에서 질문 6개에 대한 응답과 서버 로그를 대조했습니다. 평균 응답 시간은 4.42초였습니다.</p></article>
+                  <article><h3>API 요청 6건 모두 성공</h3><p>로컬 환경에서 질문 6개에 답하는 데 한 건당 평균 4.42초가 걸렸습니다.</p></article>
                   <article><h3>Tool 호출 5회 모두 성공</h3><p>잔여 연차, 최근 휴가 신청, 비품 신청을 조회했습니다. 다른 직원의 연봉을 묻자 Tool을 호출하지 않고 답변을 거절했습니다.</p></article>
                   <article><h3>답변 6개 중 5개 통과</h3><p>나머지 1개는 부분 통과였습니다. 휴가 시작일을 알려주지 않았는데도 신청 마감일을 수요일로 단정했습니다.</p></article>
                 </div>

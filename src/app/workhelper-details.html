@@ -2,7 +2,10 @@
  <header class="axb-case-head"><div><h2>규정은 문서에서,<br>내 업무 정보는 DB에서</h2><p class="axb-state">팀 구현 구조 · RAG · Tool Calling · 입력·호출 제어</p></div><p>사내 규정에 근거해 답하는 질문과, 로그인한 직원의 현재 정보를 조회하는 질문을 한 화면에서 다룹니다. 저는 프론트 기반·인증·신청·승인·문서관리 화면을 맡았고, RAG·Tool의 서버 구현은 AI·백엔드 담당 팀원이 맡았습니다.</p></header>
  <div class="axb-tools module-three"><article><h3>RAG · 출처가 있는 규정 답변</h3><p>조항·FAQ 단위로 문서를 나누고 장·조 제목을 붙입니다. 규정·복리후생 컬렉션만 검색하며 기본 설정은 상위 4개·유사도 0.35입니다. 근거가 없으면 인사팀 문의를 안내합니다.</p></article><article><h3>Tool · 본인 정보 조회 3종</h3><p>잔여 연차, 최근 휴가 신청, 최근 비품 신청을 DB에서 조회합니다. 직원 ID는 인증 정보에서 ToolContext로 전달하고 모델의 입력 인자로 받지 않습니다. 신청 내역은 최근 5건으로 제한합니다.</p></article><article><h3>AI 호출 전 비용·입력 제어</h3><p>빈 질문·500자 초과를 먼저 검증합니다. 기본값은 직원별 분당 5회·전체 분당 20회이며 초과 시 429와 재시도 안내를 반환합니다. 한도는 서버 인스턴스 메모리에서 관리합니다.</p></article></div>
  <figure class="module-figure module-chat"><a href="/media/ax-projects/workhelper-chat.png" target="_blank" rel="noopener" aria-label="WorkHelper AI 도우미의 추천 질문과 잔여 연차 요약 원본 보기 (새 탭)"><img src="/media/ax-projects/workhelper-chat.png" alt="WorkHelper AI 도우미의 추천 질문과 잔여 연차 요약"></a><figcaption>직원 데모 · 규정과 개인 업무별 추천 질문, 잔여 연차 요약, 질문당 500자 제한 <a href="/media/ax-projects/workhelper-chat.png" target="_blank" rel="noopener">원본 보기 ↗</a></figcaption></figure>
- <div class="axb-moa-facts module-wide"><div><dt>연동하며 확인한 문제와 결과</dt><dd>규정 질문이 모두 “찾을 수 없습니다”로 돌아와 요청·응답과 문서 적재 상태를 확인했습니다. 비어 있던 벡터 DB에 관리자 API로 문서를 넣고, 팀원이 분할기를 수정한 뒤 질문별 답변과 출처를 함께 확인했습니다.</dd></div></div>
+ <dl class="axb-moa-facts module-wide">
+   <div><dt>팀의 검색 개선 · 경조사 규정이 상위 4개 밖에서 1순위로</dt><dd>문서를 500토큰씩 자르자 제7조의 경조사 표가 중간에서 끊겼습니다. AI 담당 팀원이 조항과 FAQ 질문 단위로 나누면서 문서 조각은 17개에서 59개로 늘었습니다. 규정 질문 5개 모두 해당 조항이 검색 1순위에 올랐습니다.</dd></div>
+   <div><dt>“안녕하세요”에도 규정이 검색된 이유</dt><dd>인사말의 유사도는 0.306으로 기존 기준 0.30을 넘었습니다. 팀이 평가한 규정 질문의 최고 점수는 문항별로 0.455~0.562, 업무 외 질문은 0.231~0.306이었습니다. 두 범위를 구분할 수 있도록 검색 기준을 <b>0.35</b>로 높였습니다.</dd></div>
+ </dl>
 </section>
 <section class="module-page" data-title="WorkHelper · 화면 상태·입력·기술 선택">
  <header class="axb-case-head"><div><h2>조회와 신청이<br>사용자의 현재 상태를 따르도록</h2><p class="axb-state">본인 구현 · 프론트 공통 구조 · API 연동 · 예외 처리</p></div><p>사내 업무 화면은 지금 로그인한 직원과 최신 처리 상태를 보여줘야 합니다. 계정 전환, 늦은 응답, 중복 기간, 큰 날짜 범위처럼 정상 화면만 확인해서는 놓치기 쉬운 조건을 다뤘습니다.</p></header>
