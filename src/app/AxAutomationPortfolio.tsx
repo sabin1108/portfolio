@@ -375,7 +375,19 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </ol>
         </section>}
 
-        {SHOW_ERP && (!v || netform) && <section className="axb-case" id="erp"><div className="axb-wrap ax-project-content" dangerouslySetInnerHTML={{__html: erpContent}} /></section>}
+        {SHOW_ERP && (!v || netform) && (
+          <section className="axb-case" id="erp">
+            <div className="axb-wrap ax-project-content">
+              <header className="axb-case-head"><div><h2>엑셀 기반 ERP<br />자재관리 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 따른 발주 검토본과 오류 점검표를 만듭니다.</p></header>
+              <div className="axb-case-dots">
+                <Dots n={9} keep={1} />
+                <p>수작업 <b>60~90분</b> → 검토 포함 <b className="me">약 10분</b> · <span style={{whiteSpace: 'nowrap'}}>1회 <b>약 50~80분 절약</b> (약 83~89% 단축)</span></p>
+              </div>
+              <p className="module-note">거래처에서 받은 파일이 많을 때, 15년 경력의 담당자가 같은 분량을 처리하는 데 걸린 대략적인 시간입니다. 자동화 후에는 원본과 점검표를 대조하는 일이 남았습니다. (점 1개당 10분, 수작업 90분 기준)</p>
+              <div dangerouslySetInnerHTML={{__html: erpContent}} />
+            </div>
+          </section>
+        )}
 
         {/* WorkHelper (팀 프로젝트) */}
         {showTeam && <section className="axb-case axb-moa" id="workhelper">
