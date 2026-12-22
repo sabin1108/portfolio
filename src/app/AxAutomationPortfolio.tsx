@@ -386,7 +386,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                   <a className="primary" href="https://frontend-production-bf3c5a27.up.railway.app/demo" target="_blank" rel="noreferrer">데모 열기 ↗</a>
                   <a href="https://github.com/AM07Mini2-Team3/AM07_mini2_team3" target="_blank" rel="noreferrer">GitHub ↗</a>
                 </p>
-                <p className="axb-links-note">데모는 시연용 직원 계정으로 바로 로그인됩니다</p></div>
+                <p className="axb-links-note">시연용 직원 계정으로 바로 로그인됩니다. 데모에서는 AI 답변이 일시적으로 제한될 수 있습니다.</p></div>
               <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>프론트 기반과 공통 컴포넌트, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
             </header>
             <div className="axb-case-dots"><Dots n={41} keep={8} /><p>1인 한 주 <b>410분</b> → <b className="me">75분</b> · 보고서·회의록·공지를 직접 쓰던 시간이, 메모를 넣고 AI 초안을 검토하는 시간으로 줄어듭니다. 5시간 35분, 약 82% 단축 (발표 자료의 가정 계산)</p></div>
