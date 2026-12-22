@@ -88,13 +88,13 @@ const aiScenes: Scene[] = [
 
 /* ---------- 한 주 점판: 손으로 하던 한 주 → 자동화 뒤를 반복 ---------- */
 
-function WeekBoard() {
+function WeekBoard({briefingPath}: {briefingPath: string}) {
   const ref = useRef<HTMLDivElement>(null);
   const after = useLoop(ref);
   const rows = [
     {href: '#til', name: '학습 기록', sub: '평일 18:05 · 한 편 2~3시간', n: 75, keep: 4, keepTbd: false, before: '12시간 30분', now: '35분 + 검토'},
-    {href: '#jobs', name: '공고 브리핑', sub: '매일 08:30 · 하루 2~3시간 → 30분', n: 75, keep: 15, keepTbd: false, before: '12시간 30분', now: '2시간 30분'},
-    {href: '#ai', name: 'AI 소식', sub: '매일 09:00 · 하루 1시간 30분 → 10분', n: 45, keep: 5, keepTbd: false, before: '7시간 30분', now: '50분'},
+    {href: briefingPath + '#jobs', name: '공고 브리핑', sub: '매일 08:30 · 하루 2~3시간 → 30분', n: 75, keep: 15, keepTbd: false, before: '12시간 30분', now: '2시간 30분'},
+    {href: briefingPath + '#ai', name: 'AI 소식', sub: '매일 09:00 · 하루 1시간 30분 → 10분', n: 45, keep: 5, keepTbd: false, before: '7시간 30분', now: '50분'},
   ];
   return (
     <div ref={ref} className={'axb-board' + (after ? ' is-after' : '')}>
@@ -256,9 +256,23 @@ const variants: Record<string, Variant> = {
 export default function AxAutomationPortfolio({variant}: {variant?: string}) {
   const v = variant ? variants[variant] : undefined;
   const netform = variant === 'netform';
+  const briefingPath = netform ? '/ax' : '';
   const showTeam = !v || !!v.team || netform;
   const dev = !!v?.dev;
   useEffect(() => { document.title = v ? `민사빈 | ${v.company} ${v.position}` : '민사빈 | AX Developer'; }, [v]);
+
+  useEffect(() => {
+    // AX routes mount after the browser's initial fragment navigation.
+    const hash = window.location.hash;
+    const section = document.getElementById(hash.slice(1));
+    if (!section) return;
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>('.ax-project-content img'));
+    Promise.allSettled([document.fonts.ready, ...images.map(image => image.decode())]).then(() => {
+      if (section.isConnected && window.location.hash === hash && window.scrollY === 0) {
+        section.scrollIntoView({behavior: 'instant'});
+      }
+    });
+  }, []);
 
   const moaSection = (
     <section className="axb-case axb-moa" id="moa">
@@ -306,7 +320,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           {dev ? <nav aria-label="목차">
             <a href="#workhelper">WorkHelper</a><a href="#moa">MOA</a><a href="#way">AI와 개발</a><a href="#automation">자동화</a><a href="#contact">연락처</a>
           </nav> : <nav aria-label="목차">
-            {(!v || netform) && <a href="#erp">ERP</a>}{!netform && <a href="#week">한 주</a>}{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!netform && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
+            {(!v || netform) && <a href="#erp">ERP</a>}<a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!netform && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
           </nav>}
           <a className="axb-cta" href={v?.resume ?? documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -358,18 +372,18 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         </section>}
 
         {/* 한 주 */}
-        {!dev && !netform && <section className="axb-wrap axb-week" id="week">
+        {!dev && <section className="axb-wrap axb-week" id="week">
           <h2>점 하나가 10분입니다.<br />제 한 주는 이만큼이었습니다.</h2>
           <p className="axb-sub">검은 점이 손으로 하던 한 주입니다. 잠시 뒤 자동화가 가져간 점이 꺼지고 제가 지금도 쓰는 시간만 남으며, 이 모습이 반복됩니다.</p>
-          <WeekBoard />
+          <WeekBoard briefingPath={briefingPath} />
         </section>}
 
         {/* 일하는 순서 */}
-        {!dev && !netform && <section className="axb-wrap axb-order">
+        {!dev && <section className="axb-wrap axb-order">
           <h2>불편에서 운영까지</h2>
           <ol>
             <li><h3>불편 찾기</h3><p>매일 손으로 반복하던 일과 걸리는 시간을 적습니다. 건당 시간 × 횟수가 큰 일부터 바꿉니다.</p><a href="#til">학습 기록 주 12시간 30분 →</a></li>
-            <li><h3>역할 나누기</h3><p>확실한 조건은 규칙, 판단은 AI, 되돌리기 어려운 결정은 사람에게 둡니다.</p><a href="#jobs">공고 브리핑 →</a></li>
+            <li><h3>역할 나누기</h3><p>확실한 조건은 규칙, 판단은 AI, 되돌리기 어려운 결정은 사람에게 둡니다.</p><a href={briefingPath + '#jobs'}>공고 브리핑 →</a></li>
             <li><h3>매일 돌리기</h3><p>작게 완성해 실제 일정에 올리고, PC가 꺼져 놓친 실행도 따라잡게 합니다.</p><a href="#way">운영 구조 →</a></li>
             <li><h3>기록으로 고치기</h3><p>실행마다 시간과 오류를 남기고, 반복되는 문제는 검사와 테스트로 옮깁니다.</p><a href="#til-issues">규칙 검사기 →</a></li>
           </ol>
