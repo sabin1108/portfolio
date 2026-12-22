@@ -244,19 +244,18 @@ const variants: Record<string, Variant> = {
   },
   cssharing: {
     company: '씨에스쉐어링', position: 'AX본부 주니어 개발자',
-    lead: 'LLM으로 업무 자동화 파일럿을 직접 만들어 운영하고, AI 코딩 도구에 규칙과 검사를 붙여 개발 생산성을 높여 왔습니다.',
-    fits: [
-      {need: 'AI 적용 PoC, LLM API 업무 자동화 파일럿', have: 'Codex(LLM)를 JSON 스키마 출력으로 묶은 자동화 3개를 매일 운영하고, MOA에서 OpenAI API로 근거 기반 답변을 만들었습니다', href: '#week'},
-      {need: 'AI 코딩 어시스턴트 활용 개발', have: 'Codex·Claude Code에 하네스, 스킬, 서브에이전트, 독립 검토를 붙여 개발했습니다', href: '#way'},
-      {need: 'React·Java Spring, RDBMS', have: 'React·Next.js와 PostgreSQL(Prisma)로 MOA를 만들었고, LG CNS 과정에서 Spring Boot·JPA·Spring AI를 실습하고 있습니다', href: '#moa'},
-    ],
+    lead: '재고 반영부터 발주 검토까지 60~90분 걸리던 일을 약 10분으로 줄였습니다.',
+    team: true, hideFit: true, fits: [],
+    resume: '/documents/applications/cssharing/민사빈_씨에스쉐어링_이력서.pdf',
   },
 };
 
 export default function AxAutomationPortfolio({variant}: {variant?: string}) {
   const v = variant ? variants[variant] : undefined;
   const netform = variant === 'netform';
-  const briefingPath = netform ? '/ax' : '';
+  const cssharing = variant === 'cssharing';
+  const focused = netform || cssharing;
+  const briefingPath = focused ? '/ax' : '';
   const showTeam = !v || !!v.team || netform;
   const dev = !!v?.dev;
   useEffect(() => { document.title = v ? `민사빈 | ${v.company} ${v.position}` : '민사빈 | AX Developer'; }, [v]);
@@ -294,6 +293,10 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </dl>}
           <WorkScreen title="MOA · 받은 자료" note="가상 자료 · 저절로 재생" scenes={moaScenes} tall interval={3600} />
         </div>
+        {cssharing && <div className="axb-tools">
+          <article><h3>한 요청의 사용량은 한 번만 기록</h3><p>OpenAI API 요청별로 모델과 토큰 사용량을 기록했습니다. PostgreSQL에서 작업 공간 ID와 요청 ID를 묶어 고유 제약을 걸었습니다. 같은 작업 공간에서 요청 ID가 같으면 두 번째 기록은 저장되지 않습니다.</p></article>
+          <article><h3>현재 작업 공간의 최근 50건 조회</h3><p>Prisma로 작업 공간을 먼저 한정하고 생성 시각의 내림차순으로 최근 50건을 조회합니다. 이 조회 조건과 정렬 순서에 맞춰 작업 공간 ID와 생성 시각에 복합 인덱스를 만들었습니다.</p></article>
+        </div>}
         {dev && <div className="axb-issues">
           <h3 className="axb-issues-title">만들며 부딪힌 문제</h3>
           <Pair title="같은 설정과 PDF를 매번 다시 읽었습니다"
@@ -320,7 +323,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           {dev ? <nav aria-label="목차">
             <a href="#workhelper">WorkHelper</a><a href="#moa">MOA</a><a href="#way">AI와 개발</a><a href="#automation">자동화</a><a href="#contact">연락처</a>
           </nav> : <nav aria-label="목차">
-            {(!v || netform) && <a href="#erp">ERP</a>}<a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!netform && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
+            {(!v || focused) && <a href="#erp">ERP</a>}<a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!focused && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
           </nav>}
           <a className="axb-cta" href={v?.resume ?? documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -340,6 +343,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
               : 'React와 Next.js로 자료를 정리해 주는 AI 서비스 MOA를 만들며 Codex에 작업 규칙과 완료 기준을 넘기는 방법을 익혔습니다.'}</p>
             {dev
               ? <p>문제가 생기면 먼저 같은 조건으로 재현하고, 요청·응답과 데이터를 따라가 원인을 찾습니다. 고친 뒤에는 같은 조건으로 다시 재서 확인하고, 반복되는 확인과 일은 스크립트·규칙·skill로 남겨 다음에도 쓰게 합니다.</p>
+              : cssharing ? <p>개인 프로젝트 MOA에서는 OpenAI API로 문서 정리안을 만들고, PostgreSQL에 요청별 토큰 사용량을 기록했습니다. 매일 쓰는 학습 기록과 브리핑은 n8n으로 운영합니다.</p>
               : <p>엑셀 업무를 프로그램으로 옮기고, 사내 신청·조회 화면을 팀 API에 연결했습니다. 수업 정리는 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>}
           </div>
           {dev ? <dl className="axb-stack">
@@ -389,7 +393,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </ol>
         </section>}
 
-        {SHOW_ERP && (!v || netform) && (
+        {SHOW_ERP && (!v || focused) && (
           <section className="axb-case" id="erp">
             <div className="axb-wrap ax-project-content">
               <header className="axb-case-head"><div><h2>엑셀 기반 ERP<br />자재관리 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 따른 발주 검토본과 오류 점검표를 만듭니다.</p></header>
@@ -429,7 +433,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
               </dl>}
               <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
             </div>
-            {netform && (
+            {focused && (
               <section id="workhelper-tests" className="ax-project-content" aria-labelledby="wh-tests-title">
                 <h3 id="wh-tests-title" className="axb-issues-title">RAG·Tool 연동 검증</h3>
                 <p className="module-note">제가 관리자 API로 누락된 규정 문서 3개를 등록하자 이전에 답을 찾지 못한 질문 5개에 모두 답변이 나왔습니다. 아래는 팀이 별도로 진행한 연동 테스트 결과입니다.</p>
@@ -441,6 +445,10 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 <p className="module-note">팀 테스트 기준 · 2026년 12월 18일 로컬 환경 · AI 모듈 연동 명세서 8.2</p>
               </section>
             )}
+            {cssharing && <div className="axb-tools">
+              <article><h3>휴가는 5일인데 연차는 7일 차감됐습니다</h3><p>기간이 겹치는 두 신청을 차례로 승인해 문제를 재현하고 백엔드 담당자에게 순서를 공유했습니다. 팀원은 서버에서 승인 직전까지 기간을 확인하도록 수정했습니다. 저는 날짜를 고를 때 중복을 안내하고, 서버가 409를 반환하면 달력을 갱신해 겹치는 일정을 보여줬습니다.</p></article>
+              <article><h3>API 테스트 38개 항목 자동화</h3><p>반복해서 확인하던 요청을 Node.js 스크립트로 실행하고 응답을 항목별 HTML로 만들어 Playwright로 캡처했습니다. 토큰과 비밀번호, 인증 코드를 가리고 실제 값이 남으면 저장을 중단했습니다.</p></article>
+            </div>}
             <div className="ax-project-content" dangerouslySetInnerHTML={{__html: workhelperDetails}} />
             <div className="axb-issues">
               <h3 className="axb-issues-title">화면을 백엔드·AI와 연결하며 부딪힌 문제</h3>
@@ -498,7 +506,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         </section>
 
         {/* 공고 브리핑 */}
-        {!netform && <section className="axb-case" id="jobs">
+        {!focused && <section className="axb-case" id="jobs">
           <div className="axb-wrap">
             <header className="axb-case-head">
               <div><h2>사람인·잡코리아<br />아침 공고 브리핑</h2><p className="axb-state">운영 중 · 매일 08:30 · n8n · 브라우저 자동화 · Codex(JSON 스키마) · Discord</p></div>
@@ -526,7 +534,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         </section>}
 
         {/* AI 소식 */}
-        {!netform && <section className="axb-case" id="ai">
+        {!focused && <section className="axb-case" id="ai">
           <div className="axb-wrap">
             <header className="axb-case-head">
               <div><h2>AI 소식<br />아침 브리핑</h2><p className="axb-state">운영 중 · 매일 09:00 · RSS 11곳 · Codex(JSON 스키마) · Discord</p></div>
@@ -595,7 +603,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         </section>}
 
         {/* 계산 */}
-        {!dev && !netform && <section className="axb-wrap axb-team">
+        {!dev && !focused && <section className="axb-wrap axb-team">
           <div>
             <h2>여러분 팀의 반복 업무도<br />같은 방법으로 셉니다</h2>
             <p>무엇부터 자동화할지는 건당 시간과 한 주 횟수로 정했습니다. 값을 바꿔 팀에서 반복되는 일을 넣어 보세요.</p>
