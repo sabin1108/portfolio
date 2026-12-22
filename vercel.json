@@ -1,5 +1,6 @@
 {
   "trailingSlash": false,
+  "redirects": [{"source":"/","destination":"/ax","permanent":false}],
   "headers": [
     {"source":"/Frontend","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
     {"source":"/Kmong","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]},
