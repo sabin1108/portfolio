@@ -361,11 +361,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <div><dt>업무 자동화</dt><dd>n8n, 브라우저 자동화, RSS·API 연동, Discord 웹훅</dd></div>
             <div><dt>AI 활용</dt><dd>Codex, Claude Code, OpenAI API, 하네스, 서브에이전트, MCP, 스킬, 훅, Orca</dd></div>
           </dl>}
-          {v && !v.hideFit && !netform && <div className="axb-fit">
-            <h2>{v.position} 공고와 맞닿는 경험</h2>
-            <ol>{v.fits.map(fit => <li key={fit.need}><p className="need">{fit.need}</p><p className="have">{fit.have}</p><a href={fit.href}>사례 보기 →</a></li>)}</ol>
-            {v.note && <p className="axb-fit-note">{v.note}</p>}
-          </div>}
+          
         </section>
 
         {/* 개발판: 문제를 푸는 순서 */}

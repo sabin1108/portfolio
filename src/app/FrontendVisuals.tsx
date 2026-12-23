@@ -61,12 +61,12 @@ export default function FrontendVisuals() {
 
     <h3 className="ax-subhead">WorkHelper · 잘못 저장되고 잘못 보이던 화면</h3>
     <div className="fe-viz-grid">
-      <Case wide title="A의 신청이 B 이름으로 저장되지 않습니다" note="코드 리뷰에서 지적된 경로입니다. 로그인마다 세션 ID를 만들어 전송 직전에 비교합니다."
-        before={<Session fixed={false} />} after={<Session fixed />} />
       <Case title="승인한 건이 다시 대기로 보이지 않습니다" note="요청 번호와 로그인 세션을 확인합니다. 건수는 예시 값입니다."
         before={<Pending fixed={false} />} after={<Pending fixed />} />
       <Case title="겹친 휴가를 두 번 차감하지 않습니다" note="날짜를 고를 때 알리고 서버가 승인 때 다시 검사합니다. 날짜 배치는 예시입니다."
         before={<Leave fixed={false} />} after={<Leave fixed />} />
+      <Case wide title="A의 신청이 B 이름으로 저장되지 않습니다" note="코드 리뷰에서 지적된 경로입니다. 로그인마다 세션 ID를 만들어 전송 직전에 비교합니다."
+        before={<Session fixed={false} />} after={<Session fixed />} />
     </div>
 
     <h3 className="ax-subhead">MOA · 기다림과 화면 흔들림</h3>

@@ -216,7 +216,6 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 <li>관리자 승인 화면(휴가 캘린더, 승인·반려, 정렬)과 RAG에 넣는 규정 문서 목록·삭제 화면을 만들었습니다.</li>
               </ul>
               <dl className="ax-summary-results">
-                <div><dt>팀 PR 72개 중 제가 올린 PR</dt><dd>25개 · 모두 리뷰 뒤 병합</dd></div>
                 <div><dt>API 테스트 자동화</dt><dd>38개 항목 통과</dd></div>
               </dl>
             </div>
