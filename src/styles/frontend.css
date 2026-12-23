@@ -148,10 +148,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .fe .fe-wire-link i { animation: none; } }
 
-/* 색만 /ax 화면 값으로: 종이색 바탕, 검정 글자, 파랑 강조, 바꾸기 전은 빨강. 배치·글꼴은 그대로 */
+/* 색만 /ax 화면 값으로: 종이색 바탕에 채도를 낮춘 남색·벽돌색. 바꾸기 전은 벽돌색, 바꾼 뒤는 남색. 배치·글꼴은 그대로 */
 .ax-web.ax-site.fe {
-  --ax-paper: #f3f1ec; --ax-panel: #fbfaf7; --ax-ink: #141311; --ax-muted: #5c5850; --ax-line: #dcd7cc; --ax-accent: #1d4ed8;
-  --fe-bad: #b42318; --fe-good: #1d4ed8;
+  --ax-paper: #f3f1ec; --ax-panel: #fbfaf7; --ax-ink: #141311; --ax-muted: #5c5850; --ax-line: #dcd7cc; --ax-accent: #3d5a80;
+  --fe-bad: #9c5b4d; --fe-good: #3d5a80;
   color-scheme: light;
 }
 html:has(.ax-site.fe), body:has(.ax-site.fe) { background: #f3f1ec; color-scheme: light; }
@@ -160,13 +160,13 @@ html:has(.ax-site.fe), body:has(.ax-site.fe) { background: #f3f1ec; color-scheme
 .fe .ax-intro { background: var(--ax-panel); border-color: var(--ax-line); }
 .fe .ax-intro .ax-hero-visual { border-color: var(--ax-line); }
 .fe.ax-site .ax-action-solid { background: var(--ax-ink); border-color: var(--ax-ink); color: #fff; }
-.fe.ax-site .ax-action-solid:hover { background: #2563eb; border-color: #2563eb; }
+.fe.ax-site .ax-action-solid:hover { background: #3a3733; border-color: #3a3733; }
 .fe .fe-hero-shots img { box-shadow: 0 18px 40px rgb(20 19 17 / .16); }
 .fe .fe-side { background: var(--ax-panel); }
 .fe .fe-tag, .fe .fe-result-chip, .fe .fe-req, .fe .fe-badge { color: #fff; }
 .fe .fe-req.is-blocked { background: var(--ax-panel); color: var(--fe-good); }
-.fe .fe-day.is-twice { background: #fde4e1; }
-.fe .fe-gauge { background: repeating-linear-gradient(45deg, rgb(180 35 24 / .45) 0 4px, transparent 4px 9px); }
+.fe .fe-day.is-twice { background: #efe1db; }
+.fe .fe-gauge { background: repeating-linear-gradient(45deg, rgb(156 91 77 / .35) 0 4px, transparent 4px 9px); }
 .fe .fe-wire-link i { background: repeating-linear-gradient(90deg, var(--fe-good) 0 6px, transparent 6px 11px); }
 .fe .fe-wire-link i::after { border-left-color: var(--fe-good); }
 .fe .fe-wire-link.is-both i::before { border-right-color: var(--fe-good); }
@@ -175,9 +175,11 @@ html:has(.ax-site.fe), body:has(.ax-site.fe) { background: #f3f1ec; color-scheme
 .fe .fe-box li { background: var(--ax-paper); }
 .fe .fe-logo, .fe .fe-ai-logo { background: #fff; box-shadow: inset 0 0 0 1px var(--ax-line); }
 .fe .fe-logo-dot { background: rgb(20 19 17 / .06); }
-.fe .fe-box-out.is-ai { border-color: #7c5cc4; }
-.fe .ax-demo-request, .fe .ax-demo-folder li[data-moving], .fe .ax-demo-flight { background: #e3ebfd; }
-.fe .ax-demo-flight { border-color: #9db4ec; }
+.fe .fe-side, .fe .fe-ai-flow li.is-wide, .fe .fe-ai-flow li.is-guard { border-width: 1px; }
+.fe .fe-box.is-mine { border-width: 1px; }
+.fe .fe-box-out.is-ai { border-color: var(--ax-line); }
+.fe .ax-demo-request, .fe .ax-demo-folder li[data-moving], .fe .ax-demo-flight { background: #e6e9ef; }
+.fe .ax-demo-flight { border-color: #aab6c8; }
 .fe .ax-demo-icon--folder { color: #9a7a35; }
 .fe .ax-folder-scroll { scrollbar-color: #b9b3a6 var(--ax-panel); }
 @media screen and (max-width: 1100px) {
