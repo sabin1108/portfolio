@@ -6,6 +6,7 @@ import '../styles/ax-book.css';
 import '../styles/ax-projects.css';
 import erpContent from './erp.html?raw';
 import workhelperDetails from './workhelper-details.html?raw';
+import applications from './ax-applications.json';
 
 const documents = '/documents/ax/';
 // ERP 사례는 작업을 마친 뒤 같은 형식으로 채워 켠다
@@ -196,7 +197,9 @@ const whScenes: Scene[] = [
 /* ---------- 회사별 판: 소개 문구와 "공고와 맞닿는 경험"만 바꾼다 ---------- */
 
 type Variant = {company: string; position: string; lead: string; fits: {need: string; have: string; href: string}[]; note?: string; team?: boolean; hideFit?: boolean; dev?: boolean; resume?: string};
+const generated = applications as Record<string, Variant>;
 const variants: Record<string, Variant> = {
+  ...generated,
   kmong: {
     company: '크몽', position: '2027 개발 인턴 · 프론트엔드',
     lead: 'React 화면을 Spring Boot 백엔드·AI와 연결하고, AI 에이전트와 만든 결과는 테스트와 실제 데이터로 직접 검증합니다.',
@@ -254,6 +257,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
   const v = variant ? variants[variant] : undefined;
   const netform = variant === 'netform';
   const cssharing = variant === 'cssharing';
+  const tailored = !!variant && variant in generated;
   const focused = netform || cssharing;
   const briefingPath = focused ? '/ax' : '';
   const showTeam = !v || !!v.team || netform;
@@ -323,7 +327,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           {dev ? <nav aria-label="목차">
             <a href="#workhelper">WorkHelper</a><a href="#moa">MOA</a><a href="#way">AI와 개발</a><a href="#automation">자동화</a><a href="#contact">연락처</a>
           </nav> : <nav aria-label="목차">
-            {(!v || focused) && <a href="#erp">ERP</a>}<a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!focused && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
+            {(!v || focused || tailored) && <a href="#erp">ERP</a>}<a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!focused && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
           </nav>}
           <a className="axb-cta" href={v?.resume ?? documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -393,7 +397,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </ol>
         </section>}
 
-        {SHOW_ERP && (!v || focused) && (
+        {SHOW_ERP && (!v || focused || tailored) && (
           <section className="axb-case" id="erp">
             <div className="axb-wrap ax-project-content">
               <header className="axb-case-head"><div><h2>엑셀 기반 ERP<br />자재관리 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 따른 발주 검토본과 오류 점검표를 만듭니다.</p></header>
@@ -437,7 +441,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
               </dl>}
               <WorkScreen title="WorkHelper · AI 도우미와 신청" note="시연 데이터 · 저절로 재생" scenes={whScenes} interval={3600} />
             </div>
-            {(!v || focused) && (
+            {(!v || focused || tailored) && (
               <section id="workhelper-tests" className="ax-project-content" aria-labelledby="wh-tests-title">
                 <h3 id="wh-tests-title" className="axb-issues-title">RAG·Tool 연동 검증</h3>
                 <p className="module-note">채팅 평가 8문항과 별도로, 팀은 질문 6개에 대한 답변과 서버 로그를 대조해 규정 검색과 개인별 업무 조회가 어떻게 실행됐는지 확인했습니다.</p>
