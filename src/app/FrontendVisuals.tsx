@@ -82,6 +82,6 @@ export default function FrontendVisuals() {
         </div>
       </li>)}
     </ul>
-    <p className="fe-note">초록은 바꾼 뒤, 빗금은 줄어든 부분입니다. 항목마다 바꾸기 전을 100%로 그렸습니다.</p>
+    <p className="fe-note">파랑은 바꾼 뒤, 빗금은 줄어든 부분입니다. 항목마다 바꾸기 전을 100%로 그렸습니다.</p>
   </section>;
 }
