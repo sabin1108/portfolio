@@ -187,3 +187,19 @@ html:has(.ax-site.fe), body:has(.ax-site.fe) { background: #f3f1ec; color-scheme
   .fe .fe-arch-body > .fe-wire-link i::after { border-left-color: transparent; border-top-color: var(--fe-good); }
   .fe .fe-arch-body > .fe-wire-link.is-both i::before { border-right-color: transparent; border-bottom-color: var(--fe-good); }
 }
+/* 읽기 편한 크기: /ax와 같은 폭과 글자 크기 */
+@media screen and (min-width: 961px) {
+  .ax-web.ax-site.fe { font-size: 15px; }
+  .ax-web.ax-site.fe .ax-wrap { width: min(100% - 5rem, 64rem); }
+  .ax-web.ax-site.fe h1 { font-size: 46px; }
+  .ax-web.ax-site.fe h2 { font-size: 28px; }
+  .ax-web.ax-site.fe .ax-section h3 { font-size: 18px; }
+  .ax-web.ax-site.fe .ax-hero { padding-block: .5rem 2rem; }
+  .ax-web.ax-site.fe .ax-intro { padding: 2.25rem; }
+  .ax-web.ax-site.fe .ax-hero-statement { font-size: 1.25rem; }
+  .ax-web.ax-site.fe .ax-section, .ax-web.ax-site.fe .ax-work-layout { padding-block: 3rem; }
+  .ax-web.ax-site.fe .ax-feature-project { padding-top: 2rem; }
+  .ax-web.ax-site.fe .ax-decision-notes { margin-top: 2rem; }
+  .fe .fe-viz h3, .fe .fe-ai-flow h3 { font-size: 1.05rem; }
+  .fe .fe-big { font-size: 2.5rem; }
+}
