@@ -94,7 +94,7 @@ html:has(.axb), body:has(.axb) { background: #f3f1ec; color-scheme: light; }
 .axb-order a { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 700; text-decoration: none; color: var(--keep-ink); }
 
 /* 사례 공통 */
-.axb-case { padding: 112px 0 24px; }
+.axb-case { padding: 72px 0 24px; }
 .axb-case-head { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: end; padding-bottom: 30px; border-bottom: 2px solid var(--ink); }
 .axb-case-head h2 { font-size: 44px; line-height: 1.16; letter-spacing: -.035em; font-weight: 800; }
 .axb-state { margin-top: 12px !important; font-size: 13.5px; color: var(--soft); }
@@ -105,13 +105,14 @@ html:has(.axb), body:has(.axb) { background: #f3f1ec; color-scheme: light; }
 
 /* 스크롤 점판 */
 .axb-scroll { display: grid; grid-template-columns: 400px 1fr; gap: 64px; }
-.axb-pin { position: sticky; top: 58px; height: calc(100vh - 58px); display: flex; flex-direction: column; justify-content: center; }
+.axb-pin { position: sticky; top: 28vh; align-self: start; display: flex; flex-direction: column; padding-top: 40px; }
 .axb-pin-left { margin-top: 26px !important; font-size: 14px; color: var(--soft); }
 .axb-pin-left strong { display: block; margin-top: 6px; font-size: 52px; line-height: 1; letter-spacing: -.04em; color: var(--ink); transition: color .3s; font-variant-numeric: tabular-nums; }
 .axb-pin-left strong.low { color: var(--keep); }
 .axb-pin .axb-key { margin-top: 20px; }
-.axb-steps { padding: 18vh 0 14vh; }
-.axb-step { min-height: 50vh; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .4s; }
+.axb-steps { padding: 16px 0 6vh; }
+.axb-step { min-height: 34vh; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .4s; }
+.axb-step:first-child { min-height: 26vh; justify-content: flex-start; padding-top: 24px; }
 .axb-step.on { opacity: 1; }
 .axb-who { font-size: 13px; font-weight: 800; color: var(--faint); }
 .axb-step.me .axb-who { color: var(--keep-ink); }
@@ -123,7 +124,7 @@ html:has(.axb), body:has(.axb) { background: #f3f1ec; color-scheme: light; }
 .axb-scroll-note { font-size: 13px; color: var(--faint); }
 
 /* 작업 화면 */
-.axb-demo { display: grid; grid-template-columns: .7fr 1.3fr; gap: 48px; align-items: start; padding: 56px 0; border-top: 1px solid var(--line); }
+.axb-demo { display: grid; grid-template-columns: .7fr 1.3fr; gap: 48px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); }
 .axb-demo h3 { font-size: 22px; font-weight: 800; letter-spacing: -.015em; }
 .axb-demo > div > p { margin-top: 10px; font-size: 15.5px; line-height: 1.8; color: var(--soft); }
 .axb-win { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
@@ -273,7 +274,7 @@ html:has(.axb), body:has(.axb) { background: #f3f1ec; color-scheme: light; }
   .axb-pin-left { margin-top: 8px !important; } .axb-pin-left strong { display: inline; font-size: 24px; margin-left: 8px; }
   .axb-pin .axb-key { display: none; }
   .axb-steps { padding: 6vh 0; }
-  .axb-step { min-height: 64vh; }
+  .axb-step, .axb-step:first-child { min-height: 30vh; padding-top: 0; }
   .axb-step h4 { font-size: 24px; }
   .axb-pair > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .axb-posts { grid-template-columns: repeat(9, 1fr); }

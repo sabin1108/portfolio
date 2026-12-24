@@ -327,7 +327,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           {dev ? <nav aria-label="목차">
             <a href="#workhelper">WorkHelper</a><a href="#moa">MOA</a><a href="#way">AI와 개발</a><a href="#automation">자동화</a><a href="#contact">연락처</a>
           </nav> : <nav aria-label="목차">
-            {(!v || focused || tailored) && <a href="#erp">ERP</a>}<a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!focused && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}{(!v || tailored) && <a href="#mail">지원 답장</a>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
+            {(!v || focused || tailored) && <a href="#erp">ERP</a>}<a href="#week">한 주</a>{showTeam && <a href="#workhelper">WorkHelper</a>}<a href="#til">학습 기록</a>{!focused && <><a href="#jobs">공고</a><a href="#ai">AI 소식</a></>}{(!v || tailored) && <a href="#mail">자동화 관리</a>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
           </nav>}
           <a className="axb-cta" href={v?.resume ?? documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -560,39 +560,29 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>
         </section>}
 
-        {/* 지원 답장 모으기 */}
+        {/* 메일과 자동화 상태 관리 */}
         {(!v || tailored) && <section className="axb-case" id="mail">
           <div className="axb-wrap">
             <header className="axb-case-head">
-              <div><h2>두 메일함의 지원 답장을<br />한 화면으로</h2><p className="axb-state">개인 프로젝트 · 2026.12 · n8n · IMAP · 규칙 분류 · Discord · Claude Code</p></div>
-              <p>지원한 뒤에 오는 메일은 Gmail과 네이버로 나뉘고, 대부분은 지원완료 같은 자동 알림이었습니다. 정작 읽어야 할 <b>회사의 답장</b>을 놓치지 않도록 두 메일함을 한곳에 모으고 알림을 걸러 냈습니다.</p>
+              <div><h2>메일과 자동화를<br />한곳에서 관리</h2><p className="axb-state">개인 프로젝트 · 2026.12 · n8n · IMAP · Discord · Claude Code</p></div>
+              <p>자동화를 만들고 나니 잘 돌았는지 한 번에 볼 곳이 없었고, 지원 답장은 Gmail과 네이버로 나뉘어 왔습니다. <b>자동화의 상태와 확인할 메일</b>을 한 화면에서 보고, 문제가 생기면 Discord로 알려주게 했습니다.</p>
             </header>
-            <div className="axb-case-dots"><p>확인할 메일 <b className="me">94% 감소</b> · 2026.11.24 ~ 12.24에 온 지원 메일을 첫 버전과 고친 버전에 똑같이 넣어 비교 (모두 확인 전으로 놓고 셈)</p></div>
 
             <div className="ax-project-content">
               <figure className="module-figure">
-                <img src="/media/ax-projects/n8n-hub-home.png" width={3200} height={2100} loading="lazy" alt="자동화 허브 홈 화면. 확인할 답장, 오늘 시간표, 추천 공고, AI 소식, 스크랩 마감이 한 화면에 있다" />
-                <figcaption><span>자동화 허브 홈 · 화면의 회사와 내용은 모두 예시입니다</span></figcaption>
+                <img src="/media/ax-projects/n8n-hub-automation.png" width={3200} height={1108} loading="lazy" alt="자동화 화면. 자동화 세 개의 최근 10회 결과와 실행 단계, 오류와 알림 목록" />
+                <figcaption><span>자동화 상태 · 최근 결과, 실행 단계, 오류 기록 (예시 데이터)</span></figcaption>
               </figure>
               <div className="axb-tools module-three">
-                <article><h3>화면 5개</h3><p>홈, 지원 답장, 지원 현황, 자동화 상태, n8n 치트시트를 만들었습니다. 답장마다 어느 메일함에서 왔는지 남기고 원본 메일을 바로 엽니다.</p></article>
-                <article><h3>워크플로 3개 → 11개</h3><p>늘 도는 워크플로를 8개 더해 노드 57개를 구성했습니다. 새 답장은 회사, 결과, 메일함 이름만 Discord로 보냅니다.</p></article>
-                <article><h3>맡은 일</h3><p>무엇을 확인할 답장으로 볼지와 화면 기준은 직접 정하고, 구현과 시험은 Claude Code에 맡겼습니다.</p></article>
+                <article><h3>자동화 상태</h3><p>학습 기록, 공고 브리핑, AI 소식의 최근 10회 결과와 단계마다 걸린 시간, 오류 기록을 한 화면에서 봅니다.</p></article>
+                <article><h3>메일</h3><p>두 메일함의 지원 답장을 모으고 지원완료 같은 자동 알림은 따로 둡니다. 답장에서 원본 메일을 바로 엽니다.</p></article>
+                <article><h3>알림</h3><p>어느 단계에서 왜 실패했는지, 어느 메일함이 끊겼는지, 실행 서버가 꺼졌는지를 Discord로 알립니다.</p></article>
               </div>
-            </div>
-
-            <div className="axb-issues">
-              <h3 className="axb-issues-title">만들며 부딪힌 문제</h3>
-              <Pair title="지원완료 알림도 회사의 답장으로 세고 있었습니다"
-                intro="모은 메일을 모두 답장으로 셌고, 구직 사이트 알림의 본문 문구까지 결과로 읽었습니다. 시험용 메일에 가장 흔한 지원완료 메일이 없어 시험으로는 걸리지 않았습니다."
-                was={{title: '지원 메일이면 모두 답장', cap: '열람 알림에 실린 문구를 회사의 추가 요청으로 잘못 읽었습니다.', body: <pre className="axb-pre">{'지원완료 알림   → 답장으로 셈\n열람 알림       → '}<span className="bad">추가 요청 (잘못)</span></pre>}}
-                now={{title: '알림은 따로, 회사 답장만', cap: '접수·열람·취소 알림은 제목만 보고 가립니다. 화면, 알림, 주간 정리가 같은 기준을 씁니다.',
-                  body: <pre className="axb-pre dark">{'접수 · 열람 · 취소 알림  '}<span className="dim">따로 보관</span>{'\n회사의 답장            '}<span className="ok">확인할 메일</span></pre>}} />
-              <Pair title="실행 서버가 꺼지면 실패 알림도 함께 멈췄습니다"
-                intro="알림이 PC의 실행 서버를 거쳐 Discord로 갔습니다. 서버가 꺼지면 자동화와 알림이 함께 멈춰, 소식이 없는 것이 정상인지 고장인지 알 수 없었습니다."
-                was={{title: '알림도 실행 서버를 거침', cap: '실패했다는 소식도 오지 않았습니다.', body: <pre className="axb-pre">{'실행 서버 꺼짐\n'}<span className="bad">→ 자동화 멈춤, 알림 없음</span></pre>}}
-                now={{title: 'n8n이 직접 알림', cap: '10분마다 확인하고, 두 번 연속 실패했을 때와 돌아왔을 때 한 번씩만 알립니다. 시험용 n8n에서 확인했고, PC나 Docker가 통째로 꺼지면 감시도 멈춥니다.',
-                  body: <pre className="axb-pre dark">{'정상 → 실패 → '}<span className="err">실패 (알림)</span>{'\n실패 → '}<span className="ok">정상 (알림)</span>{' → 정상\n'}<span className="dim">10~20분 안에 알게 됨</span></pre>}} />
+              <figure className="module-figure">
+                <img src="/media/ax-projects/n8n-hub-home.png" width={3200} height={2100} loading="lazy" alt="자동화 허브 홈 화면. 확인할 답장, 오늘 시간표, 추천 공고, AI 소식, 스크랩 마감이 한 화면에 있다" />
+                <figcaption><span>홈 · 확인할 답장과 오늘 돌 자동화를 함께 봅니다 (예시 데이터)</span></figcaption>
+              </figure>
+              <p className="module-note">무엇을 확인할 답장으로 볼지와 화면 기준은 직접 정하고, 구현과 시험은 Claude Code에 맡겼습니다.</p>
             </div>
           </div>
         </section>}
