@@ -50,9 +50,9 @@ function Leave({fixed}: {fixed: boolean}) {
 
 const speed = [
   {name: '설정 준비 시간', note: '같은 조건 반복 측정의 중앙값', before: 1.541, after: 0.675, unit: '초', gain: '56% 단축'},
-  {name: '24쪽 PDF 본문 준비', note: '저장한 추출 결과를 다시 쓸 때', before: 103.75, after: 1.25, unit: 'ms', gain: '99% 단축'},
-  {name: '화면 밀림(최대 CLS)', note: '전후 각 3회 관측', before: 0.036, after: 0.007, unit: '', gain: '81% 감소'},
-  {name: '단계 상단의 이동', note: '폴더를 바꿀 때', before: 76.27, after: 0, unit: 'px', gain: '이동 없음'},
+  {name: '24쪽 PDF 본문 준비', note: '저장한 추출 결과를 다시 쓸 때', before: 0.1, after: 0.001, unit: '초', gain: '99% 단축'},
+  {name: '화면이 밀리는 정도', note: '전후 각 3회 관측', before: 0.036, after: 0.007, unit: '', gain: '81% 감소'},
+  {name: '단계 상단의 이동', note: '폴더를 바꿀 때', before: 76, after: 0, unit: 'px', gain: '이동 없음'},
 ];
 
 export default function FrontendVisuals() {

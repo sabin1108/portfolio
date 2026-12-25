@@ -174,9 +174,9 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <div><dt>비동기 처리</dt><dd>취소한 요청의 늦은 응답이 완료 화면을 띄우던 문제 · 화면 반영과 저장 직전에 <b>지금 요청인지·취소됐는지</b> 다시 확인</dd></div>
             <div><dt>AI 결과 검증</dt><dd>개발 문서 398개를 10개 영역·38개 주제로 나누며 AI 제안을 원문과 대조 · <b className="hl">335개 중 27개</b> 오분류를 고침</dd></div>
           </dl> : <dl className="axb-moa-facts">
-            <div><dt>AI 결과 검증</dt><dd>개발 문서 398개를 10개 업무 영역·38개 주제로 분류하며 <b className="hl">AI 제안 335개 중 27개</b>를 원문과 대조해 고쳤습니다.</dd></div>
+            <div><dt>AI 결과 검증</dt><dd>개발 문서 398개를 10개 업무 영역·38개 주제로 분류하며 AI가 낸 분류 335건을 원문과 하나씩 대조해, <b className="hl">틀린 27건</b>을 고쳤습니다.</dd></div>
             <div><dt>원본 보호</dt><dd>다른 프로그램에서 바뀐 파일을 덮어쓰지 않도록 저장 직후 다시 읽어 비교 · <b className="hl">관련 검사 58개 통과</b></dd></div>
-            <div><dt>기다리는 시간</dt><dd>설정 정보를 Next.js Data Cache로 재사용 · <b className="hl">1.541초 → 0.675초</b></dd></div>
+            <div><dt>기다리는 시간</dt><dd>설정 정보를 저장해 두고 다시 써서 준비 시간 단축 · <b className="hl">1.541초 → 0.675초</b></dd></div>
           </dl>}
           <WorkScreen title="MOA · 받은 자료" note="가상 자료 · 저절로 재생" scenes={moaScenes} tall interval={3600} />
         </div>
@@ -275,7 +275,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         {SHOW_ERP && (!v || focused || tailored) && (
           <section className="axb-case" id="erp">
             <div className="axb-wrap ax-project-content">
-              <header className="axb-case-head"><div><h2>엑셀 기반 ERP<br />자재관리 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 따른 발주 검토본과 오류 점검표를 만듭니다.</p></header>
+              <header className="axb-case-head"><div><h2>ERP 자재관리<br />자동화 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 맞춘 발주 검토본과 오류 점검표를 만듭니다.</p></header>
               <div className="axb-case-dots">
                 <Dots n={9} keep={1} />
                 <p><span className="hl">수작업 60~90분 → 검토 포함 약 10분</span> · <span style={{whiteSpace: 'nowrap'}}><span className="hl">1회 약 50~80분 절약</span> (약 83~89% 단축)</span></p>
@@ -296,7 +296,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                   <a href="https://github.com/AM07Mini2-Team3/AM07_mini2_team3" target="_blank" rel="noreferrer">GitHub ↗</a>
                 </p>
                 <p className="axb-links-note">시연용 직원 계정으로 바로 로그인됩니다. 데모에서는 AI 답변이 일시적으로 제한될 수 있습니다.</p></div>
-              <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>프론트 기반과 공통 컴포넌트, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
+              <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>화면의 기본 구조와 공통 부품, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
             </header>
             <div className="axb-case-dots">
               <div className="axb-dots" aria-hidden="true">{Array.from({length: 8}, (_, i) => <i key={i} className="keep" />)}</div>
@@ -336,17 +336,17 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <div className="axb-issues">
               <h3 className="axb-issues-title">화면을 백엔드·AI와 연결하며 부딪힌 문제</h3>
               <Pair title="AI 도우미가 규정을 하나도 찾지 못했습니다"
-                intro="로컬에서 백엔드와 화면을 함께 띄워 연동을 확인하던 중, 규정 질문을 해 보니 모두 ‘찾을 수 없습니다’로 답했습니다. 모델이나 프롬프트 문제처럼 보였지만, 실제로는 검색할 규정 문서가 벡터 DB에 한 건도 없었습니다."
-                was={{title: '빈 벡터 DB에 질문', cap: '규정 질문 5개가 모두 같은 답이었습니다.', body: <pre className="axb-pre">{'Q 경조금은 얼마인가요?\n'}<span className="bad">{'A 규정에서 찾을 수 없습니다'}</span>{'\n\nvector_store  '}<span className="bad">0 조각</span>{'\n'}<span className="bad">→ 근거가 없으니 AI가 거절</span></pre>}}
+                intro="배포한 화면에서 규정 질문을 해 보니 모두 ‘찾을 수 없습니다’로 답했습니다. 모델이나 프롬프트 문제처럼 보였지만, 실제로는 AI가 찾아볼 규정 문서가 한 건도 저장돼 있지 않았습니다."
+                was={{title: '빈 벡터 DB에 질문', cap: '규정 질문 5개가 모두 같은 답이었습니다.', body: <pre className="axb-pre">{'Q 경조금은 얼마인가요?\n'}<span className="bad">{'A 규정에서 찾을 수 없습니다'}</span>{'\n\n저장된 규정 문서  '}<span className="bad">0건</span>{'\n'}<span className="bad">→ 근거가 없으니 AI가 거절</span></pre>}}
                 now={{title: '문서 적재 후 조항 단위로 다시 적재', cap: '관리자 문서 등록 API로 규정 3개를 넣어 질문 5개가 답을 찾는 것을 확인했습니다. 팀원이 조항 단위 분할로 바꾼 뒤에는 다시 적재해 질문마다 출처를 확인했습니다.',
                   body: <pre className="axb-pre dark">{'POST /api/admin/documents  × 3\n취업규칙 22 · 비품관리 17 · 복리후생 20 조각\n'}<span className="ok">{'규정 질문    조항 출처와 함께 답'}</span>{'\n'}<span className="ok">{'규정 밖 질문   거절'}</span></pre>}} />
               <Pair title="이전 직원의 휴가 신청이 다음 직원 명의로 저장될 수 있었습니다"
                 intro="토큰이 만료되면 401을 받고 Refresh Token으로 재발급한 뒤 요청을 다시 보내는 흐름을 만들었습니다. CodeRabbit 리뷰(Major)가 실패 경로를 짚었습니다. 401이 늦게 오는 사이 A가 로그아웃하고 B가 로그인하면, A의 신청에 B의 토큰이 붙어 다시 나갑니다. 늦게 온 재발급 응답이 로그아웃을 되돌리기도 했습니다."
                 was={{title: '토큰이 바뀌었으면 재전송', cap: '토큰이 다르다는 것만으로 같은 세션에서 갱신됐다고 판단했습니다.', body: <pre className="axb-pre">{'A  휴가 신청 → 401 (늦게 도착)\nA  로그아웃\nB  로그인\n'}<span className="bad">{'A의 신청 + B의 토큰 → 재전송'}</span>{'\n'}<span className="bad">{'→ B 명의로 저장될 수 있음'}</span></pre>}}
                 now={{title: '로그인 세션 ID로 세 번 확인', cap: '로그인마다 세션 ID(crypto 16바이트)를 만들고 요청에 기록합니다. 재발급 응답을 저장할 때, 401 뒤 재전송할 때, 토큰을 붙이기 직전에 같은 세션인지 다시 봅니다. 실제 백엔드로 응답 전 로그아웃과 같은 세션 재발급을 각각 확인했습니다. (세션 값은 예시)',
-                  body: <pre className="axb-pre dark">{'요청 sessionId  a1f…  지금 세션  9c2…\n'}<span className="err">SESSION_CHANGED</span>{'\n'}<span className="ok">{'재발급 0회 · 네트워크 요청 0회'}</span>{'\n'}<span className="ok">{'같은 세션 재발급 → 재전송 그대로'}</span></pre>}} />
+                  body: <pre className="axb-pre dark">{'보낸 로그인  a1f…  지금 로그인  9c2…\n'}<span className="err">로그인한 사람이 바뀌어 보내지 않음</span>{'\n'}<span className="ok">{'재발급 0회 · 네트워크 요청 0회'}</span>{'\n'}<span className="ok">{'같은 세션 재발급 → 재전송 그대로'}</span></pre>}} />
               <Pair title="병가 신청 하나로 관리자 승인 화면이 멈출 수 있었습니다"
-                intro="관리자 승인 화면의 휴가 달력은 신청 기간을 하루씩 펼쳐 날짜별 인원을 셌습니다. CodeRabbit 보안 리뷰(Major, CWE-400)가 짚은 대로, 종료일 상한이 없던 병가를 9999-12-31까지 신청하면 관리자 브라우저가 이 기간을 모두 펼쳐야 했습니다."
+                intro="관리자 승인 화면의 휴가 달력은 신청 기간을 하루씩 펼쳐 날짜별 인원을 셌습니다. CodeRabbit 보안 리뷰(Major)가 짚은 대로, 종료일 상한이 없던 병가를 9999-12-31까지 신청하면 관리자 브라우저가 이 기간을 모두 펼쳐야 했습니다."
                 was={{title: '기간을 하루씩 펼쳐 집계', cap: '렌더링마다, 대기 행마다 다시 계산했습니다.', body: <pre className="axb-pre">{'병가 2027-01-01 ~ 9999-12-31\n'}<span className="bad">{'날짜 항목 약 291만 개 생성'}</span>{'\n'}<span className="bad">{'→ 관리자 화면이 멈출 수 있음'}</span></pre>}}
                 now={{title: '보이는 날짜만, 구간끼리 비교', cap: '달력 집계는 화면에 보이는 날짜 구간으로 자르고, 같은 날 인원은 날짜를 펼치지 않고 구간끼리 비교합니다. 병가 기간은 백엔드의 최대 5일 기준과 같게 신청 폼에서도 막았습니다.',
                   body: <pre className="axb-pre dark">{'집계 범위  화면에 보이는 한 달\n겹침 계산  구간 비교 (펼치지 않음)\n'}<span className="ok">{'종료일이 아무리 멀어도 바로 계산'}</span>{'\n'}<span className="ok">{'병가 6일 이상 → 신청 전 안내'}</span></pre>}} />            </div>
@@ -397,12 +397,12 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
             <div className="axb-tools">
               <article><h3>하네스 · AGENTS.md</h3><p>참고할 자료, 작성 규칙, 검사 순서를 적어 AI가 매번 같은 기준으로 일하게 합니다. 학습 기록은 재료 범위와 형식을, ERP는 재고·발주 계산과 확인 규칙을 연결했습니다.</p>
                 <pre className="axb-pre">{'## 재료 수집과 규칙 검사\n- make: manifest를 만들고 그 재료만 쓴다\n- 재료가 없으면 지어내지 않는다\n- 저장 뒤 til-lint 실행, 오류는 한 번 고쳐 쓴다'}</pre></article>
-              <article><h3>출력 스키마</h3><p>AI의 답을 정해진 JSON 형식으로만 받습니다. 날마다 답의 모양이 달라지지 않아 공고끼리 비교하고 그대로 디스코드에 보낼 수 있습니다.</p>
-                <pre className="axb-pre">{'{ "uid": "...", "score": 0~100,\n  "reasons": [최대 3개],\n  "gaps": [최대 2개],\n  "docs": "AX | 프론트엔드" }'}</pre></article>
+              <article><h3>AI 답 형식 고정</h3><p>AI의 답을 정해진 형식으로만 받습니다. 날마다 답의 모양이 달라지지 않아 공고끼리 비교하고 그대로 디스코드에 보낼 수 있습니다.</p>
+                <pre className="axb-pre">{'점수        100점 만점\n이유        3개까지\n부족한 점   2개까지\n보낼 이력서  AX 또는 프론트엔드'}</pre></article>
               <article><h3>실행기 · 토큰 · 줄 세우기</h3><p>n8n은 Docker에, Codex와 로그인된 브라우저가 필요한 작업은 PC의 실행기에 둡니다. 실행기는 PC 안에서만 열리고 토큰이 있어야 동작하며, AI·브라우저 단계는 하나씩 처리합니다.</p>
-                <pre className="axb-pre">{'n8n (Docker)\n  └ POST /run  X-Runner-Token\n      └ 실행기 127.0.0.1 → Codex · 브라우저 · API\n          └ 디스코드 승인 → 게시 · 기록'}</pre></article>
+                <pre className="axb-pre">{'n8n (Docker)\n  └ PC 실행기에 요청 (비밀번호 확인)\n      └ Codex · 브라우저 · API\n          └ 디스코드 승인 → 게시 · 기록'}</pre></article>
               <article><h3>스킬 · 서브에이전트 · 독립 검토</h3><p>요구 정리, 화면 설계, 파일 보호, 코드 검토에 맞는 스킬을 골라 쓰고, 구현과 테스트를 서브에이전트에 나눠 맡깁니다. 구현 대화를 보지 않은 에이전트에게 따로 검토를 맡겨 빠진 조건을 찾았습니다.</p>
-                <ul className="axb-facts"><li><b>훅</b>에이전트 시작·종료 이벤트를 모아 작업실 화면에 표시 · 18개 장면 2,448회 전환 오류 0건</li><li><b>Orca</b>기능마다 git worktree를 나눠 Codex와 Claude Code 결과를 비교해 합침</li><li><b>MCP</b>GitHub에서 커밋 검사 상태 확인</li></ul></article>
+                <ul className="axb-facts"><li><b>훅</b>에이전트 시작·종료 이벤트를 모아 작업실 화면에 표시</li><li><b>Orca</b>기능마다 git worktree를 나눠 Codex와 Claude Code 결과를 비교해 합침</li><li><b>MCP</b>GitHub에서 커밋 검사 상태 확인</li></ul></article>
             </div>
           </div>
         </section>

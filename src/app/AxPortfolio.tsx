@@ -208,7 +208,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
 
           <div className="ax-case-main">
             <div className="ax-case-text">
-              <h3>프론트 기반부터 관리자 화면까지 맡았습니다</h3>
+              <h3>화면의 기본 구조부터 관리자 화면까지 맡았습니다</h3>
               <ul className="ax-project-summary">
                 <li>React·Vite·Tailwind 기초 환경과 공통 컴포넌트, 알약 메뉴·헤더·모바일 메뉴 공통 레이아웃을 설계했습니다.</li>
                 <li>로그인·이메일 인증 3단계 계정 등록, Refresh Token 재발급과 서버 로그아웃을 화면에 연결했습니다.</li>
@@ -326,7 +326,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 <li>파일명과 본문에서 자료를 찾고, 선택한 문서로 질문하거나 정리안을 요청할 수 있게 했습니다.</li>
                 <li>현재 폴더와 변경 후 모습을 나란히 보여주고, 사용자가 승인한 뒤 파일 작업을 실행하도록 했습니다. 기존 파일을 덮어쓸 때는 복구 사본을 먼저 보관했습니다.</li>
                 <li>파일 작업을 Stepper로 나누고, URL과 작업 초안을 연결해 새로고침 뒤에도 검토를 이어갈 수 있게 했습니다.</li>
-                <li>잘 바뀌지 않는 설정 표시 정보는 Next.js Data Cache에서 재사용했습니다.</li>
+                <li>잘 바뀌지 않는 설정 표시 정보는 서버 캐시에서 재사용했습니다.</li>
               </ul>
               <dl className="ax-summary-results">
                 <div><dt>{commonDocuments ? '설정 준비 시간' : '설정 반복 진입 중앙값'}</dt><dd>1.541초 → 0.675초</dd></div>
@@ -425,7 +425,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                 <h4>같은 설정 정보를 기다리는 시간 단축</h4>
                 <dl className="ax-problem">
                   <div><dt>문제</dt><dd>설정을 열 때마다 같은 표시 정보를 다시 기다려야 했습니다.</dd></div>
-                  <div><dt>해결</dt><dd>잘 바뀌지 않는 정보를 로그인 뒤 준비하고, 설정을 다시 열 때 Next.js Data Cache에서 재사용했습니다. {commonDocuments ? '설정 화면에 들어갈 때 걸리는 준비 시간을 개선 전후로 비교했습니다.' : '같은 로컬 프로덕션 환경에서 반복 진입을 비교했습니다.'}</dd></div>
+                  <div><dt>해결</dt><dd>잘 바뀌지 않는 정보를 로그인 뒤 준비하고, 설정을 다시 열 때 서버 캐시에서 재사용했습니다. {commonDocuments ? '설정 화면에 들어갈 때 걸리는 준비 시간을 개선 전후로 비교했습니다.' : '같은 로컬 프로덕션 환경에서 반복 진입을 비교했습니다.'}</dd></div>
                 </dl>
                 <p className="ax-result"><strong>1.541초 → 0.675초</strong> {commonDocuments ? '설정 준비 시간' : '중앙값'} 약 56.2% 감소</p>
               </article>
@@ -436,7 +436,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                     <div><dt>문제</dt><dd>같은 문서로 다시 질문할 때마다 본문을 추출했습니다.</dd></div>
                     <div><dt>해결</dt><dd>파일 내용과 추출 조건이 같으면 IndexedDB의 본문을 재사용했습니다. Worker가 준비된 상태에서 같은 합성 24쪽 PDF의 본문 처리 구간을 비교했습니다.</dd></div>
                   </dl>
-                  <p className="ax-result"><strong>103.75ms → 1.25ms</strong> 본문 처리 중앙값</p>
+                  <p className="ax-result"><strong>0.1초 → 0.001초</strong> 본문 처리 중앙값</p>
                 </article>
                 <article>
                   <h4>설정 안내가 나타날 때 화면 밀림 완화</h4>
@@ -444,7 +444,7 @@ export default function AxPortfolio({mPlayground = false, frontendVariant}: {mPl
                     <div><dt>문제</dt><dd>권한 안내가 늦게 뜨면서 읽던 내용과 버튼 위치가 바뀌었습니다.</dd></div>
                     <div><dt>해결</dt><dd>안내 영역의 자리를 먼저 확보하고, 데스크톱 설정 화면의 레이아웃 이동을 측정했습니다.</dd></div>
                   </dl>
-                  <p className="ax-result"><strong>0.036 → 0.007</strong> 데스크톱 최대 CLS</p>
+                  <p className="ax-result"><strong>0.036 → 0.007</strong> 데스크톱에서 화면이 밀리는 정도</p>
                 </article>
               </>}
             </div>

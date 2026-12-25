@@ -59,7 +59,7 @@ const moaCases: Case[] = [0, 1, 2, 3].map(i => cases[i]);
 
 // WorkHelper의 AI 서버·챗봇 화면은 담당 팀원의 구현이다. 표의 수치는 팀 코드 리뷰(12/18 측정) 기준.
 const teamAi = [
-  ['검색 품질', '500토큰 분할을 조항·FAQ 단위로 바꿔 청크 17개 → 59개. 상위 4개 밖이던 경조사 휴가 조항이 1순위로 검색'],
+  ['검색 품질', '문서를 조항·질문 단위로 나눠, 4위 밖이던 경조사 휴가 조항이 1위로 검색'],
   ['임계값', '0.30 → 0.35. 인사말에도 규정 문서가 붙던 문제 해결'],
   ['답변 평가', '채팅 8문항 8개 통과. 연동 테스트 6문항은 5개 통과·1개 부분 통과'],
   ['권한과 비용', '직원 ID는 모델이 아니라 서버가 Tool에 전달. 호출은 1분에 직원별 5회·전체 20회로 제한'],
@@ -72,7 +72,7 @@ const automations = [
 ];
 const basics = [
   ['컴포넌트 설계', 'WorkHelper의 공통 컴포넌트·레이아웃·모바일 메뉴, MOA의 탐색창·경로 입력·생성 폼 재사용'],
-  ['상태 관리', 'Zustand로 화면과 axios가 로그인 상태 공유, 단계는 URL·입력은 IndexedDB'],
+  ['상태 관리', '로그인 상태는 한곳에서 관리하고, 진행 단계는 주소에, 입력 내용은 브라우저에 저장'],
   ['API 연동', 'axios 인터셉터의 인증·재발급, 공통 응답 형식으로 입력 오류·네트워크 실패·세션 변경 구분'],
   ['권한과 입력', 'ProtectedRoute·AdminRoute, 서버 규칙을 입력칸에 미리 안내'],
   ['검증', 'Vitest로 실패 조건 재현, Playwright로 실제 화면 확인, API 38개 항목 실행·캡처 자동화'],
@@ -198,7 +198,7 @@ export default function FrontendPortfolio({company}: {company?: string}) {
               <div className="ax-hero-copy">
                 <p className="ax-hero-statement">{c?.statement ?? <>사용자가 하던 일을<br />이어갈 수 있게 만듭니다.</>}</p>
                 <p>팀 서비스 WorkHelper에서 로그인·신청·승인 화면을 만들고, 개인 서비스 MOA를 Next.js로 기획부터 배포까지 했습니다.</p>
-                <p>AI 에이전트를 나눠 일하게 하고, 훅과 별도 검토, 직접 확인으로 품질을 지킵니다.</p>
+                <p>AI에게 구현과 검토를 나눠 맡기고, 결과는 직접 실행해 확인합니다.</p>
               </div>
               <div className="fe-hero-actions">
                 <a className="ax-action ax-action-solid" href="#ai">AI로 일하는 방식</a>
