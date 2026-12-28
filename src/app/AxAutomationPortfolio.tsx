@@ -145,6 +145,8 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
   const focused = netform || cssharing;
   const showTeam = !v || !!v.team || netform;
   const dev = !!v?.dev;
+  // 공고가 ERP·업무 프로세스 중심인 판은 ERP를 맨 앞에 두고 분석 순서를 더한다
+  const erpFirst = variant === 'anesi';
   useEffect(() => { document.title = v ? `민사빈 | ${v.company} ${v.position}` : '민사빈 | AX Developer'; }, [v]);
 
   useEffect(() => {
@@ -201,6 +203,46 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
     </section>
   );
 
+  const erpSection = SHOW_ERP && (!v || focused || tailored) && (
+    <section className="axb-case" id="erp">
+      <div className="axb-wrap ax-project-content">
+        <header className="axb-case-head"><div><h2>ERP 자재관리<br />자동화 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR{erpFirst && ' · Codex CLI'}</p></div><p>{erpFirst ? '화장품 제조사의 자재 업무입니다. 거래명세서를 보며 엑셀과 ERP에 수량을 옮기고, 처방을 곱해 발주량을 계산하던 일을 업무 단계부터 다시 나눴습니다.' : '거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 맞춘 발주 검토본과 오류 점검표를 만듭니다.'}</p></header>
+        <div className="axb-case-dots">
+          <Dots n={9} keep={1} />
+          <p><span className="hl">수작업 60~90분 → 검토 포함 약 10분</span> · <span style={{whiteSpace: 'nowrap'}}><span className="hl">1회 약 50~80분 절약</span> (약 83~89% 단축)</span></p>
+        </div>
+        <p className="module-note">거래처에서 받은 파일이 많을 때, 15년 경력의 담당자가 같은 분량을 처리하는 데 걸린 시간입니다. 자동화 후에는 원본과 점검표를 대조하는 일이 남았습니다. (점 1개당 10분, 수작업 90분 기준)</p>
+        {erpFirst && <>
+          <h3 className="axb-issues-title">업무 분석 · 어디서 시간이 들고 틀리는가</h3>
+          <dl className="axb-moa-facts">
+            <div><dt>증빙 입력</dt><dd>명세서·출고증·환입증을 하나씩 옮겨 적어 빠지거나 두 번 들어갔습니다. → <b>날짜별 열에 자동으로 입력하고, 같은 파일을 두 번 넣거나 기존 값과 다르면 멈춥니다.</b></dd></div>
+            <div><dt>품목 찾기</dt><dd>거래처마다 같은 자재의 코드와 이름이 다릅니다. → <b>코드와 이름을 각각 조회하고, 서로 다른 품목이면 넣지 않고 이유를 남깁니다.</b></dd></div>
+            <div><dt>발주량 계산</dt><dd>처방을 하나씩 곱하고 더하다 계산 실수와 빠진 자재가 생겼습니다. → <b>생산계획 × 처방량을 자재별로 합산하고 재고를 빼서 계산한 뒤 다시 검산합니다.</b></dd></div>
+            <div><dt>발주 수량 확인</dt><dd>‘0’ 하나를 더 치면 100개가 1,000개가 됩니다. → <b>필요한 양의 3배 이상이면 노란색으로 표시합니다.</b></dd></div>
+            <div><dt>발주서 작성</dt><dd>업체별로 다시 나눠 적었습니다. → <b>업체별 발주서 초안과 점검표를 한 번에 만듭니다.</b></dd></div>
+          </dl>
+          <h3 className="axb-issues-title">재설계 · AI, 프로그램, 사람의 역할</h3>
+          <div className="axb-tools module-three">
+            <article><h3>AI가 읽기</h3><p>사진 명세서를 Codex가 읽어 입력 초안을 만듭니다. 사진마다 외부 전송 동의를 받고, 원하지 않으면 PC 안에서 글자를 읽습니다.</p></article>
+            <article><h3>프로그램이 계산</h3><p>품목 대조, 재고 반영, 발주량 계산은 정해진 규칙으로만 처리합니다. 없는 값은 채우지 않고 비워 둡니다.</p></article>
+            <article><h3>사람이 결정</h3><p>AI가 읽은 값은 원본과 대조한 뒤 저장합니다. 발주서는 자동으로 보내지 않고 담당자가 확인해 보냅니다.</p></article>
+          </div>
+          <p className="module-note">코드를 먼저 믿고 맞추면 다른 품목에 수량이 들어갈 수 있는 것을 확인해, 대조 기준과 계산은 AI에게 맡기지 않고 코드로 고정했습니다.</p>
+          <h3 className="axb-issues-title">구현 · 사용한 기술과 맡긴 일</h3>
+          <dl className="axb-moa-facts">
+            <div><dt>Python · openpyxl</dt><dd>증빙 읽기, 품목 대조, 발주량 계산, 업체별 파일 생성</dd></div>
+            <div><dt>Excel 파일 처리</dt><dd>현업이 쓰던 양식 그대로, 수식·서식·그림을 건드리지 않고 값만 입력</dd></div>
+            <div><dt>Codex CLI</dt><dd>사진 명세서 판독. 파일 수정 없이 읽기만 허용하고, 정해진 항목으로만 결과를 받음</dd></div>
+            <div><dt>Windows OCR</dt><dd>외부 전송 없이 PC에서 사진의 글자 읽기</dd></div>
+            <div><dt>HTML · JavaScript</dt><dd>파일 선택, 사진 대조, 실행 기록을 확인하는 화면</dd></div>
+            <div><dt>PyInstaller</dt><dd>Python 설치 없이 켜는 실행 파일. 화면을 따라 하는 사용법을 함께 만듦</dd></div>
+          </dl>
+        </>}
+        <div dangerouslySetInnerHTML={{__html: erpContent}} />
+      </div>
+    </section>
+  );
+
   return (
     <div className="axb" id="top">
       <a className="axb-skip" href="#main">본문으로 건너뛰기</a>
@@ -210,7 +252,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           {dev ? <nav aria-label="목차">
             <a href="#workhelper">WorkHelper</a><a href="#moa">MOA</a><a href="#way">AI와 개발</a><a href="#automation">자동화</a><a href="#contact">연락처</a>
           </nav> : <nav aria-label="목차">
-            <a href="#week">시간 절약</a>{(!v || focused || tailored) && <a href="#erp">ERP</a>}{showTeam && <a href="#workhelper">WorkHelper</a>}{(!v || tailored) && <a href="#mail">자동화 관리</a>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
+            {erpFirst && <a href="#erp">ERP</a>}<a href="#week">시간 절약</a>{!erpFirst && (!v || focused || tailored) && <a href="#erp">ERP</a>}{showTeam && <a href="#workhelper">WorkHelper</a>}{(!v || tailored) && <a href="#mail">자동화 관리</a>}<a href="#way">일하는 방식</a>{!netform && <a href="#moa">MOA</a>}
           </nav>}
           <a className="axb-cta" href={v?.resume ?? documents + '민사빈_AX_이력서.pdf'} download>이력서 PDF <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
@@ -225,10 +267,11 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </div>
           <div className="axb-intro-copy">
             <p className="axb-lead">{v ? v.lead : '매일 반복하던 일을 찾아 AI로 다시 짜고, 사람이 확인할 곳을 남겨 매일 돌아가게 만듭니다.'}</p>
-            <p>소프트웨어융합학과를 졸업하고 LG CNS AM Inspire Camp 7기에서 공부하고 있습니다. {showTeam
+            <p>소프트웨어융합학과를 졸업하고 LG CNS AM Inspire Camp 7기에서 공부하고 있습니다. {erpFirst ? '' : showTeam
               ? '7명이 함께 만든 사내 업무 도우미 WorkHelper에서 React 프론트를 맡아, 규정을 출처와 함께 답하는 RAG·Tool AI와 Spring Boot 백엔드를 화면에 연결했습니다.'
               : 'React와 Next.js로 자료를 정리해 주는 AI 서비스 MOA를 만들며 Codex에 작업 규칙과 완료 기준을 넘기는 방법을 익혔습니다.'}</p>
-            {dev
+            {erpFirst ? <p>담당자가 일하는 순서를 먼저 확인합니다. 반복은 프로그램에, 읽기와 초안은 AI에 맡기고, 결정은 사람이 합니다.</p>
+              : dev
               ? <p>문제가 생기면 먼저 같은 조건으로 재현하고, 요청·응답과 데이터를 따라가 원인을 찾습니다. 고친 뒤에는 같은 조건으로 다시 재서 확인하고, 반복되는 확인과 일은 스크립트·규칙·skill로 남겨 다음에도 쓰게 합니다.</p>
               : cssharing ? <p>개인 프로젝트 MOA에서는 OpenAI API로 문서 정리안을 만들고, PostgreSQL에 요청별 토큰 사용량을 기록했습니다. 매일 쓰는 학습 기록과 브리핑은 n8n으로 운영합니다.</p>
               : <p>엑셀 업무를 프로그램으로 옮기고, 사내 신청·조회 화면을 팀 API에 연결했습니다. 수업 정리는 n8n과 Codex로 바꿔 직접 씁니다. 확실한 조건은 규칙이, 판단은 AI가, 게시처럼 되돌리기 어려운 일은 제가 맡습니다.</p>}
@@ -241,7 +284,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </dl> : <dl className="axb-stack">
             <div><dt>웹 개발</dt><dd>TypeScript, JavaScript, React, Next.js, Node.js</dd></div>
             <div><dt>데이터·배포</dt><dd>Prisma, PostgreSQL, Docker, Vercel</dd></div>
-            <div><dt>업무 자동화</dt><dd>n8n, 브라우저 자동화, RSS·API 연동, Discord 웹훅</dd></div>
+            <div><dt>업무 자동화</dt><dd>{erpFirst && 'Python, Excel, '}n8n, 브라우저 자동화, RSS·API 연동, Discord 웹훅</dd></div>
             <div><dt>AI 활용</dt><dd>Codex, Claude Code, OpenAI API, 하네스, 서브에이전트, MCP, 스킬, 훅, Orca</dd></div>
           </dl>}
           
@@ -258,6 +301,8 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </ol>
         </section>}
 
+        {erpFirst && erpSection}
+
         {/* 학습 기록 · 채용 공고 · AI 소식 */}
         {!dev && <AxAutomationThree />}
 
@@ -272,19 +317,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
           </ol>
         </section>}
 
-        {SHOW_ERP && (!v || focused || tailored) && (
-          <section className="axb-case" id="erp">
-            <div className="axb-wrap ax-project-content">
-              <header className="axb-case-head"><div><h2>ERP 자재관리<br />자동화 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 맞춘 발주 검토본과 오류 점검표를 만듭니다.</p></header>
-              <div className="axb-case-dots">
-                <Dots n={9} keep={1} />
-                <p><span className="hl">수작업 60~90분 → 검토 포함 약 10분</span> · <span style={{whiteSpace: 'nowrap'}}><span className="hl">1회 약 50~80분 절약</span> (약 83~89% 단축)</span></p>
-              </div>
-              <p className="module-note">거래처에서 받은 파일이 많을 때, 15년 경력의 담당자가 같은 분량을 처리하는 데 걸린 시간입니다. 자동화 후에는 원본과 점검표를 대조하는 일이 남았습니다. (점 1개당 10분, 수작업 90분 기준)</p>
-              <div dangerouslySetInnerHTML={{__html: erpContent}} />
-            </div>
-          </section>
-        )}
+        {!erpFirst && erpSection}
 
         {/* WorkHelper (팀 프로젝트) */}
         {showTeam && <section className="axb-case axb-moa" id="workhelper">
