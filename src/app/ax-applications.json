@@ -349,5 +349,122 @@
     "hideFit": true,
     "team": true,
     "resume": "/documents/applications/coolncool/민사빈_쿨앤쿨_이력서.pdf"
+  },
+  "kaiand": {
+    "company": "카이앤컴퍼니",
+    "position": "웹·AI 서비스 개발자",
+    "lead": "반복되는 업무의 자료 흐름을 정리하고, 필요한 도구를 AI와 함께 직접 만듭니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/kaiand/민사빈_카이앤컴퍼니_이력서.pdf"
+  },
+  "day1": {
+    "company": "데이원컴퍼니",
+    "position": "DAY1AX 미니창업자(FDE)",
+    "lead": "업무에서 불편한 지점을 찾아 화면부터 데이터까지 만들고, 써 보며 고칩니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/day1/민사빈_데이원컴퍼니_이력서.pdf"
+  },
+  "softchain": {
+    "company": "소프트체인",
+    "position": "Web Application System 개발",
+    "lead": "React 화면을 Spring Boot API에 연결해 본 정보처리기사이고, 오류는 요청과 데이터를 따라가 찾습니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/softchain/민사빈_소프트체인_이력서.pdf"
+  },
+  "nepirity": {
+    "company": "네피리티",
+    "position": "AI 서비스 기획·사업 관리",
+    "lead": "업무 흐름을 정리해 화면과 AI 답변 기준을 정하고, 직접 만들어 확인합니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/nepirity/민사빈_네피리티_이력서.pdf"
+  },
+  "nepirity-web": {
+    "company": "네피리티",
+    "position": "React·React Native 웹·앱 개발",
+    "lead": "React·TypeScript로 관리 화면과 AI 챗봇 서비스를 만들어 배포했습니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/nepirity-web/민사빈_네피리티_이력서.pdf"
+  },
+  "nextsolar": {
+    "company": "넥스트솔라에너지",
+    "position": "IT·AI 전문인력",
+    "lead": "사내 반복 업무를 AI와 자동화로 옮기고, 쓰는 사람을 위한 사용법까지 만듭니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/nextsolar/민사빈_넥스트솔라에너지_이력서.pdf"
+  },
+  "sbuild": {
+    "company": "에스빌드",
+    "position": "업무자동화(AX)·웹서비스 개발",
+    "lead": "현업 업무를 순서로 나눠 자동화하고, 웹 화면과 Spring Boot API를 연결합니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/sbuild/민사빈_에스빌드_이력서.pdf"
+  },
+  "levion": {
+    "company": "레비온",
+    "position": "AI 서비스·자동화 풀스택",
+    "lead": "AI 기능을 넣은 웹 서비스와 사내 업무 도구를 화면부터 데이터까지 만듭니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/levion/민사빈_레비온_이력서.pdf"
+  },
+  "e3": {
+    "company": "이쓰리",
+    "position": "프론트엔드 개발자",
+    "lead": "React·Next.js·TypeScript로 화면을 만들고 API에 연결해 배포했습니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/e3/민사빈_이쓰리_이력서.pdf"
+  },
+  "quedot": {
+    "company": "프리더스",
+    "position": "커머스 플랫폼(큐닷) 프론트엔드",
+    "lead": "배포한 서비스를 직접 고치고, 개선은 전후를 재서 확인합니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/quedot/민사빈_프리더스_이력서.pdf"
+  },
+  "carenine": {
+    "company": "케어나인",
+    "position": "Applied AI Engineer",
+    "lead": "LLM을 붙인 서비스를 만들고, 답변 근거를 원본과 대조해 확인합니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/carenine/민사빈_케어나인_이력서.pdf"
+  },
+  "phytoworks": {
+    "company": "파이토웍스",
+    "position": "AX 플랫폼 풀스택 개발",
+    "lead": "Next.js와 PostgreSQL로 화면부터 DB까지 만들고, 자료는 원본과 대조해 확인합니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/phytoworks/민사빈_파이토웍스_이력서.pdf"
+  },
+  "variables": {
+    "company": "베리어블스",
+    "position": "커머스 AI 빌더",
+    "lead": "반복되는 업무를 단계로 나눠 AI에 맡기고, 결과는 원본과 대조해 확인합니다.",
+    "fits": [],
+    "hideFit": true,
+    "team": true,
+    "resume": "/documents/applications/variables/민사빈_베리어블스_이력서.pdf"
   }
 }
