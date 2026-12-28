@@ -38,6 +38,7 @@
 .axb .erpx-bars i.new{background:var(--keep)}
 .axb .erpx-bars em{font-style:normal}
 .axb .erpx-bars b{color:var(--ink)}
+.axb .erpx-time .module-note{margin-bottom:12px;font-size:14px;line-height:1.8;color:var(--soft)}
 .axb .erpx-brief{margin-top:52px}
 .axb .erpx-brief h3{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.4}
 .axb .erpx-brief p{margin-top:12px;max-width:70ch;font-size:16px;line-height:1.8;color:var(--soft)}

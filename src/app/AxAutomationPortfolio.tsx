@@ -309,6 +309,14 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 <p className="axb-links-note">시연용 직원 계정으로 바로 로그인됩니다. 데모에서는 AI 답변이 일시적으로 제한될 수 있습니다.</p></div>
               <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>화면의 기본 구조와 공통 부품, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
             </header>
+            {!variant && <div className="erpx-time">
+              <p className="erpx-save"><s>410분</s> → <b>75분</b><strong>문서 작성 시간 약 82% 단축</strong></p>
+              <div className="erpx-bars">
+                <span>직접 작성</span><i style={{width: '100%'}} aria-hidden="true" /><em>410분</em>
+                <span>자동화 후</span><i className="new" style={{width: '18.3%'}} aria-hidden="true" /><b>75분 (검토 포함)</b>
+              </div>
+              <p className="module-note">팀 문서 자동화 · 1인 한 주 5시간 35분 절약. 업무 보고서 300분 → 50분, 회의록 80분 → 20분, 공지 30분 → 5분</p>
+            </div>}
             <div className="axb-case-dots">
               <div className="axb-dots" aria-hidden="true">{Array.from({length: 8}, (_, i) => <i key={i} className="keep" />)}</div>
               <p>팀 채팅 평가 <b className="hl">8/8 통과</b> · 규정 답변과 출처 5건, 답변 거절 2건, 업무 외 질문 안내 1건</p>
