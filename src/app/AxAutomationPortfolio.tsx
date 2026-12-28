@@ -139,8 +139,12 @@ const variants: Record<string, Variant> = {
   },
 };
 
+// ERP 표와 시간 비교를 보여주는 회사 화면 (공고가 ERP·업무 자동화를 요구)
+const workViews = new Set(['egoism', 'achievemoment', 'kaiand', 'day1', 'azland', 'softchain', 'ezed', 'squareorbis', 'nepirity', 'starlab', 'nextsolar', 'cocoasoft', 'growads', 'sbuild', 'levion', 'alphabrothers', 'medpark', 'dorco', 'cnwkorea', 'doers', 'focusone', 'querypie', 'shoniverse', 'interx', 'carenine', 'phytoworks', 'variables']);
+
 export default function AxAutomationPortfolio({variant}: {variant?: string}) {
   const v = variant ? variants[variant] : undefined;
+  const workView = !variant || workViews.has(variant);
   const netform = variant === 'netform';
   const cssharing = variant === 'cssharing';
   const tailored = !!variant && variant in generated;
@@ -277,8 +281,8 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         {SHOW_ERP && (!v || focused || tailored) && (
           <section className="axb-case" id="erp">
             <div className="axb-wrap ax-project-content">
-              <header className="axb-case-head"><div><h2>ERP 자재관리<br />자동화 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR{(!variant || variant === 'anesi') && ' · Codex CLI'}</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 맞춘 발주 검토본과 오류 점검표를 만듭니다.</p></header>
-              {!variant ? <div className="erpx-time">
+              <header className="axb-case-head"><div><h2>ERP 자재관리<br />자동화 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR{(workView || variant === 'anesi') && ' · Codex CLI'}</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 맞춘 발주 검토본과 오류 점검표를 만듭니다.</p></header>
+              {workView ? <div className="erpx-time">
                 <p className="erpx-save"><s>60~90분</s> → <b>약 10분</b><strong>작업 시간 83~89% 단축</strong></p>
                 <div className="erpx-bars">
                   <span>손으로 할 때</span><i style={{width: '100%'}} aria-hidden="true" /><em>60~90분</em>
@@ -292,7 +296,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
               </div>
               <p className="module-note">거래처에서 받은 파일이 많을 때, 15년 경력의 담당자가 같은 분량을 처리하는 데 걸린 시간입니다. 자동화 후에는 원본과 점검표를 대조하는 일이 남았습니다. (점 1개당 10분, 수작업 90분 기준)</p>
               </>}
-              <div dangerouslySetInnerHTML={{__html: !variant ? erpCommon : variant === 'anesi' ? erpAnesi : erpContent}} />
+              <div dangerouslySetInnerHTML={{__html: workView ? erpCommon : variant === 'anesi' ? erpAnesi : erpContent}} />
             </div>
           </section>
         )}
@@ -309,7 +313,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 <p className="axb-links-note">시연용 직원 계정으로 바로 로그인됩니다. 데모에서는 AI 답변이 일시적으로 제한될 수 있습니다.</p></div>
               <p>휴가·비품 신청과 관리자 승인, 사내 규정을 <b>출처와 함께</b> 답하는 AI 도우미, 업무 메모로 보고서·회의록 초안을 만드는 문서 자동화를 한 서비스로 묶었습니다. 저는 <b>화면의 기본 구조와 공통 부품, 로그인·계정 등록, 휴가·비품 신청, 관리자 승인 화면</b>을 맡았습니다.</p>
             </header>
-            {!variant && <div className="erpx-time">
+            {workView && <div className="erpx-time">
               <p className="erpx-save"><s>410분</s> → <b>75분</b><strong>문서 작성 시간 약 82% 단축</strong></p>
               <div className="erpx-bars">
                 <span>직접 작성</span><i style={{width: '100%'}} aria-hidden="true" /><em>410분</em>
