@@ -29,6 +29,15 @@
 .axb .erpx-steps .ai{border:1px dashed var(--keep);background:var(--keep-soft);color:var(--keep-ink)}
 .axb .erpx-steps .pg{background:var(--keep-ink);color:#fff}
 .axb .erpx-steps .me{background:var(--ink);color:#fff}
+.axb .erpx-time{padding:20px 0 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.axb .erpx-save{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:20px}
+.axb .erpx-save s{color:var(--faint)}
+.axb .erpx-save strong{margin-left:auto;font-size:32px;letter-spacing:-.03em;color:var(--keep)}
+.axb .erpx-bars{display:grid;grid-template-columns:90px minmax(0,1fr) 140px;gap:8px 14px;align-items:center;margin:16px 0 14px;font-size:13px;color:var(--soft)}
+.axb .erpx-bars i{display:block;height:14px;border-radius:3px;background:#cfcabd}
+.axb .erpx-bars i.new{background:var(--keep)}
+.axb .erpx-bars em{font-style:normal}
+.axb .erpx-bars b{color:var(--ink)}
 .axb .erpx-brief{margin-top:52px}
 .axb .erpx-brief h3{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.4}
 .axb .erpx-brief p{margin-top:12px;max-width:70ch;font-size:16px;line-height:1.8;color:var(--soft)}
