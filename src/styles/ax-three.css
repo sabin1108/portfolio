@@ -3,7 +3,7 @@
 .axt > header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; padding-bottom: 12px; border-bottom: 2px solid #141311; }
 .axt h2 { font-size: 24px; letter-spacing: -.02em; }
 .axt > header p { font-size: 15px; }
-.axt > header s { color: #8a857b; }
+.axt > header s { color: #6f695e; }
 .axt > header strong { display: inline-block; margin-left: 12px; font-size: 30px; letter-spacing: -.03em; color: #3d5a80; }
 .axt article { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid #d5d0c4; scroll-margin-top: 60px; }
 .axt h3 { font-size: 17px; }
@@ -28,9 +28,9 @@
 .axt ul i.end { margin-left: auto; }
 .axt ul em { margin-left: auto; font-style: normal; color: #6f6a60; }
 .axt ul b { color: #3d5a80; }
-.axt ul s { color: #9c5b4d; }
-.axt ul .out s { color: #9a958a; }
-.axt ul .out i { background: #efe1db; color: #9c5b4d; }
+.axt ul s { color: #8a4a3c; }
+.axt ul .out s { color: #6f6a60; }
+.axt ul .out i { background: #efe1db; color: #8a4a3c; }
 .axt ul .soft { color: #6f6a60; }
 .axt ul .btns span { flex: 1; border: 1px solid #cfcabd; border-radius: 6px; text-align: center; line-height: 20px; }
 .axt ul .btns span:first-child { border-color: #3d5a80; background: #3d5a80; color: #fff; }

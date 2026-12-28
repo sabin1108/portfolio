@@ -93,7 +93,7 @@ export function WorkScreen({title, note = '가상 자료 · 저절로 재생', s
       <div className="axb-win-top"><span>{title}</span><em>{note}</em></div>
       <div className={'axb-screen' + (tall ? ' tall' : '')}>
         {scenes.map((scene, i) => <section key={scene.time + scene.label} className={'axb-scene' + (i === index ? ' on' : '')} aria-hidden={i !== index}>
-          <h4><span className="axb-num">{scene.time}</span> · {scene.label}</h4>
+          <h3><span className="axb-num">{scene.time}</span> · {scene.label}</h3>
           {scene.body}
         </section>)}
       </div>
@@ -148,11 +148,11 @@ export function Pair({title, intro, was, now}: {
 }) {
   return (
     <section className="axb-pair-block">
-      <h4>{title}</h4>
+      <h3>{title}</h3>
       <p className="axb-pair-intro">{intro}</p>
       <div className="axb-pair">
-        <div className="was"><h5>처음 방식 · {was.title}</h5><p className="cap">{was.cap}</p>{was.body}</div>
-        <div className="now"><h5>고친 방식 · {now.title}</h5><p className="cap">{now.cap}</p>{now.body}{now.extra}</div>
+        <div className="was"><h4>처음 방식 · {was.title}</h4><p className="cap">{was.cap}</p>{was.body}</div>
+        <div className="now"><h4>고친 방식 · {now.title}</h4><p className="cap">{now.cap}</p>{now.body}{now.extra}</div>
       </div>
     </section>
   );
@@ -167,9 +167,9 @@ export function Calculator() {
   return (
     <div className="axb-calc">
       <div className="axb-fields">
-        <label>손으로 한 번 <output>{fmt(before)}</output><input type="range" min={5} max={240} step={5} value={before} onChange={e => setBefore(+e.target.value)} /></label>
-        <label>자동화 뒤 한 번 (확인 포함) <output>{fmt(after)}</output><input type="range" min={1} max={60} value={after} onChange={e => setAfter(+e.target.value)} /></label>
-        <label>한 주 횟수 <output>{times}번</output><input type="range" min={1} max={20} value={times} onChange={e => setTimes(+e.target.value)} /></label>
+        <label>손으로 한 번 <output>{fmt(before)}</output><input type="range" aria-label="손으로 한 번 걸리는 분" min={5} max={240} step={5} value={before} onChange={e => setBefore(+e.target.value)} /></label>
+        <label>자동화 뒤 한 번 (확인 포함) <output>{fmt(after)}</output><input type="range" aria-label="자동화 뒤 한 번 걸리는 분" min={1} max={60} value={after} onChange={e => setAfter(+e.target.value)} /></label>
+        <label>한 주 횟수 <output>{times}번</output><input type="range" aria-label="한 주 횟수" min={1} max={20} value={times} onChange={e => setTimes(+e.target.value)} /></label>
       </div>
       <p className="axb-calc-out"><span>한 주에 돌려받는 시간</span><strong className="axb-num">{fmt(saved)}</strong><small>4주면 {fmt(saved * 4)}</small></p>
     </div>
