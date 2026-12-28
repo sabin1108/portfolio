@@ -1,0 +1,48 @@
+<section class="module-page erpx">
+  <div class="erpx-head"><h3>업무 분석과 재설계</h3><p>한 사람이 모두 하던 일을 단계로 나누고, 틀리기 쉬운 곳마다 맡는 쪽을 정했습니다.</p></div>
+  <ol class="erpx-steps">
+    <li><b>증빙 읽기</b><em>빠짐 · 잘못 옮김</em><p><span class="ai">AI</span><span class="me">사람</span></p><p>AI가 초안을 쓰고 사람이 원본과 대조</p></li>
+    <li><b>품목 찾기</b><em>다른 품목에 입력</em><p><span class="pg">프로그램</span></p><p>코드와 품명을 각각 대조</p></li>
+    <li><b>재고 반영</b><em>같은 증빙 두 번 입력</em><p><span class="pg">프로그램</span></p><p>같은 파일이나 기존 값 충돌이면 중단</p></li>
+    <li><b>발주량 계산</b><em>계산 실수 · 자재 누락</em><p><span class="pg">프로그램</span></p><p>생산계획 × 처방량으로 계산하고 검산</p></li>
+    <li><b>발주 확인</b><em>100개가 1,000개</em><p><span class="me">사람</span></p><p>표시된 수량을 확인하고 직접 발송</p></li>
+  </ol>
+  <div class="erpx-head"><h3>실제로 막아야 했던 것</h3><p>화면의 파일·품목·수량은 모두 가상 데이터입니다.</p></div>
+  <article class="erpx-tech">
+    <div class="erpx-view" aria-label="사진 명세서를 읽어 입력 초안을 만드는 예시">
+      <div class="erpx-ocr">
+        <div class="erpx-slip"><strong>거래명세서 사진</strong><i></i><i></i><i></i><i></i></div>
+        <span class="erpx-arrow">→</span>
+        <table><thead><tr><th>자재</th><th>수량</th></tr></thead><tbody><tr><td>자재 A</td><td>100</td></tr><tr><td>자재 B</td><td>20</td></tr><tr><td>자재 C</td><td class="blank">직접 확인</td></tr></tbody></table>
+      </div>
+      <p class="erpx-btns"><span class="on">동의하고 Codex로 읽기</span><span>전송 없이 PC에서 읽기</span></p>
+    </div>
+    <div class="erpx-use"><p class="erpx-tag">Codex CLI · Windows OCR</p><h4>사진 명세서를 입력 초안으로</h4>
+      <dl><div><dt>문제</dt><dd>AI가 흐린 글씨를 익숙한 이름으로 바꾸거나 로트번호를 자재코드로 읽을 수 있습니다.</dd></div><div><dt>해결</dt><dd>적힌 값만 옮기고 모르면 비우게 했습니다. 동의 없이는 외부로 보내지 않고 PC에서 읽습니다.</dd></div></dl></div>
+  </article>
+
+  <article class="erpx-tech">
+    <div class="erpx-view" aria-label="코드와 품명이 서로 다른 행을 가리켜 반영을 보류하는 예시">
+      <div class="erpx-match"><p><small>명세서 코드</small><b>A-01</b><span>관리 12행</span></p><p><small>명세서 품명</small><b>자재 B</b><span>관리 27행</span></p></div>
+      <p class="erpx-stop">서로 다른 품목 → 넣지 않고 사유 기록</p>
+    </div>
+    <div class="erpx-use"><p class="erpx-tag">Python</p><h4>다른 품목에 수량이 들어가지 않게</h4>
+      <dl><div><dt>문제</dt><dd>코드만 먼저 믿으면 품명이 가리키는 것과 다른 품목에 들어갑니다.</dd></div><div><dt>해결</dt><dd>두 값이 서로 다른 품목이면 넣지 않고 사유를 남깁니다. 이름 목록을 따로 만들지 않고 회사 관리 시트를 기준으로 삼았습니다.</dd></div></dl></div>
+  </article>
+
+  <article class="erpx-tech">
+    <div class="erpx-view" aria-label="발주량이 소요량의 3배 이상이면 노란색으로 표시한 예시 표">
+      <table class="erpx-sheet"><thead><tr><th>자재</th><th>계획량</th><th>재고</th><th>소요량</th><th>발주량</th></tr></thead><tbody><tr><td>자재 A</td><td>500</td><td>400</td><td>100</td><td>100</td></tr><tr><td>자재 B</td><td>300</td><td>200</td><td>100</td><td class="warn">1,000</td></tr><tr><td>자재 C</td><td>80</td><td>120</td><td>0</td><td>0</td></tr></tbody></table><p class="erpx-cap">값만 바꿔 넣어 현업 양식의 수식·서식·그림은 그대로 둡니다.</p>
+    </div>
+    <div class="erpx-use"><p class="erpx-tag">openpyxl · Excel</p><h4>발주 전에 눈에 띄게</h4>
+      <dl><div><dt>문제</dt><dd>발주 수량에 0을 하나 더 적으면 필요한 양의 10배를 주문합니다.</dd></div><div><dt>해결</dt><dd>필요한 양을 다시 계산하고, 발주량이 소요량의 3배 이상이면 노란색으로 표시합니다.</dd></div></dl></div>
+  </article>
+
+  <article class="erpx-tech">
+    <div class="erpx-view"><a href="/media/ax-projects/erp-input-example.png" target="_blank" rel="noopener" aria-label="파일 선택 화면 원본 보기 (새 탭)"><img src="/media/ax-projects/erp-input-example.png" alt="기준 파일 선택과 증빙 등록 화면"></a></div>
+    <div class="erpx-use"><p class="erpx-tag">HTML · JavaScript · PyInstaller</p><h4>현업 PC에서 파일만 고르면 실행</h4>
+      <dl><div><dt>문제</dt><dd>쓰는 사람의 PC에는 Python이 없고, 처음 써 보는 화면입니다.</dd></div><div><dt>해결</dt><dd>실행 파일 하나로 켜지게 하고, 화면을 따라 하는 사용법을 함께 만들었습니다.</dd></div></dl></div>
+  </article>
+
+  <p class="module-note"><b>다음 과제</b> · 지정 양식 밖에서도 거래처별 품명과 코드를 정확히 연결하는 방법을 찾고 있습니다.</p>
+</section>

@@ -12,3 +12,54 @@
 .ax-project-content .module-wide{margin-top:28px}
 .ax-project-content{margin-top:36px}
 @media(max-width:960px){.ax-project-content .module-three,.ax-project-content .module-overview .axb-moa-facts{grid-template-columns:1fr}.ax-project-content .module-figure figcaption{display:block}.ax-project-content .module-figure figcaption a{display:block;width:fit-content;padding:10px 0}.ax-project-content .module-page + .module-page{margin-top:44px;padding-top:30px}}
+
+/* ERP 재설계 판(/ax/anesi): 분석 → 역할 나누기 → 기술별 화면과 적용 */
+.axb .erpx-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:56px 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+.axb .erpx-head:first-child{margin-top:0}
+.axb .erpx-head h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.axb .erpx-head p{font-size:15px;color:var(--soft)}
+.axb .erpx-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.axb .erpx-steps li{position:relative;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.axb .erpx-steps li+li::before{content:"→";position:absolute;left:-18px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:15px}
+.axb .erpx-steps b{font-size:16px;font-weight:800}
+.axb .erpx-steps p{font-size:13.5px;line-height:1.55;color:var(--soft)}
+.axb .erpx-steps em{font-style:normal;font-size:13px;font-weight:700;color:var(--err);background:var(--err-soft);border-radius:8px;padding:6px 8px;text-align:center}
+.axb .erpx-steps li>p:has(span){display:flex;gap:6px;margin-top:4px}
+.axb .erpx-steps span{font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px}
+.axb .erpx-steps .ai{border:1px dashed var(--keep);background:var(--keep-soft);color:var(--keep-ink)}
+.axb .erpx-steps .pg{background:var(--keep-ink);color:#fff}
+.axb .erpx-steps .me{background:var(--ink);color:#fff}
+.axb .erpx-cap{margin-top:10px!important;font-size:13px;color:var(--soft)}
+.axb .erpx-tech{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.axb .erpx-view{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.axb .erpx-view a{display:block;cursor:zoom-in}
+.axb .erpx-view img{display:block;width:100%;height:auto;border-radius:8px}
+.axb .erpx-tag{font-size:12.5px;font-weight:800;color:var(--keep-ink)}
+.axb .erpx-use h4{font-size:20px;font-weight:800;letter-spacing:-.015em;margin:4px 0 12px}
+.axb .erpx-use dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:8px 0}
+.axb .erpx-use dt{font-size:12.5px;font-weight:800;color:var(--faint);padding-top:2px}
+.axb .erpx-use dd{font-size:14.5px;line-height:1.7;color:var(--soft)}
+.axb .erpx-view table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.axb .erpx-view th,.axb .erpx-view td{border:1px solid var(--line);padding:8px 10px;text-align:right;background:#fff}
+.axb .erpx-view th{background:var(--keep-soft);font-size:12.5px;font-weight:800}
+.axb .erpx-view th:first-child,.axb .erpx-view td:first-child{text-align:left}
+.axb .erpx-view td.warn{background:#ffe566;font-weight:800}
+.axb .erpx-view td.blank{color:var(--err);font-weight:700}
+.axb .erpx-ocr{display:grid;grid-template-columns:.8fr auto 1fr;gap:14px;align-items:center}
+.axb .erpx-slip{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;transform:rotate(-2deg)}
+.axb .erpx-slip strong{display:block;font-size:12.5px;margin-bottom:10px}
+.axb .erpx-slip i{display:block;height:7px;border-radius:4px;background:var(--gone);margin-top:9px} .axb .erpx-slip i:nth-of-type(even){width:70%}
+.axb .erpx-arrow{font-style:normal;color:var(--faint);font-size:18px}
+.axb .erpx-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px!important;justify-content:flex-end}
+.axb .erpx-btns span{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:#fff}
+.axb .erpx-btns .on{background:var(--keep-ink);border-color:var(--keep-ink);color:#fff}
+.axb .erpx-match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.axb .erpx-match p{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.axb .erpx-match small{font-size:12px;color:var(--faint)} .axb .erpx-match b{font-size:22px} .axb .erpx-match span{font-size:13px;font-weight:700;color:var(--keep-ink)}
+.axb .erpx-stop{margin-top:12px!important;font-size:14px;font-weight:800;color:var(--err);background:var(--err-soft);border-radius:10px;padding:10px;text-align:center}
+@media(max-width:960px){
+.axb .erpx-steps,.axb .erpx-tech{grid-template-columns:minmax(0,1fr)}
+.axb .erpx-tech{gap:14px}
+.axb .erpx-steps li+li::before{content:"↓";left:50%;top:-20px;transform:translateX(-50%)}
+.axb .erpx-head{margin-top:40px}
+}

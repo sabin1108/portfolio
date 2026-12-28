@@ -6,6 +6,7 @@ import AxAutomationThree from './AxAutomationThree';
 import '../styles/ax-book.css';
 import '../styles/ax-projects.css';
 import erpContent from './erp.html?raw';
+import erpAnesi from './erp-anesi.html?raw';
 import workhelperDetails from './workhelper-details.html?raw';
 import applications from './ax-applications.json';
 
@@ -275,13 +276,13 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
         {SHOW_ERP && (!v || focused || tailored) && (
           <section className="axb-case" id="erp">
             <div className="axb-wrap ax-project-content">
-              <header className="axb-case-head"><div><h2>ERP 자재관리<br />자동화 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 맞춘 발주 검토본과 오류 점검표를 만듭니다.</p></header>
+              <header className="axb-case-head"><div><h2>ERP 자재관리<br />자동화 프로그램</h2><p className="axb-state">개인 · 개발 중 · Python · openpyxl · Excel · Windows OCR{variant === 'anesi' && ' · Codex CLI'}</p></div><p>거래명세서를 보며 엑셀과 ERP에 수량을 옮기던 일을 줄이기 위해 만들었습니다. 재고·처방 엑셀과 증빙을 연결해 재고를 반영하고, 생산계획에 맞춘 발주 검토본과 오류 점검표를 만듭니다.</p></header>
               <div className="axb-case-dots">
                 <Dots n={9} keep={1} />
                 <p><span className="hl">수작업 60~90분 → 검토 포함 약 10분</span> · <span style={{whiteSpace: 'nowrap'}}><span className="hl">1회 약 50~80분 절약</span> (약 83~89% 단축)</span></p>
               </div>
               <p className="module-note">거래처에서 받은 파일이 많을 때, 15년 경력의 담당자가 같은 분량을 처리하는 데 걸린 시간입니다. 자동화 후에는 원본과 점검표를 대조하는 일이 남았습니다. (점 1개당 10분, 수작업 90분 기준)</p>
-              <div dangerouslySetInnerHTML={{__html: erpContent}} />
+              <div dangerouslySetInnerHTML={{__html: variant === 'anesi' ? erpAnesi : erpContent}} />
             </div>
           </section>
         )}
