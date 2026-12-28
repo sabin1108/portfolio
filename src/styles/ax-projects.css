@@ -29,6 +29,22 @@
 .axb .erpx-steps .ai{border:1px dashed var(--keep);background:var(--keep-soft);color:var(--keep-ink)}
 .axb .erpx-steps .pg{background:var(--keep-ink);color:#fff}
 .axb .erpx-steps .me{background:var(--ink);color:#fff}
+.axb .erpx-brief{margin-top:52px}
+.axb .erpx-brief h3{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.4}
+.axb .erpx-brief p{margin-top:12px;max-width:70ch;font-size:16px;line-height:1.8;color:var(--soft)}
+.axb .erpx-rules{width:100%;margin-top:28px;border-collapse:collapse;font-size:15px;line-height:1.65;background:var(--sheet)}
+.axb .erpx-rules th,.axb .erpx-rules td{border-bottom:1px solid var(--line);padding:15px 16px;text-align:left;vertical-align:top}
+.axb .erpx-rules thead th{font-size:13px;color:var(--faint);border-bottom:2px solid var(--ink)}
+.axb .erpx-rules tbody th{width:120px;font-weight:800}
+.axb .erpx-rules td:nth-child(2){width:30%;color:var(--err)}
+.axb .erpx-rules td:last-child{width:120px;font-weight:700;color:var(--keep-ink)}
+.axb .erpx-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.axb .erpx-pair .erpx-view{display:flex;flex-direction:column;justify-content:center}
+.axb .erpx-care{margin-top:36px;border-top:2px solid var(--ink)}
+.axb .erpx-care div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.axb .erpx-care dt{font-weight:800;font-size:15px}
+.axb .erpx-care dd{font-size:15px;line-height:1.7;color:var(--soft)}
+.axb .erpx-app{margin-top:36px;max-width:760px}
 .axb .erpx-cap{margin-top:10px!important;font-size:13px;color:var(--soft)}
 .axb .erpx-tech{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
 .axb .erpx-view{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}

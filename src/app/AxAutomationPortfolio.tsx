@@ -7,6 +7,7 @@ import '../styles/ax-book.css';
 import '../styles/ax-projects.css';
 import erpContent from './erp.html?raw';
 import erpAnesi from './erp-anesi.html?raw';
+import erpCommon from './erp-common.html?raw';
 import workhelperDetails from './workhelper-details.html?raw';
 import applications from './ax-applications.json';
 
@@ -282,7 +283,7 @@ export default function AxAutomationPortfolio({variant}: {variant?: string}) {
                 <p><span className="hl">수작업 60~90분 → 검토 포함 약 10분</span> · <span style={{whiteSpace: 'nowrap'}}><span className="hl">1회 약 50~80분 절약</span> (약 83~89% 단축)</span></p>
               </div>
               <p className="module-note">거래처에서 받은 파일이 많을 때, 15년 경력의 담당자가 같은 분량을 처리하는 데 걸린 시간입니다. 자동화 후에는 원본과 점검표를 대조하는 일이 남았습니다. (점 1개당 10분, 수작업 90분 기준)</p>
-              <div dangerouslySetInnerHTML={{__html: !variant || variant === 'anesi' ? erpAnesi : erpContent}} />
+              <div dangerouslySetInnerHTML={{__html: !variant ? erpCommon : variant === 'anesi' ? erpAnesi : erpContent}} />
             </div>
           </section>
         )}
