@@ -94,7 +94,7 @@ html:has(.ax-site), body:has(.ax-site) { background: #171715; color-scheme: dark
 .ax-hero-shortcuts > :is(nav, div) { display: flex; flex-wrap: wrap; gap: .5rem; }
 .ax-hero-skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--ax-line); }
 .ax-hero-skills dt { margin-bottom: .28rem; color: var(--ax-ink); font-size: .95rem; font-weight: 650; }
-.ax-hero-skills dd { margin: 0; color: var(--ax-muted); font-size: .9rem; line-height: 1.55; }
+.ax-hero-skills dd { margin: 0; color: var(--ax-muted); font-size: .9rem; line-height: 1.55; text-wrap: balance; }
 
 .ax-image-button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; }
 .ax-image-button img { display: block; width: 100%; height: auto; }

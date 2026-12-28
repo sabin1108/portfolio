@@ -54,7 +54,7 @@
 .axb .erpx-btns span{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:#fff}
 .axb .erpx-btns .on{background:var(--keep-ink);border-color:var(--keep-ink);color:#fff}
 .axb .erpx-match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.axb .erpx-match p{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.axb .erpx-match p{background:var(--ground);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
 .axb .erpx-match small{font-size:12px;color:var(--faint)} .axb .erpx-match b{font-size:22px} .axb .erpx-match span{font-size:13px;font-weight:700;color:var(--keep-ink)}
 .axb .erpx-stop{margin-top:12px!important;font-size:14px;font-weight:800;color:var(--err);background:var(--err-soft);border-radius:10px;padding:10px;text-align:center}
 @media(max-width:960px){
